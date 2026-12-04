@@ -1,0 +1,42 @@
+(footprint "WirePad_THT_D1.0mm_P2.2mm"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Single large THT wire solder pad (1.0mm drill, 2.2mm pad) for NeoPixel ring channels")
+  (tags "wirepad neopixel tht")
+
+  (property "Reference" "REF**" (at 0 -1.27 0)
+    (layer "F.SilkS")
+    (uuid "e4a639d4-81bb-4fe2-b271-eab14b9451ce")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "WirePad_THT_D1.0mm_P2.2mm" (at 0 1.27 0)
+    (layer "F.Fab")
+    (uuid "7361212d-29e8-4023-ab92-b7635ecf8f87")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "782bfbd2-fe3d-424e-9670-f2a79f30eb9f")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -1.35 -1.35)
+    (end 1.35 1.35)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "5b8fc615-8c43-4da7-964c-94e826844d48")
+  )
+
+  (pad "1" thru_hole circle
+    (at 0 0)
+    (size 2.2 2.2)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "c947a0ff-0f86-40f5-b7cf-c29914af6720")
+  )
+
+)

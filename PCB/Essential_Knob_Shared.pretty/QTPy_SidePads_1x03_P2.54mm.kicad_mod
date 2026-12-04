@@ -1,0 +1,59 @@
+(footprint "QTPy_SidePads_1x03_P2.54mm"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "3 adjacent THT solder pads (2.54mm pitch) for QT Py ESP32-S3 left side (5V, GND, 3V3)")
+  (tags "qtpy pads 1x03 2.54mm")
+
+  (property "Reference" "REF**" (at 0 -1.27 0)
+    (layer "F.SilkS")
+    (uuid "4dabd7ae-3725-46f0-bf2a-a7755d3407c6")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "QTPy_SidePads_1x03_P2.54mm" (at 0 1.27 0)
+    (layer "F.Fab")
+    (uuid "f4f14713-b5ec-47fc-8157-493927891912")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "63383602-bb5f-47d9-8bc2-8f8795bb7ca2")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -1.1 -1.1)
+    (end 1.1 6.18)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "b1cd6e84-964b-4654-a6e9-8128e8bdbad5")
+  )
+
+  (pad "1" thru_hole roundrect
+    (at 0 0)
+    (size 1.7 1.7)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "47e8a5b5-946b-409a-b92c-707d88b82486")
+  )
+
+  (pad "2" thru_hole circle
+    (at 0 2.54)
+    (size 1.7 1.7)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "f77e2d5f-6710-4b13-a058-6c7afb8830ed")
+  )
+
+  (pad "3" thru_hole circle
+    (at 0 5.08)
+    (size 1.7 1.7)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "7a9c7f31-61bf-45df-9ab8-4438338c3f52")
+  )
+
+)

@@ -1,0 +1,2949 @@
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:337: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:342: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [36832]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62584 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62585 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62586 - "GET /api/status HTTP/1.1" 200 OK
+c:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:337: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+c:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:342: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [37584]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64420 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64421 - "GET /api/status HTTP/1.1" 200 OK
+c:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:349: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+c:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:354: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [38752]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59175 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62155 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62155 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60677 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62155 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50560 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50561 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50562 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51641 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58049 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63619 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58049 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58049 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58049 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58049 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58377 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58049 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58049 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58049 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58049 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58049 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58049 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63690 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63690 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60876 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63690 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63690 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60489 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60489 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63690 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54972 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54972 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54972 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53176 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65088 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63918 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59092 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59092 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63918 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55232 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54881 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54881 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62468 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54881 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57416 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57416 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54881 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57416 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54268 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50473 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54268 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56318 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56318 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51834 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59228 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59228 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59228 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59228 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59228 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53834 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53834 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57096 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50344 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50344 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57052 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57052 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50344 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53117 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64366 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53117 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53117 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50344 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50344 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53117 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50344 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61203 - "GET /api/status HTTP/1.1" 200 OK
+c:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:460: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+c:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:469: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [35276]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52221 - "GET /api/status HTTP/1.1" 200 OK
+c:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:460: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+c:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:469: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [30320]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63209 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63732 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55218 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55218 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58076 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53170 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58076 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58076 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58076 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60653 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63140 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+c:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:460: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+c:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:469: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [8964]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:50766 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59122 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54156 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54157 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50766 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50766 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50766 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50044 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50044 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50044 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54826 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63395 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63395 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63395 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59092 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59092 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59092 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59092 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59092 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59739 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61699 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63671 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63671 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:60135 - "POST /api/icons/convert HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63999 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53041 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53041 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62693 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53041 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62693 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53041 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50191 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50191 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50191 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63549 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63549 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53607 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55307 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55307 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53614 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53614 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55307 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55307 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55307 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55307 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55307 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63346 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65275 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52895 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53554 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49172 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59885 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52895 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63725 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63725 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63725 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51244 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58082 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58082 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54713 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58082 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54713 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54713 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54713 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54713 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56993 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52671 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52671 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58179 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52671 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58179 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /tailwind.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /tailwind-config.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59899 - "GET /logo.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/cable.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /knob_3d.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/chevron-down.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/bluetooth.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/globe.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/appstore.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/plus.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/sliders.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/clock.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/grid-3x3.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/pencil.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/infinity.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/briefcase.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/zap.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/google-chrome.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/volume-2.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/arrow-left.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/search.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/close.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/check.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/reload.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/code.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /vendor/three.module.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /vendor/GLTFLoader.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons_bitmaps.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49670 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62732 - "GET /pixelarticons_list.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58179 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58179 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/trash.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/bullseye.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/arrow-up.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/save.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/arrow-right.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58179 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/download.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/terminal.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/copy.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/music.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/pause.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/play.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/video.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/camera.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/heart.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/box.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/layout.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/cut.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/frame-plus.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/sun.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/volume-1.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/volume-3.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/volume-x.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/undo.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/eye.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/folder.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/battery.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/wifi.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/cpu.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/bookmark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/a-arrow-down-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/a-arrow-down.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/a-arrow-up-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/a-arrow-up.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/abc-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/achievement-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/abc.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/achievement-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/achievement.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/achievement-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/activity.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/adobe-illustrator-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/adobe-illustrator-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/adobe-illustrator-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/adobe-illustrator.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/adobe-indesign-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/adobe-indesign-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/adobe-indesign.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/adobe-indesign-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/adobe-photoshop-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/adobe-photoshop-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/adobe-photoshop-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/adobe-premier-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/adobe-photoshop.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/adobe-premier-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/adobe-premier-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/adobe-premier.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/aed-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/aed.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/agent-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/agent-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/agent.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/agent-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/ai-app-mac-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/ai-app-mac-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/ai-app-mac-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/ai-app-mac.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/ai-app-window-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/ai-app-window-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/ai-app-window-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/ai-app-window.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/ai-box-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/ai-box-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/ai-box-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/ai-box.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/ai-brain-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/ai-brain-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/ai-brain-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/ai-brain.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/ai-cpu-2-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56413 - "GET /icons/pixelarticons/ai-cpu-2.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/ai-cpu-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58087 - "GET /icons/pixelarticons/ai-cpu.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /icons/pixelarticons/ai-file-2-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62732 - "GET /app_icon.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55453 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55453 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55453 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56562 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63741 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63741 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63741 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60302 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63741 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60302 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60302 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60302 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60302 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65411 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65411 - "GET /app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:61287 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:65411 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54905 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59517 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59517 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54905 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54905 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61414 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61414 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55002 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:61414 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61414 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56856 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61414 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61414 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56856 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56856 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56856 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56856 - "POST /api/icons/convert HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:460: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:469: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [19272]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62443 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64412 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51818 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51818 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54004 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54004 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54004 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54004 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54004 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61889 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61889 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59147 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54101 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54101 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54101 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53412 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53412 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53412 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53412 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53412 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55350 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54394 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54394 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53859 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53859 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53859 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53859 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53859 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53859 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53859 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49866 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54409 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61871 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61871 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50599 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50599 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50599 - "POST /api/icons/convert HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Eine vorhandene Verbindung wurde vom Remotehost geschlossen
+INFO:     127.0.0.1:54844 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63100 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52595 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52595 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49347 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52595 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58577 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58577 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60816 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60816 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60816 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64663 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64663 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64663 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61965 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62334 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62334 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59330 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59330 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59330 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59330 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59330 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59330 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59330 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56769 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56769 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65534 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65534 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61995 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61995 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64499 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55819 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57308 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59115 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59115 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63245 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57191 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54732 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57191 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57191 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61715 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61715 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61715 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61715 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60962 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60962 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53613 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60962 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62257 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60962 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62257 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60962 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51022 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59082 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53619 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54683 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53619 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53619 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63666 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63666 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53619 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53619 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51785 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63534 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51785 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51785 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55040 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55040 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55040 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55040 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54881 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64568 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54881 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54881 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54881 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54881 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54881 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54881 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57602 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51629 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62558 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64297 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62558 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62558 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54042 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54042 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62558 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62558 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:460: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:469: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [16252]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:58099 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61871 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55893 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55893 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54776 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63971 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63971 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57268 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52250 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52250 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52250 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61813 - "POST /api/icons/convert HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Eine vorhandene Verbindung wurde vom Remotehost geschlossen
+INFO:     127.0.0.1:54481 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54481 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56353 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54481 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60191 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60191 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54481 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62397 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59270 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59270 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59270 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55357 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55357 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58669 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55357 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51535 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51535 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55357 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55357 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53344 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59063 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59063 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54304 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54304 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54304 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54304 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52288 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52288 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52288 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61080 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:61690 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51635 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57549 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57549 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49250 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49250 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57549 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57549 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65395 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51623 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51623 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51469 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51469 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51623 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51623 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52517 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53985 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53985 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50990 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50990 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53985 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53985 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63659 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56150 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56150 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52448 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52448 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56150 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56150 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62612 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55507 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55507 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52228 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52228 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55507 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55507 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54427 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49205 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54427 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54427 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60453 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60453 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54427 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54427 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58002 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58002 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58002 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57216 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56053 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56053 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53385 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53385 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56053 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56053 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54373 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50397 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50397 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53901 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53901 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50397 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50397 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54212 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56400 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54212 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54212 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63406 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63406 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54212 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54212 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54807 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54362 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54362 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57911 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57911 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54362 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54362 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59018 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54362 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54362 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57911 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57911 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54362 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54362 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49710 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51080 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49710 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49710 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60358 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60358 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49710 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49710 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51181 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58282 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58282 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51281 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51281 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58282 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58282 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49285 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59042 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49285 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49285 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53440 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53440 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49285 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49285 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58554 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57791 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58554 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58554 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55938 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55938 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58554 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58554 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51599 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61113 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51599 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51599 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60652 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60652 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51599 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51599 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50772 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50477 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52103 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50477 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55559 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65248 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65248 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65248 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61896 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60372 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57731 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57731 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61467 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49368 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53796 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53796 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55460 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53796 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49368 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49368 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56129 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57175 - "OPTIONS /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57175 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49806 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49806 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58680 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51737 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58754 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58754 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62060 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54423 - "OPTIONS /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63639 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54423 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54423 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53291 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58125 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63367 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63367 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58460 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51362 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62877 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62877 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59155 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60454 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52000 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60454 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63815 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63815 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60454 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60454 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61958 - "GET /api/status HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Eine vorhandene Verbindung wurde vom Remotehost geschlossen
+INFO:     127.0.0.1:56430 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:61958 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61958 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55635 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55635 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61958 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61958 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58843 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51341 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51341 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49670 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49670 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51341 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51341 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52546 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60709 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60709 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49960 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49960 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60709 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60709 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57521 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60709 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60709 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49960 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49960 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60709 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60709 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59576 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60709 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60709 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49960 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49960 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60709 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60709 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59758 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60709 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60709 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49960 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49960 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60709 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60709 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63224 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58597 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58597 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63565 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63565 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63565 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63565 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /tailwind.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /tailwind-config.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /logo.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/cable.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /knob_3d.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/bluetooth.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/chevron-down.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/globe.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/appstore.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/plus.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/sliders.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/bullseye.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/keyboard.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/clock.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/grid-3x3.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /keyboard.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/pencil.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/infinity.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/briefcase.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/zap.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/google-chrome.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/volume-2.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/arrow-left.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/search.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/close.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/check.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/reload.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/code.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons_bitmaps.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52629 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59841 - "GET /pixelarticons_list.json HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/download.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/firefox.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/edge.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/hexagon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/brave.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/file.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/layout.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/cloud.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/terminal.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/upload.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/docker.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/adobe-illustrator.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/android.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/github.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/adobe-photoshop.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/shuffle.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/play.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/pause.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/adobe-premier.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/arrow-up.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/camera.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/cut.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/trash.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/sun.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/copy.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/save.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/music.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/arrow-right.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/box.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/heart.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/frame-plus.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/video.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/draw-canvas-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/ai-video.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/figma.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/camera-2.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/animation.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/moon.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/gamepad.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/spotify.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/audio-lines.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/discord.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/volume-3.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/message.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/slack.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/microsoft-teams.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/notebook.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/microsoft-word.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/microsoft-excel.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/notebook-tabs.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/microsoft-powerpoint.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/diamond-gem.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/cloud-download.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/gmail.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/youtube.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/ai-file.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/calendar.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/ai-sheets.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/directions.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/image.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/note.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/card-id.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/translate.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/gemini.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/binary.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/cloud-server.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/earth-explore.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/chart-bar.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/book-open.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/article.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/chat.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/google-play.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/bookmark.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/eye.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/apple.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/lock.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/folder.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/disc.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/film.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/coffee.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/microsoft-outlook.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/steam.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/shield.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/whatsapp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/git-commit.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/database.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/database-zap.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/cpu.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/draw-canvas.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/flag.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/robot.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/draw.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/ruler-dimension-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/brush.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/cube-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/shapes-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/shapes.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/message-text.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/box-plus.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/cube-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/cube.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/volume-1.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/undo.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/volume-x.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/wifi.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/a-arrow-down-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/battery.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/a-arrow-up-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/a-arrow-down.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/a-arrow-up.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/abc-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/abc.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/achievement-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/achievement-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/achievement.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/achievement-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/adobe-illustrator-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/activity.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/adobe-illustrator-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/adobe-illustrator-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/adobe-indesign.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/adobe-indesign-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/adobe-indesign-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/adobe-indesign-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/adobe-photoshop-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/adobe-photoshop-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/adobe-premier-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/adobe-photoshop-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/aed-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/adobe-premier-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/adobe-premier-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/aed.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/agent.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/agent-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/agent-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/agent-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/ai-app-mac-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/ai-app-mac-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/ai-app-mac.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/ai-app-mac-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/ai-app-window-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/ai-app-window-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/ai-app-window-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/ai-app-window.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/ai-box-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/ai-box-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/ai-box-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/ai-box.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/ai-brain-sharp.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/ai-brain-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59841 - "GET /icons/pixelarticons/ai-brain.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63281 - "GET /icons/pixelarticons/ai-brain-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/ai-cpu-2-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55715 - "GET /icons/pixelarticons/ai-cpu-solid.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53013 - "GET /icons/pixelarticons/ai-cpu.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "GET /icons/pixelarticons/ai-cpu-2.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /icons/pixelarticons/ai-file-2-glyph.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /app_icon.png HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET / HTTP/1.1" 304 Not Modified
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Eine vorhandene Verbindung wurde vom Remotehost geschlossen
+INFO:     127.0.0.1:62147 - "GET /app.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:53013 - "GET /knob_3d.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50412 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53013 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64790 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62147 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50727 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50727 - "GET /keyboard.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:63397 - "GET /app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60953 - "GET /knob_3d.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:62777 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63397 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60953 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60953 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53950 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53950 - "GET /keyboard.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:56362 - "GET /knob_3d.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:55484 - "GET /app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65157 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55484 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56362 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56362 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56640 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56640 - "GET /knob_3d.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:56640 - "GET /app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56640 - "GET /icons/pixelarticons/rewind.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56620 - "GET /icons/pixelarticons/forward.svg HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60923 - "GET /keyboard.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:63963 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56620 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56640 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56640 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56640 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:56640 - "GET /knob_3d.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50816 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56640 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56620 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60923 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64577 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62789 - "GET / HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Eine vorhandene Verbindung wurde vom Remotehost geschlossen
+INFO:     127.0.0.1:62789 - "GET /keyboard.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49228 - "GET /app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54054 - "GET /knob_3d.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58325 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49228 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54054 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54054 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54054 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:54054 - "GET /knob_3d.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:54913 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54054 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49228 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62789 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58239 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58239 - "GET /keyboard.png HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:59634 - "GET /app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51757 - "GET /knob_3d.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:58742 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51757 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59634 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58239 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58239 - "GET / HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:58239 - "GET /knob_3d.js HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:50474 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58239 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59634 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59634 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63633 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56224 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50710 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52144 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51254 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51254 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52144 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52144 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54223 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54223 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54223 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52318 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50190 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50190 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54610 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50190 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56186 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56186 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50190 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50190 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63283 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63283 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59485 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63283 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57296 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63283 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63283 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60748 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49389 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62826 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49389 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54636 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54636 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49389 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49389 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60215 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60215 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58856 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60215 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61761 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61761 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60215 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60215 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60276 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62160 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62160 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57928 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57928 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62160 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62160 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64959 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64967 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54260 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50548 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54260 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54260 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59156 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59156 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54260 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54260 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62958 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54463 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54463 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52893 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52893 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54463 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54463 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53773 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51310 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51310 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60784 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60784 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60784 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60784 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51376 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60172 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60172 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61053 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61053 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60172 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60172 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50039 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57374 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50039 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50039 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53489 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53489 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53489 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53489 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55306 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55306 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58769 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55306 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64834 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55306 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64834 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55306 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61952 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61952 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61952 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59363 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50645 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Eine vorhandene Verbindung wurde vom Remotehost geschlossen
+INFO:     127.0.0.1:62361 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53728 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53728 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57790 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53728 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57790 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57790 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57790 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57790 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58419 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59142 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51355 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55156 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58825 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58825 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59540 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58825 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59540 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58825 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62483 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62483 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62483 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50336 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62483 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62483 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63659 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62483 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53564 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53564 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63659 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63659 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62483 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64528 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52842 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63851 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64702 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64702 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52708 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64702 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49875 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53257 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64159 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64159 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53726 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64159 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53726 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64159 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50955 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63990 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50955 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50955 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58629 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50955 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58629 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50955 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50955 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50955 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50955 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61575 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58427 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57777 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57777 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57777 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56136 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50664 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50664 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59660 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59660 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59660 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59660 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59660 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59660 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50664 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64023 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62978 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60964 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58111 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58111 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49754 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49754 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49754 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58111 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54083 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54083 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54083 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57893 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63101 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62351 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60538 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60538 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58248 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58248 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58248 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60538 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+c:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:460: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+c:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:469: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [40772]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:56222 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59169 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:460: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:469: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [45540]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:52461 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58645 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58646 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58645 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57648 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59117 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57648 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57648 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61210 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61210 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57648 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57648 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57648 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59456 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59456 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60338 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54996 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64530 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65221 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55248 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:65221 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65221 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65284 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65284 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65284 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65221 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65221 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61273 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54714 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54714 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65063 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65063 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65063 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54714 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51607 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60396 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60396 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52424 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52424 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52424 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60396 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61460 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57093 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57093 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55289 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55289 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55289 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55289 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55289 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55289 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55289 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61137 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61137 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55806 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61137 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55806 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61137 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55806 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58832 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55806 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55806 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61137 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61137 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61562 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61562 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61562 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61137 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55806 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61137 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55806 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61137 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55806 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61137 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55806 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55806 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65444 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65444 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65444 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52377 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65444 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52377 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65444 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65444 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56102 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56102 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56102 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56102 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50882 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50621 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50621 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63200 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63200 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63200 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50621 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50621 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50621 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50621 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50935 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63488 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:65495 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65495 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51438 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51438 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58182 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51438 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65495 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65495 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65495 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65495 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51438 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65495 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51438 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65495 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51438 - "POST /api/firmware/reboot-bootloader HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51438 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65495 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65495 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51438 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65495 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51438 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65495 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51438 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65495 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65495 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53839 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53839 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53839 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53839 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58144 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:61722 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61722 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61196 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61196 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61196 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61722 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:460: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:469: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [6196]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55822 - "GET /api/firmware/info HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:460: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:469: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [15324]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60801 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59864 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59865 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54499 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49670 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63088 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63088 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63088 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49670 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58986 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58986 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58986 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58513 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58986 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58513 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58986 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58513 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58513 - "POST /api/firmware/reboot-bootloader HTTP/1.1" 400 Bad Request
+INFO:     127.0.0.1:58986 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58986 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58513 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58986 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58513 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58513 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58513 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58513 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58513 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61152 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58513 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50023 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57145 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56774 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56774 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53039 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53039 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53039 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56774 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51095 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62398 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62398 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52673 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52673 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52673 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62398 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52729 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62728 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63381 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63381 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58863 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58863 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58863 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63381 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63381 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63381 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63381 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58788 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56411 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58788 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58788 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50166 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50166 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50166 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50166 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50166 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50166 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58788 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56832 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59493 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58437 - "POST /api/firmware/reboot-bootloader HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58437 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58179 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56826 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56826 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56826 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56826 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "POST /api/firmware/reboot-bootloader HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49708 - "GET /api/firmware/info HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:460: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:469: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [2344]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:57356 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54304 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52592 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56761 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52592 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52592 - "GET /api/firmware/info HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:460: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:469: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [42304]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59570 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65096 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64507 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60755 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64507 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64507 - "GET /api/firmware/info HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:460: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:469: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [40848]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61585 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61585 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61585 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61587 - "GET /api/status HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:460: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:469: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [39156]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:58603 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53889 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60626 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64422 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60626 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60626 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49753 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49753 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56187 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55788 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62238 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62238 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62238 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62238 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53032 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62238 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62238 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55788 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55788 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55788 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55788 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55788 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55788 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62238 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56133 - "POST /api/ports/disconnect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54214 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52024 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54214 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54214 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50192 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50192 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50192 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54214 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54214 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54214 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54214 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54863 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61854 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54863 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54863 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58475 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58475 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58475 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54863 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54863 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54863 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54863 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54863 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54863 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54863 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54863 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54863 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50220 - "POST /api/ports/disconnect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56402 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59073 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62180 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62180 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59811 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59811 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59811 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62180 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:466: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:475: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [46988]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51942 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56267 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56270 - "GET /api/status HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:466: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:475: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [28192]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54545 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56917 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55356 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51281 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55356 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55356 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50868 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57678 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58609 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57678 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57678 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57678 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60875 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60925 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60925 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62181 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:61888 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61888 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56928 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56928 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56928 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61888 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53129 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52331 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53129 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53129 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59874 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59874 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59874 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53129 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52573 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54841 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54841 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55142 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55142 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55142 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54841 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63885 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:61950 - "OPTIONS /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64818 - "OPTIONS /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60990 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64818 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53363 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53673 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57989 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59126 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50957 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63534 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62907 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54170 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50717 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49327 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52488 - "OPTIONS /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61817 - "OPTIONS /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61817 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52488 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63376 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56996 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56151 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56151 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56087 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64588 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56990 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57446 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57446 - "OPTIONS /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57446 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55353 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64773 - "OPTIONS /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62197 - "OPTIONS /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62197 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64773 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57409 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57907 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54976 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54976 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61736 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55450 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59216 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59216 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58929 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52241 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52241 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55427 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57748 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55125 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55125 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55125 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52380 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58613 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58613 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62528 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58721 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63619 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63619 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64045 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55011 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64122 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64122 - "OPTIONS /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64122 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50304 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50287 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50287 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64960 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51637 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49788 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49788 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57720 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58612 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57720 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57720 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59975 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59975 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59975 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57720 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53088 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55042 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54888 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55042 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55042 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55042 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55042 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51707 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50560 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64993 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64993 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65436 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65436 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65436 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64993 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58989 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58989 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58989 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52133 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52542 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52542 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60586 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60586 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60586 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60586 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Eine vorhandene Verbindung wurde vom Remotehost geschlossen
+INFO:     127.0.0.1:51738 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64133 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64133 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56750 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56750 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56750 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56750 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59335 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59311 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59311 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53418 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53418 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53418 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53418 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54112 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60003 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60003 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56869 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60003 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65501 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56869 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61176 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56487 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56487 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60314 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56487 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63144 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60314 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61043 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58272 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58272 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52116 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58272 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56005 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52116 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59988 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50724 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50724 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54679 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50724 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57403 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54679 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57591 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57591 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57591 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60164 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52344 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60164 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63607 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58597 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:61517 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51630 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51630 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52793 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57789 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53452 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59166 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56517 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49722 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62117 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62117 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62117 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61494 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62117 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59296 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62117 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57521 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57521 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63767 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63939 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62355 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62676 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62676 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:466: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:475: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [45912]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62938 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52737 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60973 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52737 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60207 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51208 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60207 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:466: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:475: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [49068]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62012 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64448 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64448 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64448 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64448 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50665 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64147 - "GET /api/firmware/info HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:466: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:475: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [40400]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51481 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55865 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59490 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59490 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56840 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:466: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:475: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [54780]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54739 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53880 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62346 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53880 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53880 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50629 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50629 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58354 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49670 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49670 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60395 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50629 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65154 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65154 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:466: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:475: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [54236]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53848 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56751 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:60136 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58514 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58514 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60136 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64671 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:466: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:475: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [27136]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62760 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52574 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57471 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58976 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:466: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:475: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [2180]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:55250 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54699 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54699 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54699 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58761 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52140 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58761 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54699 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:466: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:475: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [33028]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51889 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56930 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59033 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59033 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59033 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:466: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:475: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [49084]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:64288 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55602 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55602 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55562 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55602 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:466: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:475: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [56264]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:54545 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60306 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56283 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56283 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54678 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49966 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49966 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49966 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:466: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:475: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [21204]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:59673 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52308 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52890 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52891 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61405 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61405 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61405 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50935 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57169 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63366 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56139 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53709 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56251 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56251 - "GET /api/firmware/info HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Eine vorhandene Verbindung wurde vom Remotehost geschlossen
+INFO:     127.0.0.1:64393 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54845 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60646 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51063 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61281 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61281 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62410 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55687 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64723 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50930 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56446 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56446 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64559 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51882 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51882 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51882 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51882 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63746 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61216 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62241 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62814 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63746 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51801 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51801 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61654 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61654 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61654 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61654 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55558 - "GET /api/status HTTP/1.1" 200 OK
+c:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:468: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+c:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:477: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [53720]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:63456 - "GET /api/status HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:468: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:477: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [56500]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:58037 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50531 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62269 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61281 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51333 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58278 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58278 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63352 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56683 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59801 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60236 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63352 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53352 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53352 - "GET /api/firmware/info HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Eine vorhandene Verbindung wurde vom Remotehost geschlossen
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:468: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:477: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [22092]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51284 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60473 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55003 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55003 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49671 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51671 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51671 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63126 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51346 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:63126 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63126 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65186 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59781 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59781 - "GET /api/firmware/info HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Eine vorhandene Verbindung wurde vom Remotehost geschlossen
+INFO:     127.0.0.1:60344 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59740 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:50085 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54081 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60344 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49333 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49333 - "GET /api/firmware/info HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Eine vorhandene Verbindung wurde vom Remotehost geschlossen
+INFO:     127.0.0.1:52649 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51365 - "OPTIONS /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62369 - "OPTIONS /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49862 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61033 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59490 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61245 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56999 - "OPTIONS /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56999 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51989 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51989 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60084 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60084 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65232 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65232 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65232 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65232 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65232 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53896 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56367 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60437 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60437 - "OPTIONS /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60437 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51349 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51349 - "OPTIONS /api/firmware/reboot-bootloader HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51349 - "POST /api/firmware/reboot-bootloader HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51349 - "OPTIONS /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51349 - "POST /api/firmware/flash HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51349 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51349 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57292 - "OPTIONS /api/settings/brightness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57292 - "POST /api/settings/brightness HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57292 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56063 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:51269 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61206 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58893 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54717 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54493 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60691 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56902 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56902 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51254 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65365 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:55494 - "OPTIONS /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57307 - "OPTIONS /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57307 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55494 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57497 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53195 - "OPTIONS /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53195 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49178 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50173 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49670 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58595 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50020 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62449 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62449 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62449 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63379 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50746 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50746 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62951 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60804 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60804 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63554 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63554 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63554 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63554 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65153 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:56274 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59181 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49198 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64804 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49670 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56034 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62991 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61064 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:62021 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55452 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56611 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53025 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52504 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52504 - "OPTIONS /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52504 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52504 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52504 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52504 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63302 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63302 - "POST /api/icons/convert HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54991 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58094 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59338 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58094 - "OPTIONS /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54991 - "OPTIONS /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54991 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58094 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55310 - "OPTIONS /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55310 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50619 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61904 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49215 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57628 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64659 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:49215 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57628 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59451 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59451 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61339 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53429 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62391 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59451 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53056 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:58304 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62323 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65181 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63973 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63973 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56107 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:54953 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61828 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64617 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64617 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63006 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56385 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65509 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65509 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65509 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65509 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65509 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65509 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65509 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65509 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65509 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65509 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65509 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60754 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63313 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63313 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49387 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:61692 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51186 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49670 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60539 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51392 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53409 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53409 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52040 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52040 - "POST /api/hardware/live-macro HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61627 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57985 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64710 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64549 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63402 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:53863 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61473 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64549 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56681 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56681 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56681 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56681 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64128 - "GET /api/firmware/info HTTP/1.1" 200 OK
+Exception in callback _ProactorBasePipeTransport._call_connection_lost()
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost()>
+Traceback (most recent call last):
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\darko\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+ConnectionResetError: [WinError 10054] Eine vorhandene Verbindung wurde vom Remotehost geschlossen
+INFO:     127.0.0.1:52142 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:59883 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58558 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64626 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56529 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56529 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56529 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56529 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56529 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK

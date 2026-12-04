@@ -1,0 +1,12 @@
+value,footprint,quantity,references
+NeoPixel_LED_IN,Essential_Knob_Shared:WirePad_THT_D1.0mm_P2.2mm,1,['J3']
+InterBoard_Cable,Essential_Knob_Shared:Cable_1x06_P2.54mm_THT,1,['J1']
+TP_GND,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP2']
+TP_SDA,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP4']
+OLED_0.96_I2C,Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical,1,['J2']
+NeoPixel_5V,Essential_Knob_Shared:WirePad_THT_D1.0mm_P2.2mm,1,['J4']
+TP_LED,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP6']
+TP_SCL,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP5']
+TP_3V3,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP3']
+NeoPixel_GND,Essential_Knob_Shared:WirePad_THT_D1.0mm_P2.2mm,1,['J5']
+TP_5V,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP1']

@@ -1,0 +1,16 @@
+value,footprint,quantity,references
+TP_LED,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP6']
+TP_ENC_A,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP8']
+TP_ENC_B,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP9']
+InterBoard_Cable,Essential_Knob_Shared:Cable_1x06_P2.54mm_THT,1,['J5']
+TP_BTN,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP7']
+TP_SDA,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP4']
+QTPy_Right_Pads,Essential_Knob_Shared:QTPy_SidePads_1x06_P2.54mm,1,['J1']
+TP_GND,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP2']
+MountingHole_4.8mm,MountingHole:MountingHole_4.8mm,2,"['MH1', 'MH2']"
+TP_SCL,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP5']
+Switch_12mm_Pads,Essential_Knob_Shared:Switch_12mm_2Pad_P5.00mm,1,['J4']
+TP_3V3,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP3']
+Encoder_56_11,Essential_Knob_Shared:Encoder_56_11_3Pin_P2.50mm,1,['J3']
+TP_5V,Essential_Knob_Shared:TestPad_D1.5mm_DualVia,1,['TP1']
+QTPy_Left_Pads,Essential_Knob_Shared:QTPy_SidePads_1x03_P2.54mm,1,['J2']

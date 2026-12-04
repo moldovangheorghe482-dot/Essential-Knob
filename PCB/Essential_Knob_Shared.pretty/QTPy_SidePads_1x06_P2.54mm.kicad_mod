@@ -1,0 +1,83 @@
+(footprint "QTPy_SidePads_1x06_P2.54mm"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "6 adjacent THT solder pads (2.54mm pitch) for QT Py ESP32-S3 right side (A0-SCL)")
+  (tags "qtpy pads 1x06 2.54mm")
+
+  (property "Reference" "REF**" (at 0 -1.27 0)
+    (layer "F.SilkS")
+    (uuid "65e322c9-a86f-485b-9804-1ea973fdc082")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "QTPy_SidePads_1x06_P2.54mm" (at 0 1.27 0)
+    (layer "F.Fab")
+    (uuid "8daae9d2-fb83-426f-b55c-55401dc43ef1")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "934a63fa-7a9b-4421-93b1-dea95497ded1")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -1.1 -1.1)
+    (end 1.1 13.8)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "c2bd470d-8104-457e-97ff-3cb4bd686d57")
+  )
+
+  (pad "1" thru_hole roundrect
+    (at 0 0)
+    (size 1.7 1.7)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "4958fdc9-0980-40d5-8265-490161c5eea3")
+  )
+
+  (pad "2" thru_hole circle
+    (at 0 2.54)
+    (size 1.7 1.7)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "a069b6a4-fa47-4683-a886-c9643531e528")
+  )
+
+  (pad "3" thru_hole circle
+    (at 0 5.08)
+    (size 1.7 1.7)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "66bb5951-df3d-451c-910b-5e326a855d69")
+  )
+
+  (pad "4" thru_hole circle
+    (at 0 7.62)
+    (size 1.7 1.7)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "a3b2d30b-485d-4338-8be8-3778c1fecbec")
+  )
+
+  (pad "5" thru_hole circle
+    (at 0 10.16)
+    (size 1.7 1.7)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "f70831dc-83ae-4455-b669-6078f970daf8")
+  )
+
+  (pad "6" thru_hole circle
+    (at 0 12.7)
+    (size 1.7 1.7)
+    (drill 0.9)
+    (layers "*.Cu" "*.Mask")
+    (uuid "9dd3c1bb-25af-4390-976c-b177f1b23995")
+  )
+
+)

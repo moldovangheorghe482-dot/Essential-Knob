@@ -1,0 +1,59 @@
+(footprint "Encoder_56_11_3Pin_P2.50mm"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "Hollow-shaft encoder 56-11 3-pin THT footprint (2.50mm pitch, 1.2mm drill: A, GND, B)")
+  (tags "encoder 56-11 3pin 2.50mm")
+
+  (property "Reference" "REF**" (at 0 -1.27 0)
+    (layer "F.SilkS")
+    (uuid "64650e29-ea06-4c49-8cc7-578267b08d79")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "Encoder_56_11_3Pin_P2.50mm" (at 0 1.27 0)
+    (layer "F.Fab")
+    (uuid "128a5eb8-0799-49d4-8884-a784d07c5a04")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "9d42d170-2d3e-44c9-8f39-aaf9a965905f")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -1.35 -1.35)
+    (end 1.35 6.35)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "7dbc0644-8788-456a-82cd-92cda9b41cf4")
+  )
+
+  (pad "1" thru_hole roundrect
+    (at 0 0)
+    (size 2.2 2.2)
+    (drill 1.2)
+    (layers "*.Cu" "*.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "b7be45f6-2b79-40ab-b027-5ddb32b5c38a")
+  )
+
+  (pad "2" thru_hole circle
+    (at 0 2.5)
+    (size 2.2 2.2)
+    (drill 1.2)
+    (layers "*.Cu" "*.Mask")
+    (uuid "5cf24cfd-6339-4f78-9561-8dcc0111c4f1")
+  )
+
+  (pad "3" thru_hole circle
+    (at 0 5)
+    (size 2.2 2.2)
+    (drill 1.2)
+    (layers "*.Cu" "*.Mask")
+    (uuid "577164e2-eda5-4683-914d-c6851406e28d")
+  )
+
+)

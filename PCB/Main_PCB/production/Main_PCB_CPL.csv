@@ -1,0 +1,17 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"J1","QTPy_Right_Pads","QTPy_SidePads_1x06_P2.54mm",109.150000,-74.630000,0.000000,top
+"J2","QTPy_Left_Pads","QTPy_SidePads_1x03_P2.54mm",90.750000,-74.630000,0.000000,top
+"J3","Encoder_56_11","Encoder_56_11_3Pin_P2.50mm",76.620000,-110.100000,29.000000,top
+"J4","Switch_12mm_Pads","Switch_12mm_2Pad_P5.00mm",100.000000,-108.050000,180.000000,top
+"J5","InterBoard_Cable","Cable_1x06_P2.54mm_THT",116.200000,-100.600000,-90.000000,top
+"MH1","MountingHole_4.8mm","MountingHole_4.8mm",88.760000,-106.470000,0.000000,top
+"MH2","MountingHole_4.8mm","MountingHole_4.8mm",110.930000,-106.470000,0.000000,top
+"TP1","TP_5V","TestPad_D1.5mm_DualVia",111.000000,-101.000000,0.000000,top
+"TP2","TP_GND","TestPad_D1.5mm_DualVia",110.500000,-116.200000,0.000000,top
+"TP3","TP_3V3","TestPad_D1.5mm_DualVia",107.800000,-116.200000,0.000000,top
+"TP4","TP_SDA","TestPad_D1.5mm_DualVia",120.800000,-106.500000,0.000000,top
+"TP5","TP_SCL","TestPad_D1.5mm_DualVia",112.800000,-114.200000,0.000000,top
+"TP6","TP_LED","TestPad_D1.5mm_DualVia",114.300000,-116.200000,0.000000,top
+"TP7","TP_BTN","TestPad_D1.5mm_DualVia",105.100000,-108.050000,0.000000,top
+"TP8","TP_ENC_A","TestPad_D1.5mm_DualVia",85.800000,-112.800000,0.000000,top
+"TP9","TP_ENC_B","TestPad_D1.5mm_DualVia",88.800000,-116.200000,0.000000,top

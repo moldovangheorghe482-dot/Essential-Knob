@@ -1,0 +1,9 @@
+{
+    "name":  "com.essentialknob.companion",
+    "description":  "Essential Knob Companion Auto-Starter",
+    "path":  "C:\\Users\\darko\\Documents\\Essential Knob\\Essential Knob\\desktop\\native_host\\essential_knob_host.exe",
+    "type":  "stdio",
+    "allowed_origins":  [
+                            "chrome-extension://ingnmhbkgkofkcklheaecolpoljieodk/"
+                        ]
+}

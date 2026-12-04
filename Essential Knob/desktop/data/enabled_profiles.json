@@ -1,0 +1,170 @@
+[
+  {
+    "id": "google-chrome",
+    "name": "Google Chrome",
+    "icon": "google-chrome.svg",
+    "color": "#4285f4",
+    "process": "chrome.exe",
+    "macros": [
+      {
+        "slot": 1,
+        "name": "New Tab",
+        "shortcut": "CTRL+T",
+        "icon": "plus.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: New Tab",
+        "label": "New Tab"
+      },
+      {
+        "slot": 2,
+        "name": "Close Tab",
+        "shortcut": "CTRL+W",
+        "icon": "close.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: Close Tab",
+        "label": "Close Tab"
+      },
+      {
+        "slot": 3,
+        "name": "Reopen Tab",
+        "shortcut": "CTRL+SHIFT+T",
+        "icon": "undo.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: Reopen Tab",
+        "label": "Reopen Tab"
+      },
+      {
+        "slot": 4,
+        "name": "Next Tab",
+        "shortcut": "CTRL+TAB",
+        "icon": "arrow-right.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: Next Tab",
+        "label": "Next Tab"
+      },
+      {
+        "slot": 5,
+        "name": "Prev Tab",
+        "shortcut": "CTRL+SHIFT+TAB",
+        "icon": "arrow-left.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: Prev Tab",
+        "label": "Prev Tab"
+      },
+      {
+        "slot": 6,
+        "name": "Reload Page",
+        "shortcut": "CTRL+R",
+        "icon": "reload.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: Reload Page",
+        "label": "Reload Page"
+      },
+      {
+        "slot": 7,
+        "name": "Incognito",
+        "shortcut": "CTRL+SHIFT+N",
+        "icon": "eye.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: Incognito",
+        "label": "Incognito"
+      },
+      {
+        "slot": 8,
+        "name": "Bookmarks",
+        "shortcut": "CTRL+SHIFT+O",
+        "icon": "bookmark.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: Bookmarks",
+        "label": "Bookmarks"
+      },
+      {
+        "slot": 9,
+        "name": "History",
+        "shortcut": "CTRL+H",
+        "icon": "clock.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: History",
+        "label": "History"
+      },
+      {
+        "slot": 10,
+        "name": "Downloads",
+        "shortcut": "CTRL+J",
+        "icon": "download.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: Downloads",
+        "label": "Downloads"
+      },
+      {
+        "slot": 11,
+        "name": "DevTools",
+        "shortcut": "F12",
+        "icon": "code.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: DevTools",
+        "label": "DevTools"
+      },
+      {
+        "slot": 12,
+        "name": "Find on Page",
+        "shortcut": "CTRL+F",
+        "icon": "search.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: Find on Page",
+        "label": "Find on Page"
+      },
+      {
+        "slot": 13,
+        "name": "Zoom In",
+        "shortcut": "CTRL+PLUS",
+        "icon": "zoom-in.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: Zoom In",
+        "label": "Zoom In"
+      },
+      {
+        "slot": 14,
+        "name": "Zoom Out",
+        "shortcut": "CTRL+MINUS",
+        "icon": "zoom-out.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: Zoom Out",
+        "label": "Zoom Out"
+      },
+      {
+        "slot": 15,
+        "name": "Reset Zoom",
+        "shortcut": "CTRL+0",
+        "icon": "aspect-ratio.svg",
+        "type": "shortcut",
+        "color": "#4285f4",
+        "desc": "Google Chrome: Reset Zoom",
+        "label": "Reset Zoom"
+      },
+      {
+        "slot": 16,
+        "name": "Home",
+        "icon": "home.svg",
+        "shortcut": "State 1",
+        "type": "action",
+        "color": "#ef4444",
+        "desc": "Zurück zur Uhr / Home (State 1)"
+      }
+    ]
+  }
+]

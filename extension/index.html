@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="de" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Essential Options+</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="icons/icon-16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+    <link rel="icon" type="image/png" sizes="128x128" href="app_icon.png">
+    
+    <!-- Google Fonts: Orbitron, Chakra Petch, Plus Jakarta Sans, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Orbitron:wght@600;700;800;900&family=Chakra+Petch:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Local Tailwind CSS Engine -->
+    <script src="tailwind.js"></script>
+    <script src="tailwind-config.js"></script>
+
+    <style>
+        /* Suppress scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.28);
+        }
+
+        .pixelated {
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+        }
+
+        
+        /* Solid Pills & Borderless Theme (Volle Farben, keine Transparenz, kein Rand) */
+        button, 
+        .pill-solid, 
+        .pill-badge {
+            border: none !important;
+            outline: none !important;
+        }
+        
+        .active-pill {
+            background-color: #00ead0 !important;
+            color: #000000 !important;
+            font-weight: 800 !important;
+        }
+        .active-pill * {
+            color: #000000 !important;
+        }
+        .active-pill img {
+            filter: brightness(0) invert(0) !important;
+        }
+
+        /* Universal App UI Typography: Exclusively Plus Jakarta Sans (Rounded Geometric Sans) */
+        body, 
+        header, 
+        aside, 
+        main, 
+        nav, 
+        button, 
+        input, 
+        select, 
+        textarea,
+        span, 
+        p, 
+        h1, 
+        h2, 
+        h3, 
+        h4, 
+        label {
+            font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif !important;
+        }
+
+        /* Machined Rotary Dial Outer Bezel - GPU Accelerated */
+        .knob-outer-ring {
+            background: radial-gradient(circle at 50% 50%, #03060d 0%, #020409 60%, #000000 100%);
+            box-shadow: 
+                0 0 0 1px #0f172a,
+                0 0 0 4px #040711,
+                0 0 0 7px #1e293b,
+                0 0 0 10px #090e1a,
+                0 0 0 14px #334155,
+                0 25px 50px -10px rgba(0, 0, 0, 0.9),
+                inset 0 0 30px rgba(0, 0, 0, 0.9);
+            position: relative;
+            transform: translate3d(0, 0, 0);
+            will-change: transform, opacity;
+        }
+
+        /* Seamless Automotive Smoked Tinted Glass Cover Lens */
+        .tinted-glass-cover-lens {
+            position: absolute;
+            inset: 8px;
+            border-radius: 9999px;
+            background: radial-gradient(circle at 35% 25%, rgba(255, 255, 255, 0.08) 0%, rgba(15, 23, 42, 0.2) 30%, rgba(4, 7, 15, 0.4) 70%, rgba(2, 4, 8, 0.65) 100%);
+            box-shadow: 
+                inset 0 1px 2px rgba(255, 255, 255, 0.16),
+                inset 0 -2px 6px rgba(0, 0, 0, 0.7),
+                0 0 0 1px rgba(255, 255, 255, 0.04);
+            pointer-events: none;
+            z-index: 30;
+        }
+
+        /* Precise Mechanical Frosted Light Guide with Bleed Edge Barrier */
+        .frosted-diffuser-band {
+            background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.7) 0%, var(--halo-bleed, rgba(0, 234, 208, 0.35)) 55%, var(--halo-outer-bleed, rgba(0, 234, 208, 0.5)) 88%, #030712 100%);
+            box-shadow: 
+                0 0 0 3px #080c14,
+                0 0 0 5px #1e293b,
+                inset 0 0 18px var(--halo-inner, rgba(0, 234, 208, 0.6)),
+                inset 0 0 26px rgba(0, 0, 0, 0.85);
+            position: relative;
+            overflow: hidden;
+            z-index: 2;
+            transform: translate3d(0, 0, 0);
+            transition: background 300ms ease, box-shadow 300ms ease;
+        }
+        .frosted-diffuser-band.diffuser-dark {
+            background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.8) 0%, rgba(3, 7, 18, 0.95) 70%, #010307 100%) !important;
+            box-shadow: 
+                0 0 0 3px #080c14,
+                0 0 0 5px #1e293b,
+                inset 0 0 20px rgba(0, 0, 0, 0.9),
+                inset 0 0 30px rgba(0, 0, 0, 0.95) !important;
+        }
+
+        /* Deep Recessed Monochrome 0.96" OLED Chamber */
+        .oled-chamber-bezel {
+            background: #000000 !important;
+            border: none !important;
+            box-shadow: 
+                0 0 0 4px #0b0f19,
+                0 0 0 8px #1e293b,
+                inset 0 0 25px rgba(0, 0, 0, 1.0) !important;
+            transform: translate3d(0, 0, 0);
+            transition: opacity 320ms cubic-bezier(0.4, 0, 0.2, 1), transform 320ms cubic-bezier(0.4, 0, 0.2, 1), filter 320ms ease;
+        }
+        .oled-chamber-bezel *,
+        #interactive-knob-container .oled-chamber-bezel * {
+            color: #ffffff !important;
+        }
+        .oled-chamber-bezel.screen-off {
+            opacity: 0 !important;
+            transform: scale(0.92) !important;
+            filter: brightness(0) blur(1px) !important;
+        }
+
+        /* Authentic Digital Twin Futuristic OLED & Clock Typography (Orbitron / Chakra Petch) */
+        .font-clock,
+        #clock-digits-display,
+        #clock-seconds-display,
+        #volume-level-display,
+        #transition-title {
+            font-family: 'Orbitron', 'Chakra Petch', system-ui, sans-serif !important;
+        }
+
+        .font-oled,
+        #macro-app-header,
+        #macro-slot-label,
+        #transition-subtitle,
+        #profile-scroll-idx,
+        #profile-scroll-name,
+        #volume-mute-subtext {
+            font-family: 'Orbitron', 'Chakra Petch', system-ui, sans-serif !important;
+        }
+
+        /* Hardware Accelerated Composite Layers */
+        .knob-outer-ring, .frosted-diffuser-band, .oled-chamber-bezel {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        /* Universal Icon Color: ALL icons crisp monochrome WHITE by default across the entire app */
+        img.pixelated,
+        img.icon-white,
+        .icon-white:not(svg),
+        button img,
+        .rounded-full img {
+            filter: invert(1) brightness(1.15) !important;
+            transition: filter 160ms ease, transform 160ms ease;
+        }
+
+        /* HARDWARE EXCEPTION: Digital Twin OLED screen display inside the knob is ALWAYS pure white */
+        #interactive-knob-container .oled-chamber-bezel img,
+        .oled-chamber-bezel img,
+        .oled-chamber-bezel img.pixelated,
+        #screen-view-macro img,
+        #screen-view-clock img,
+        #screen-view-transition img,
+        #screen-view-boot img,
+        .keep-invert,
+        .keep-white {
+            filter: invert(1) brightness(1.15) !important;
+        }
+
+        /* OLED Chamber text is ALWAYS pure white, never inverted or filtered */
+        .oled-chamber-bezel p,
+        .oled-chamber-bezel h1,
+        .oled-chamber-bezel h2,
+        .oled-chamber-bezel h3,
+        .oled-chamber-bezel span,
+        .oled-chamber-bezel div {
+            color: #ffffff !important;
+            filter: none !important;
+        }
+
+        /* HIGHLIGHT EXCEPTION: ONLY when an icon is directly inside a solid turquoise / teal background pill or explicitly marked .icon-black, it turns crisp deep black */
+        .icon-black,
+        img.icon-black,
+        .icon-dark,
+        img.icon-dark,
+        .brightness-0,
+        img.brightness-0,
+        .active-pill img,
+        .active-pill > img,
+        .active-pill > div > img,
+        .tile-active img,
+        .tile-active > img,
+        .tile-active > div > img,
+        button.bg-logi-teal img,
+        [class~="bg-[#00ead0]"] img,
+        [class~="bg-logi-teal"] img,
+        div.bg-logi-teal img {
+            filter: brightness(0) invert(0) !important;
+        }
+
+        /* GUARANTEE: Marketplace back button, cards, profile list dropdown, drawer are WHITE by default */
+        #marketplace-back-btn img,
+        #marketplace-back-btn .pixelated,
+        #marketplace-stage img,
+        #marketplace-stage .marketplace-card img,
+        #profile-list-container button:not([class*="bg-[#00ead0]"]):not(.bg-logi-teal) img,
+        #profile-dropdown-btn img,
+        #macro-edit-pin img {
+            filter: invert(1) brightness(1.15) !important;
+        }
+
+        #marketplace-stage {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 100% !important;
+            max-height: 100% !important;
+            margin: 0 !important;
+            padding: 0 !important;
+            z-index: 30 !important;
+        }
+
+        #marketplace-header-bar {
+            position: sticky !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            z-index: 40 !important;
+            flex-shrink: 0 !important;
+        }
+
+        /* Hotspot Pins (Logitech Options+ Style) - Enlarged High-End Studio Pin */
+        .hotspot-pin {
+            transition: all 260ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hotspot-circle {
+            transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 240ms ease, border-color 240ms ease, background-color 240ms ease;
+        }
+        .hotspot-pin:hover .hotspot-circle {
+            transform: scale(1.12);
+            box-shadow: 0 0 26px rgba(0, 234, 208, 0.95), 0 0 50px rgba(0, 234, 208, 0.4);
+            border-color: #00ead0;
+            background-color: #1e2832;
+        }
+        .hotspot-pin:active .hotspot-circle {
+            transform: scale(0.95);
+        }
+
+        /* Logi Options+ Action Drawer Slide */
+        #action-drawer {
+            transition: transform 380ms cubic-bezier(0.16, 1, 0.3, 1), opacity 300ms ease;
+        }
+        #action-drawer.drawer-closed {
+            transform: translateX(105%);
+            pointer-events: none;
+            opacity: 0;
+        }
+        #marketplace-grid > * {
+            content-visibility: auto;
+            contain-intrinsic-size: 190px;
+        }
+        #knob-center-wrapper {
+            transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
+            contain: layout style;
+        }
+        @media (min-width: 1024px) {
+            #knob-center-wrapper.knob-drawer-open {
+                transform: translate3d(-195px, 0, 0) scale(0.86);
+            }
+        }
+
+        @keyframes kbBootPulse {
+            0%, 100% { transform: scale(0.94) translateZ(0); }
+            50% { transform: scale(1.02) translateZ(0); }
+        }
+        #boot-infinity-logo {
+            animation: kbBootPulse 1.6s ease-in-out infinite;
+            will-change: transform;
+        }
+
+        /* Custom Logi Options+ Tick Boxes (Checkboxes & Radio Buttons) */
+        input[type="checkbox"],
+        input[type="radio"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            min-width: 18px;
+            min-height: 18px;
+            background-color: #18181d;
+            border: 1.5px solid #3c3c4a;
+            display: inline-grid;
+            place-content: center;
+            cursor: pointer;
+            position: relative;
+            transition: background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease, transform 120ms ease;
+            vertical-align: middle;
+        }
+
+        input[type="checkbox"] {
+            border-radius: 6px;
+        }
+
+        input[type="radio"] {
+            border-radius: 9999px;
+        }
+
+        input[type="checkbox"]:hover,
+        input[type="radio"]:hover {
+            border-color: #00ead0;
+            background-color: #202028;
+        }
+
+        input[type="checkbox"]:focus-visible,
+        input[type="radio"]:focus-visible {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 234, 208, 0.25);
+        }
+
+        input[type="checkbox"]::after {
+            content: "";
+            width: 12px;
+            height: 12px;
+            background-color: #0f0f11;
+            -webkit-mask: url("icons/pixelarticons/check.svg") no-repeat center / contain;
+            mask: url("icons/pixelarticons/check.svg") no-repeat center / contain;
+            transform: scale(0);
+            transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        input[type="checkbox"]:checked {
+            background-color: #00ead0;
+            border-color: #00ead0;
+            box-shadow: 0 0 12px rgba(0, 234, 208, 0.28);
+        }
+
+        input[type="checkbox"]:checked::after {
+            transform: scale(1);
+        }
+
+        .pixel-check-teal {
+            display: inline-block;
+            background-color: #00ead0;
+            -webkit-mask: url("icons/pixelarticons/check.svg") no-repeat center / contain;
+            mask: url("icons/pixelarticons/check.svg") no-repeat center / contain;
+        }
+
+        input[type="radio"]::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 9999px;
+            background-color: #00ead0;
+            transform: scale(0);
+            transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        input[type="radio"]:checked {
+            border-color: #00ead0;
+            background-color: #102a27;
+            box-shadow: 0 0 12px rgba(0, 234, 208, 0.25);
+        }
+
+        input[type="radio"]:checked::after {
+            transform: scale(1);
+        }
+
+        /* Highlight radio option cards when selected */
+        label:has(> input[type="radio"]:checked) {
+            background-color: #252b2e;
+            box-shadow: inset 0 0 0 1.5px rgba(0, 234, 208, 0.55);
+        }
+
+        /* Custom Logi Options+ Range Sliders */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 20px;
+            background: transparent;
+            cursor: pointer;
+            --range-progress: 100%;
+        }
+
+        input[type="range"]:focus {
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 6px;
+            border-radius: 9999px;
+            background: linear-gradient(
+                to right,
+                #00ead0 0%,
+                #00ead0 var(--range-progress),
+                #282832 var(--range-progress),
+                #282832 100%
+            );
+            transition: background 100ms linear;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: #00ead0;
+            border: 3px solid #16161a;
+            margin-top: -6px;
+            box-shadow: 0 0 0 1px rgba(0, 234, 208, 0.45), 0 2px 8px rgba(0, 0, 0, 0.45);
+            transition: transform 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+        }
+
+        input[type="range"]:hover::-webkit-slider-thumb {
+            transform: scale(1.12);
+            box-shadow: 0 0 0 4px rgba(0, 234, 208, 0.22), 0 0 14px rgba(0, 234, 208, 0.45);
+        }
+
+        input[type="range"]:active::-webkit-slider-thumb {
+            transform: scale(1.18);
+            box-shadow: 0 0 0 6px rgba(0, 234, 208, 0.28), 0 0 18px rgba(0, 234, 208, 0.6);
+        }
+
+        input[type="range"]::-moz-range-track {
+            height: 6px;
+            border-radius: 9999px;
+            background: #282832;
+        }
+
+        input[type="range"]::-moz-range-progress {
+            height: 6px;
+            border-radius: 9999px;
+            background: #00ead0;
+        }
+
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            background: #00ead0;
+            border: 3px solid #16161a;
+            box-shadow: 0 0 0 1px rgba(0, 234, 208, 0.45), 0 2px 8px rgba(0, 0, 0, 0.45);
+            transition: transform 150ms ease, box-shadow 150ms ease;
+        }
+    </style>
+</head>
+<body class="flex flex-col w-screen h-screen bg-logi-canvas text-logi-text overflow-hidden select-none">
+
+    <!-- ============================================================ -->
+    <!-- LOGI OPTIONS+ TOP NAVIGATION BAR                             -->
+    <!-- ============================================================ -->
+    <header class="h-16 bg-[#16161a] px-6 flex items-center justify-between z-30 shrink-0">
+        
+        <!-- Left: Device Title & Status Pills -->
+        <div class="flex items-center space-x-4">
+            <div class="flex items-center space-x-2.5">
+                <img src="logo.png" class="w-7 h-7 object-contain" alt="Essential Studio">
+                <h1 id="header-device-title" class="text-sm font-bold tracking-wider uppercase text-white font-sans">
+                    Essential Knob
+                </h1>
+            </div>
+
+            <div class="h-4 w-[1px] bg-[#282830]"></div>
+
+            <!-- Connectivity Pill with Dynamic USB / Bluetooth Switching -->
+            <div class="relative">
+                <button type="button" id="device-connection-pill" data-click="toggleConnectionDropdown()" class="flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-[#103a2e] text-[#34d399] text-[11px] font-semibold hover:bg-[#154637] transition-all cursor-pointer shadow-sm active:scale-95" title="Verbindungsstatus (Kabel / Bluetooth). Klicken für Optionen." data-i18n-title="conn_pill_title">
+                    <span id="connection-pill-dot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    <img id="connection-pill-icon" src="icons/pixelarticons/cable.svg" class="w-3.5 h-3.5 pixelated" alt="Connection">
+                    <span id="connection-pill-label" data-i18n="conn_usb_connected">USB Verbunden</span>
+                    <img src="icons/pixelarticons/chevron-down.svg" class="w-3 h-3 pixelated opacity-50 ml-0.5" alt="Expand">
+                </button>
+
+                <!-- Connection Dropdown Popover (Logi Options+ Style) -->
+                <div id="connection-dropdown-menu" class="hidden absolute left-0 mt-2 w-72 rounded-3xl bg-[#1c1c22] shadow-2xl p-3 z-50">
+                    <div class="flex items-center justify-between pb-2 mb-2">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider" data-i18n="conn_type_title">Verbindungstyp</span>
+                        <span id="connection-mode-badge" class="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-[#103a2e] text-[#34d399]" data-i18n="conn_usb_badge">USB Kabel</span>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <!-- USB Cable Option -->
+                        <button type="button" 
+                                data-click="setConnectionType('usb')"
+                                id="conn-opt-usb"
+                                class="w-full p-2.5 rounded-2xl flex items-center justify-between text-left text-xs font-semibold transition cursor-pointer bg-[#24242c] hover:bg-[#2e2e36] text-white">
+                            <div class="flex items-center space-x-2.5">
+                                <div class="w-7 h-7 rounded-full bg-[#103a2e] flex items-center justify-center">
+                                    <img src="icons/pixelarticons/cable.svg" class="w-4 h-4 pixelated text-emerald-400" alt="USB">
+                                </div>
+                                <div>
+                                    <div class="font-bold text-slate-200" data-i18n="conn_usb_opt">USB-Kabel</div>
+                                    <div class="text-[10px] text-slate-400" data-i18n="conn_usb_desc">0ms Latenz & Firmware Flash</div>
+                                </div>
+                            </div>
+                            <span id="conn-check-usb" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        </button>
+
+                        <!-- Bluetooth Option -->
+                        <button type="button" 
+                                data-click="setConnectionType('bluetooth')"
+                                id="conn-opt-bt"
+                                class="w-full p-2.5 rounded-2xl flex items-center justify-between text-left text-xs font-semibold transition cursor-pointer bg-[#24242c] hover:bg-[#2e2e36] text-slate-300">
+                            <div class="flex items-center space-x-2.5">
+                                <div class="w-7 h-7 rounded-full bg-[#132d4b] flex items-center justify-center">
+                                    <img src="icons/pixelarticons/bluetooth.svg" class="w-4 h-4 pixelated text-sky-400" alt="BLE">
+                                </div>
+                                <div>
+                                    <div class="font-bold text-slate-200">Bluetooth (BLE)</div>
+                                    <div class="text-[10px] text-slate-400" data-i18n="conn_bt_desc">Drahtlos am Arbeitsplatz</div>
+                                </div>
+                            </div>
+                            <span id="conn-check-bt" class="w-2 h-2 rounded-full bg-transparent"></span>
+                        </button>
+                    </div>
+
+                    <!-- Port Details Section -->
+                    <div class="mt-3 pt-2.5 text-[10px] text-slate-400 flex items-center justify-between">
+                        <span id="conn-active-port-label">Port: USB Serial (1000 Hz)</span>
+                        <span class="text-emerald-400 font-bold">1000 Hz Sync</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right: Profile Dropdown & Action Controls -->
+        <div class="flex items-center space-x-3">
+            
+            <!-- Application Profile Pill Selector -->
+            <div id="profile-dropdown-wrapper" class="relative">
+                <button type="button" 
+                        id="profile-dropdown-btn" 
+                        data-click="toggleProfileDropdown()" 
+                        class="px-4 py-1.5 rounded-full bg-[#24242c] hover:bg-[#2e2e36] transition-all flex items-center space-x-2.5 text-xs font-semibold shadow-sm active:scale-95 cursor-pointer text-white">
+                    <img id="active-profile-icon" src="icons/pixelarticons/globe.svg" class="w-4 h-4 pixelated" alt="Profile">
+                    <span id="active-profile-name" class="tracking-wide">Google Chrome</span>
+                    <img src="icons/pixelarticons/chevron-down.svg" class="w-3.5 h-3.5 pixelated opacity-60" alt="Expand">
+                </button>
+
+                <!-- Profile Dropdown Menu (Logi Options+ Style) -->
+                <div id="profile-dropdown-menu" class="hidden absolute right-0 mt-2 w-72 rounded-3xl bg-[#1c1c22] shadow-2xl p-2.5 z-50">
+                    <div class="px-3 py-2 flex items-center justify-between">
+                        <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider" data-i18n="profile_menu_title">Profile & Apps</span>
+                        <span class="text-[10px] text-logi-teal font-semibold" data-i18n="profile_menu_mode">Options+ Modus</span>
+                    </div>
+                    
+                    <div class="py-1 max-h-60 overflow-y-auto" id="profile-list-container">
+                        <!-- Injected dynamically by JS -->
+                    </div>
+
+                    <div class="pt-1.5 space-y-1 border-t border-white/5 mt-1">
+                        <button type="button" 
+                                data-click="switchTab('marketplace'); toggleProfileDropdown();" 
+                                class="w-full px-3.5 py-2 rounded-full text-left text-xs font-semibold text-[#00ead0] bg-[#24242c] hover:bg-[#2e2e36] flex items-center space-x-2 transition cursor-pointer my-1">
+                            <img src="icons/pixelarticons/appstore.svg" class="w-3.5 h-3.5 pixelated icon-white opacity-90" style="filter: invert(1) brightness(1.15);" alt="Marketplace">
+                            <span data-i18n="profile_add_marketplace">Aus Marketplace hinzufügen...</span>
+                        </button>
+                        <button type="button" 
+                                data-click="addNewProfilePrompt()" 
+                                class="w-full px-3.5 py-2 rounded-full text-left text-xs font-semibold text-slate-200 bg-[#24242c] hover:bg-[#2e2e36] flex items-center space-x-2 transition cursor-pointer my-1">
+                            <img src="icons/pixelarticons/plus.svg" class="w-3.5 h-3.5 pixelated opacity-80" alt="Add">
+                            <span data-i18n="profile_create_empty">Leeres Profil erstellen...</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Global Settings Icon Button -->
+            <button type="button" 
+                    id="btn-open-settings"
+                    data-click="openSettingsModal()" 
+                    class="w-9 h-9 rounded-full bg-[#24242c] hover:bg-[#2e2e36] flex items-center justify-center transition active:scale-95 cursor-pointer" 
+                    title="Einstellungen & ESP32-S3 Firmware Flasher"
+                    data-i18n-title="settings_btn_title">
+                <img src="icons/pixelarticons/sliders.svg" class="w-4 h-4 pixelated opacity-80 hover:opacity-100 icon-white" alt="Settings">
+            </button>
+        </div>
+    </header>
+
+    <!-- ============================================================ -->
+    <!-- MAIN WORKSPACE: LEFT RAIL + CENTER STAGE + RIGHT DRAWER      -->
+    <!-- ============================================================ -->
+    <div id="main-workspace-shell" class="flex flex-1 relative overflow-x-clip overflow-y-hidden">
+
+        <!-- 1. LEFT NAVIGATION RAIL (Logitech Options+ Style) -->
+        <nav class="w-64 bg-[#141418] p-4 flex flex-col justify-between shrink-0 z-20">
+            <div class="space-y-4">
+                <!-- Knob Modes & Functions -->
+                <div id="nav-knob-section" class="space-y-2">
+                    <p class="px-4 pt-1 pb-1 text-[11px] font-bold tracking-wider text-slate-400 uppercase" data-i18n="nav_section_title">
+                        Modi & Funktionen
+                    </p>
+
+                    <!-- Nav Button: Uhr / Standby (Default Active Solid Pill) -->
+                    <button type="button" 
+                            id="nav-tab-clock" 
+                            data-click="switchTab('clock')" 
+                            class="w-full px-4 py-2.5 rounded-full flex items-center space-x-3 text-xs font-bold transition-all group bg-[#00ead0] text-black shadow-md shadow-[#00ead0]/20 cursor-pointer active-pill">
+                        <img src="icons/pixelarticons/clock.svg" class="w-4 h-4 pixelated brightness-0 icon-dark" style="filter: brightness(0) invert(0) !important;" alt="Clock">
+                        <span data-i18n="nav_clock">Uhr / Standby</span>
+                    </button>
+
+                    <!-- Nav Button: Makro-Modus -->
+                    <button type="button" 
+                            id="nav-tab-macro" 
+                            data-click="switchTab('macro')" 
+                            class="w-full px-4 py-2.5 rounded-full flex items-center space-x-3 text-xs font-semibold text-slate-300 bg-[#1e1e24] hover:bg-[#282830] transition-all group cursor-pointer">
+                        <img src="icons/pixelarticons/grid-3x3.svg" class="w-4 h-4 pixelated opacity-70 group-hover:opacity-100" alt="Macros">
+                        <span data-i18n="nav_macro">Makro-Modus</span>
+                    </button>
+
+                    <!-- Nav Button: Profil-Marketplace -->
+                    <button type="button" 
+                            id="nav-tab-marketplace" 
+                            data-click="switchTab('marketplace')" 
+                            class="w-full px-4 py-2.5 rounded-full flex items-center space-x-3 text-xs font-semibold text-slate-300 bg-[#1e1e24] hover:bg-[#282830] transition-all group cursor-pointer">
+                        <img src="icons/pixelarticons/appstore.svg" class="w-4 h-4 pixelated opacity-70 group-hover:opacity-100" alt="Marketplace">
+                        <span data-i18n="nav_marketplace">Marketplace</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bottom Device Specs Pill -->
+            <div class="p-4 rounded-3xl bg-[#1c1c22] text-[11px] text-slate-400">
+                <div id="device-specs-knob" class="space-y-2">
+                    <div class="flex items-center justify-between text-white font-semibold">
+                        <span data-i18n="specs_firmware">Firmware</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#282832] text-slate-300 text-[10px]">v2.4.0</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <span data-i18n="specs_polling">Abtastrate</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-[#282832] text-slate-300 text-[10px]">1000 Hz</span>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- 2. CENTER STAGE: DIGITAL TWIN WITH 3D MORPH & LOGI OPTIONS+ HOTSPOT -->
+        <main id="knob-stage" class="flex-1 relative overflow-hidden bg-radial from-[#202022] to-[#121214]">
+            <!-- Knob Center Stage Wrapper (Isolates flex-centering strictly to the knob assembly) -->
+            <div id="knob-center-wrapper" class="absolute inset-0 w-full h-full flex items-center justify-center" style="will-change: transform, opacity;">
+                <!-- Hotspot Overlay: Single Top-Right Pencil Ball (Active in Macro Mode) -->
+                <div id="hotspot-overlay" class="absolute inset-0 pointer-events-none z-20 flex items-center justify-center">
+                <!-- Single Top-Right Pencil Ball (Clean Standalone Orb, Shifted Right) -->
+                <div id="macro-edit-pin" 
+                     class="hotspot-pin pointer-events-auto absolute translate-x-[250px] -translate-y-[135px] sm:translate-x-[270px] sm:-translate-y-[145px] cursor-pointer group z-25 transition-all duration-300"
+                     data-click="toggleMorphMode()" 
+                     title="16 Makros im 3D-Morph Studio bearbeiten [M]"
+                     data-i18n-title="macro_edit_pin_title">
+                    <div class="hotspot-circle w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#24242c] hover:bg-[#2c2c36] flex items-center justify-center shadow-2xl transition-all">
+                        <img src="icons/pixelarticons/pencil.svg" class="w-6 h-6 sm:w-7 sm:h-7 pixelated" alt="Edit Macros">
+                    </div>
+                </div>
+            </div>
+
+            <!-- EXACT DIGITAL TWIN ASSEMBLY TRANSFERRED FROM BACKUP (All 7 Screens + 16 Diffuse LEDs) -->
+            <div id="interactive-knob-container" class="relative w-[320px] h-[320px] sm:w-[410px] sm:h-[410px] flex items-center justify-center rounded-full knob-outer-ring transition-all duration-200 active:scale-[0.985] cursor-pointer shrink-0">
+            
+            <!-- Realistic Diffuse Frosted Halo Channel with Contained Bleed Edge (Wider Diffuser Ring) -->
+            <div id="knob-halo-container" class="relative w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] rounded-full frosted-diffuser-band flex items-center justify-center transition-all duration-100 overflow-hidden pointer-events-none">
+                
+                <!-- 16 Realistic Diffuse LED Lobe Sectors -->
+                <div id="diffuse-led-ring-overlay" class="absolute inset-0 pointer-events-none">
+                    <!-- Injected dynamically by JS -->
+                </div>
+
+                <!-- Deep Recessed Chamber: Pure Monochrome 0.96" 128x64 OLED Display (Enlarged) -->
+                <div class="relative w-[172px] h-[172px] sm:w-[226px] sm:h-[226px] rounded-full oled-chamber-bezel flex flex-col items-center justify-center p-3 overflow-hidden text-white pointer-events-none">
+                    
+                    <!-- State 0: Boot Infinity Screen -->
+                    <div id="screen-view-boot" class="hidden flex flex-col items-center justify-center text-white">
+                        <div class="flex items-center justify-center">
+                            <img id="boot-infinity-logo" src="icons/pixelarticons/infinity.svg" class="w-16 h-16 invert pixelated transition-all duration-300" alt="Infinity">
+                        </div>
+                    </div>
+
+                    <!-- Mode Switch Transition Screen (Pixelarticon + Label) -->
+                    <div id="screen-view-transition" class="hidden flex flex-col items-center justify-center text-white w-full px-2">
+                        <div class="my-2 flex items-center justify-center" id="transition-icon-container">
+                            <img src="icons/pixelarticons/briefcase.svg" class="w-11 h-11 invert pixelated" alt="Mode">
+                        </div>
+                        <h2 class="text-white font-clock font-bold text-sm sm:text-[15px] tracking-widest text-center mt-1" id="transition-title">
+                            WORK MODE
+                        </h2>
+                        <p class="text-slate-400 font-oled text-[8px] sm:text-[9px] tracking-widest text-center mt-1" id="transition-subtitle">
+                            MACROS READY
+                        </p>
+                    </div>
+
+                    <!-- State 1: Clock Screen (Enlarged Orbitron Digits) -->
+                    <div id="screen-view-clock" class="flex flex-col items-center justify-center text-white">
+                        <div class="w-2 h-2 rounded-full bg-white mb-2.5"></div>
+                        
+                        <h2 class="text-white font-clock font-extrabold text-[36px] sm:text-[45px] tracking-wider text-center leading-none" id="clock-digits-display">
+                            11:49
+                        </h2>
+
+                        <p class="text-white font-clock font-bold text-[13px] sm:text-[15px] tracking-widest text-center mt-3" id="clock-seconds-display">
+                            · 14 ·
+                        </p>
+                    </div>
+
+                    <!-- State 4: Macro Menu (Pure Monochrome White Orbitron Typography) -->
+                    <div id="screen-view-macro" class="hidden flex flex-col items-center justify-center text-white w-full px-2">
+                        <p class="text-slate-400 font-oled text-[9px] sm:text-[10px] uppercase tracking-wider text-center truncate max-w-[170px]" id="macro-app-header">
+                            CHROME
+                        </p>
+                        <div class="my-2 flex items-center justify-center" id="macro-icon-container">
+                            <img src="icons/pixelarticons/zap.svg" class="w-11 h-11 invert pixelated" alt="Macro">
+                        </div>
+                        <p class="text-white font-oled font-bold text-xs sm:text-[13px] text-center truncate max-w-[180px]" id="macro-slot-label">
+                            NEW TAB
+                        </p>
+                    </div>
+
+                    <!-- State 4b: Profile Scroll Carousel Browser -->
+                    <div id="screen-view-profiles" class="hidden flex flex-col items-center justify-center text-white w-full px-2">
+                        <p class="text-slate-400 font-oled text-[8px] sm:text-[9px] uppercase tracking-wider text-center" id="profile-scroll-idx">
+                            PROFIL 01/01
+                        </p>
+                        <div class="my-2 flex items-center justify-center" id="profile-scroll-icon">
+                            <img src="icons/pixelarticons/google-chrome.svg" class="w-11 h-11 invert pixelated" alt="Google Chrome">
+                        </div>
+                        <p class="text-white font-oled font-bold text-xs sm:text-[13px] text-center truncate max-w-[180px]" id="profile-scroll-name">
+                            GOOGLE CHROME
+                        </p>
+                    </div>
+
+                    <!-- State 8: Volume (Pure Clean OLED View) -->
+                    <div id="screen-view-volume" class="hidden flex flex-col items-center justify-center text-white">
+                        <div class="my-1.5 flex items-center justify-center" id="volume-icon-container">
+                            <img src="icons/pixelarticons/volume-2.svg" class="w-10 h-10 invert pixelated" alt="Volume">
+                        </div>
+                        <h2 class="text-white font-clock font-bold text-3xl sm:text-[42px] tracking-wider text-center mt-1" id="volume-level-display">
+                            50%
+                        </h2>
+                        <p class="text-white font-oled text-[10px] sm:text-[11px] tracking-widest text-center mt-1" id="volume-mute-subtext">
+                            · VOLUME ·
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Seamless Full-Face Automotive Smoked Tinted Glass Cover Lens -->
+            <div class="tinted-glass-cover-lens"></div>
+        </div>
+    </div> <!-- Close knob-center-wrapper -->
+
+            <!-- 4. PROFILE MARKETPLACE VIEW (App Hub for Pre-configured Profiles) -->
+            <div id="marketplace-stage" class="hidden absolute inset-0 w-full h-full bg-[#0f0f11] z-30 flex flex-col overflow-hidden">
+                <!-- Streamlined Modern Header: Circular Back Orb + Search Bar + Category Filter Pills -->
+                <div id="marketplace-header-bar" class="px-5 sm:px-6 py-3.5 flex flex-wrap items-center gap-3 shrink-0 bg-[#16161a] shadow-md z-40">
+                    <!-- Circular Back Button Orb ("Kugel mit dem Zurück-Icon") -->
+                    <button type="button" 
+                            id="marketplace-back-btn"
+                            data-click="returnFromMarketplace()" 
+                            class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#24242c] hover:bg-[#303038] active:bg-[#383842] flex items-center justify-center transition-all shadow-md active:scale-95 cursor-pointer shrink-0 group"
+                            title="Zurück zum Knob [Esc]"
+                            data-i18n-title="marketplace_back_title">
+                        <img src="icons/pixelarticons/arrow-left.svg" class="w-5 h-5 pixelated group-hover:-translate-x-0.5 transition-transform icon-white" style="filter: invert(1) brightness(1.15) !important;" alt="Zurück">
+                    </button>
+
+                    <!-- Search Bar ("daneben die Suchleiste") -->
+                    <div class="relative flex-1 min-w-[200px] sm:flex-none sm:w-72 xl:w-80 shrink-0">
+                        <img src="icons/pixelarticons/search.svg" class="w-4 h-4 pixelated absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50 icon-white" style="filter: invert(1) brightness(1.15) !important;" alt="Search">
+                        <input type="text" 
+                               id="marketplace-search-input" 
+                               data-input="filterMarketplaceCards(this.value)" 
+                               placeholder="Programme suchen (z.B. Blender, Logic)..." 
+                               data-i18n-placeholder="marketplace_search_placeholder"
+                               class="w-full bg-[#222228] focus:bg-[#2a2a32] rounded-full pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition">
+                    </div>
+
+                    <!-- Category Filter Pills -->
+                    <div class="flex items-center space-x-2 overflow-x-auto py-1 scrollbar-none basis-full xl:basis-auto xl:flex-1 min-w-0" id="marketplace-category-bar">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Scrollable Grid of 16-Macro Profiles -->
+                <div id="marketplace-scroll-container" class="flex-1 overflow-y-auto p-6 sm:p-8">
+                    <div id="marketplace-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Injected by JS -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- 3. RIGHT SLIDE-OVER ACTION DRAWER: 16-KANAL MAKRO STUDIO -->
+        <aside id="action-drawer" class="drawer-closed absolute right-0 top-0 bottom-0 w-[420px] max-w-[95vw] bg-[#16161a] z-30 shadow-2xl flex flex-col">
+            
+            <!-- Drawer Header -->
+            <div class="p-5 flex items-center justify-between shrink-0 bg-[#1c1c22]">
+                <div>
+                    <div class="flex items-center space-x-2">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-logi-teal">3D Morph Studio</span>
+                        <span id="drawer-active-profile-badge" class="px-3 py-1 rounded-full text-[10px] font-bold bg-[#26262e] text-[#00ead0]">Google Chrome</span>
+                    </div>
+                    <h3 class="text-base font-bold text-white tracking-wide mt-0.5" data-i18n="drawer_title">
+                        16-Kanal Makro Editor
+                    </h3>
+                </div>
+                <button type="button" 
+                        data-click="closeControlDrawer()" 
+                        class="w-8 h-8 rounded-full bg-[#26262e] hover:bg-[#34343e] flex items-center justify-center transition active:scale-95 cursor-pointer" 
+                        title="Schließen & Morph beenden"
+                        data-i18n-title="drawer_close_title">
+                    <img src="icons/pixelarticons/close.svg" class="w-4 h-4 pixelated opacity-70 hover:opacity-100" alt="Close">
+                </button>
+            </div>
+
+            <!-- 16 Macro Slots Quick Selector Matrix -->
+            <div class="p-4 shrink-0 bg-[#18181d]">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400" data-i18n="drawer_slots_label">LED-Slot wählen (1 bis 16)</span>
+                    <span id="selected-slot-indicator" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-[#103a2e] text-[#34d399]">Slot 01</span>
+                </div>
+                <div class="grid grid-cols-8 gap-1.5" id="macro-slots-chips-container">
+                    <!-- 16 Slot buttons injected dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- In-Depth Macro Customizer Form -->
+            <div class="flex-1 overflow-y-auto p-5 space-y-4" id="macro-editor-form">
+                
+                <!-- Macro Title -->
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400" data-i18n="drawer_macro_name">Makro-Name</label>
+                    <input type="text" 
+                           id="edit-macro-name" 
+                           data-input="onMacroFormChange()" 
+                           placeholder="z.B. Nächster Tab, Extrude, Snipping Tool..." 
+                           data-i18n-placeholder="drawer_macro_name_placeholder"
+                           class="w-full bg-[#222228] focus:bg-[#2a2a32] rounded-full px-4 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] font-semibold transition">
+                </div>
+
+                <!-- Action Type Selector -->
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400" data-i18n="drawer_action_type">Aktionstyp</label>
+                    <div class="grid grid-cols-3 gap-2" id="action-type-selector">
+                        <button type="button" data-click="setActionType('shortcut')" id="type-btn-shortcut" class="px-4 py-2 rounded-full text-center text-xs font-extrabold transition cursor-pointer bg-[#00ead0] text-black shadow-sm active-pill" data-i18n="drawer_type_shortcut">
+                            Shortcut
+                        </button>
+                        <button type="button" data-click="setActionType('action')" id="type-btn-action" class="px-4 py-2 rounded-full text-center text-xs font-semibold text-slate-300 bg-[#222228] hover:bg-[#2c2c34] transition cursor-pointer" data-i18n="drawer_type_system">
+                            System
+                        </button>
+                        <button type="button" data-click="setActionType('text')" id="type-btn-text" class="px-4 py-2 rounded-full text-center text-xs font-semibold text-slate-300 bg-[#222228] hover:bg-[#2c2c34] transition cursor-pointer" data-i18n="drawer_type_text">
+                            Textbaustein
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Shortcut Recorder Field -->
+                <div class="space-y-1.5" id="field-shortcut-container">
+                    <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400 flex items-center justify-between">
+                        <span data-i18n="drawer_shortcut_label">Tastenkombination</span>
+                        <span class="text-[9px] text-logi-teal font-normal" data-i18n="drawer_shortcut_hint">Klicken & Taste drücken zum Aufzeichnen</span>
+                    </label>
+                    <div class="relative">
+                        <input type="text" 
+                               id="edit-macro-shortcut" 
+                               data-keydown="recordMacroKey(event)" 
+                               data-input="onMacroFormChange()" 
+                               placeholder="z.B. Ctrl + Tab oder Win + Shift + S" 
+                               data-i18n-placeholder="drawer_shortcut_placeholder"
+                               class="w-full bg-[#222228] focus:bg-[#2a2a32] rounded-full px-4 py-2.5 text-xs text-white font-semibold placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition">
+                    </div>
+                </div>
+
+                <!-- System Action Field (shown when type === 'action') -->
+                <div class="space-y-1.5 hidden" id="field-action-container">
+                    <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">System- / Medienaktion</label>
+                    <select id="edit-macro-system"
+                            data-input="onMacroFormChange()"
+                            class="w-full bg-[#222228] rounded-full px-4 py-2.5 text-xs text-white font-semibold focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition">
+                        <option value="Play / Pause">Medien: Play / Pause</option>
+                        <option value="Nächster Track">Medien: Nächster Track</option>
+                        <option value="Vorheriger Track">Medien: Vorheriger Track</option>
+                        <option value="Lautstärke +">Audio: Lautstärke +</option>
+                        <option value="Lautstärke −">Audio: Lautstärke −</option>
+                        <option value="Stumm (Mute)">Audio: Stumm (Mute)</option>
+                        <option value="Bildschirm sperren">Windows: Bildschirm sperren (Win+L)</option>
+                        <option value="Snipping Tool">Windows: Screenshot (Win+Shift+S)</option>
+                        <option value="State 1">Essential: Zurück zur Uhr (Home)</option>
+                    </select>
+                </div>
+
+                <!-- Text Snippet Field (shown when type === 'text') -->
+                <div class="space-y-1.5 hidden" id="field-text-container">
+                    <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Textbaustein</label>
+                    <textarea id="edit-macro-text"
+                              rows="3"
+                              data-input="onMacroFormChange()"
+                              placeholder="Text eingeben, der beim Drücken eingefügt wird..."
+                              class="w-full bg-[#222228] focus:bg-[#2a2a32] rounded-2xl px-4 py-2.5 text-xs text-white font-semibold placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition resize-none"></textarea>
+                </div>
+
+                <!-- Pixelarticon Selection (Access to all 5,646 Icons with Search & Categories) -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400" data-i18n="drawer_icon_label">Icon wählen</label>
+                        <span id="macro-icon-count-badge" class="text-[10px] text-[#00ead0] font-bold px-2.5 py-0.5 rounded-full bg-[#103a2e]">5.646 Icons</span>
+                    </div>
+
+                    <!-- Search Input for all 5,646 Icons -->
+                    <div class="relative">
+                        <img src="icons/pixelarticons/search.svg" class="w-3.5 h-3.5 pixelated absolute left-3 top-1/2 -translate-y-1/2 opacity-50 icon-white" style="filter: invert(1) brightness(1.15) !important;" alt="Search">
+                        <input type="text" 
+                               id="macro-icon-search-input" 
+                               data-input="filterMacroIcons(this.value)" 
+                               placeholder="Über 5.600 Icons durchsuchen (z.B. zap, save, volume)..." 
+                               data-i18n-placeholder="drawer_icon_search_placeholder"
+                               class="w-full bg-[#222228] focus:bg-[#2a2a32] rounded-full pl-9 pr-4 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition">
+                    </div>
+
+                    <!-- Category Pills -->
+                    <div class="flex items-center space-x-1.5 overflow-x-auto pb-1" id="macro-icon-category-bar">
+                        <!-- Injected by JS -->
+                    </div>
+
+                    <!-- Selected Icon Preview Badge -->
+                    <div id="macro-icon-selected-badge" class="text-[11px] text-slate-300 flex items-center justify-between px-3.5 py-2 bg-[#222228] rounded-full">
+                        <span class="text-slate-400" data-i18n="drawer_icon_selected">Ausgewählt:</span>
+                        <div class="flex items-center space-x-2 font-bold text-white">
+                            <img id="macro-icon-preview-mini" src="icons/pixelarticons/zap.svg" class="w-4 h-4 pixelated icon-white" style="filter: invert(1) brightness(1.15) !important;" alt="Icon">
+                            <span id="macro-icon-name-mini" class="text-xs">zap.svg</span>
+                        </div>
+                    </div>
+
+                    <!-- Scrollable Grid of Pixelarticons -->
+                    <div class="grid grid-cols-6 gap-2 p-3 bg-[#1c1c22] rounded-3xl max-h-52 overflow-y-auto" id="macro-icon-picker-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Slot LED Color Accent -->
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400" data-i18n="drawer_led_color">LED-Farbe für diesen Slot</label>
+                    <div class="flex items-center space-x-2.5 p-3 bg-[#1c1c22] rounded-full overflow-x-auto" id="macro-color-picker-row">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Description / Notes -->
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400" data-i18n="drawer_desc_label">Beschreibung & Tooltip</label>
+                    <input type="text" 
+                           id="edit-macro-desc" 
+                           data-input="onMacroFormChange()" 
+                           placeholder="Kurze Funktionserklärung..." 
+                           data-i18n-placeholder="drawer_desc_placeholder"
+                           class="w-full bg-[#222228] focus:bg-[#2a2a32] rounded-full px-4 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition">
+                </div>
+
+                <!-- Test Macro Button -->
+                <div class="pt-2">
+                    <button type="button" 
+                            data-click="testCurrentEditedMacro()" 
+                            class="w-full py-2.5 rounded-full bg-[#24242c] hover:bg-[#32323c] text-xs font-semibold text-slate-200 hover:text-white flex items-center justify-center space-x-2 transition cursor-pointer">
+                        <img src="icons/pixelarticons/zap.svg" class="w-4 h-4 pixelated" alt="Test">
+                        <span data-i18n="drawer_test_btn">Dieses Makro auf dem Knob testen</span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Drawer Footer -->
+            <div class="p-4 bg-[#18181d] flex items-center justify-between shrink-0">
+                <button type="button" 
+                        data-click="resetCurrentSlotToDefault()" 
+                        class="text-xs font-semibold text-slate-400 hover:text-white px-3 py-1.5 rounded-full hover:bg-[#24242c] transition cursor-pointer"
+                        data-i18n="drawer_reset_btn">
+                    Slot zurücksetzen
+                </button>
+                <button type="button" 
+                        data-click="closeControlDrawer()" 
+                        title="Fertig & Schließen"
+                        data-i18n-title="drawer_done_btn"
+                        aria-label="Fertig & Schließen"
+                        class="w-10 h-10 rounded-full bg-[#00ead0] text-black hover:brightness-110 active:scale-95 transition shadow-sm cursor-pointer flex items-center justify-center active-pill">
+                    <img src="icons/pixelarticons/check.svg" class="w-4 h-4 pixelated invert-0" alt="Done">
+                </button>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" class="fixed top-20 right-5 z-50 flex flex-col items-end space-y-2 pointer-events-none"></div>
+
+    <!-- ============================================================ -->
+    <!-- NEW PROFILE IN-APP MODAL                                     -->
+    <!-- ============================================================ -->
+    <div id="new-profile-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0a0a0c]/85">
+        <div class="w-full max-w-md bg-[#16161a] rounded-3xl shadow-2xl p-6 space-y-4 text-logi-text">
+            <div class="flex items-center justify-between">
+                <h3 id="new-profile-modal-title" class="text-sm font-extrabold text-white tracking-wide">Neues Profil erstellen</h3>
+                <button type="button" data-click="closeNewProfileModal()" title="Schließen" aria-label="Schließen" class="w-8 h-8 rounded-full bg-[#24242c] hover:bg-[#303038] flex items-center justify-center cursor-pointer transition">
+                    <img src="icons/pixelarticons/close.svg" class="w-3.5 h-3.5 pixelated icon-white" alt="Close">
+                </button>
+            </div>
+            <div class="space-y-1.5">
+                <label for="new-profile-name-input" class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Anwendungs- / Profilname</label>
+                <input type="text"
+                       id="new-profile-name-input"
+                       data-keydown="handleNewProfileKeydown(event)"
+                       placeholder="z.B. Eigene Anwendung"
+                       class="w-full bg-[#222228] focus:bg-[#2a2a32] rounded-full px-4 py-2.5 text-xs text-white font-semibold placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition">
+            </div>
+            <div class="flex items-center justify-end space-x-2 pt-2">
+                <button type="button" data-click="closeNewProfileModal()" class="px-4 py-2 rounded-full text-xs font-semibold text-slate-300 bg-[#24242c] hover:bg-[#303038] cursor-pointer transition">
+                    Abbrechen
+                </button>
+                <button type="button" id="new-profile-modal-confirm" data-click="confirmNewProfileModal()" class="px-5 py-2 rounded-full text-xs font-extrabold bg-[#00ead0] text-black hover:brightness-110 active-pill cursor-pointer transition">
+                    Erstellen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- 5. SETTINGS & ESP32-S3 FIRMWARE FLASHER MODAL                -->
+    <!-- ============================================================ -->
+    <div id="settings-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#0a0a0c]/90">
+        <div class="relative w-full max-w-4xl max-h-[92vh] bg-[#16161a] rounded-3xl shadow-2xl flex flex-col overflow-hidden text-logi-text">
+            
+            <!-- Modal Header -->
+            <div class="p-6 flex items-center justify-between shrink-0 bg-[#1c1c22]">
+                <div class="flex items-center space-x-3.5">
+                    <div class="w-10 h-10 rounded-2xl bg-[#24242c] flex items-center justify-center p-2">
+                        <img src="icons/pixelarticons/sliders.svg" class="w-5 h-5 pixelated icon-white" alt="Settings">
+                    </div>
+                    <div>
+                        <h2 class="text-base font-bold text-white tracking-wide" data-i18n="settings_title">
+                            Essential Knob Studio · Einstellungen
+                        </h2>
+                        <p class="text-xs text-slate-400" data-i18n="settings_subtitle">
+                            Hardware-Konfiguration &amp; ESP32-S3 Firmware-Flasher
+                        </p>
+                    </div>
+                </div>
+
+                <button type="button" 
+                        data-click="closeSettingsModal()" 
+                        title="Schließen [Esc]"
+                        data-i18n-title="settings_close"
+                        aria-label="Schließen"
+                        class="w-9 h-9 rounded-full bg-[#26262e] hover:bg-[#34343e] flex items-center justify-center transition active:scale-95 cursor-pointer">
+                    <img src="icons/pixelarticons/close.svg" class="w-4 h-4 pixelated icon-white" alt="Close">
+                </button>
+            </div>
+
+            <!-- Settings Sub-Navigation Tabs -->
+            <div class="px-6 py-3 flex items-center space-x-3 bg-[#18181d] shrink-0">
+                <button type="button" 
+                        id="tab-settings-flasher" 
+                        data-click="switchSettingsTab('flasher')" 
+                        class="px-4 py-2 rounded-full bg-[#00ead0] text-black text-xs font-extrabold transition flex items-center space-x-2 cursor-pointer active-pill shadow-sm">
+                    <img src="icons/pixelarticons/zap.svg" class="w-3.5 h-3.5 pixelated icon-white" alt="Flash">
+                    <span data-i18n="settings_tab_flasher">ESP32-S3 Flasher</span>
+                </button>
+                <button type="button" 
+                        id="tab-settings-params" 
+                        data-click="switchSettingsTab('params')" 
+                        class="px-4 py-2 rounded-full bg-[#24242c] hover:bg-[#303038] text-slate-300 hover:text-white text-xs font-semibold transition flex items-center space-x-2 cursor-pointer">
+                    <img src="icons/pixelarticons/sliders.svg" class="w-3.5 h-3.5 pixelated icon-white" alt="Params">
+                    <span data-i18n="settings_tab_params">Geräte-Parameter</span>
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable) -->
+            <div class="flex-1 overflow-y-auto p-6 space-y-6">
+                
+                <!-- TAB 1: ESP32-S3 FIRMWARE FLASHER -->
+                <div id="settings-view-flasher" class="space-y-6">
+                    
+                    <!-- Hardware Detection Banner -->
+                    <div class="p-4 rounded-3xl bg-[#103a2e] text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-3 h-3 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <div>
+                                <h4 class="text-xs font-bold text-white uppercase tracking-wider" data-i18n="flasher_banner_title">ESP32 / ESP32-S3 Flasher Engine Bereit</h4>
+                                <p class="text-[11px] text-slate-400" id="flasher-target-info" data-i18n="flasher_banner_desc">Ziel-MCU: ESP32 / ESP32-S3 · Zero-Touch Bootloader</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-bold px-3 py-1 rounded-full bg-[#0d2a21] text-[#34d399] whitespace-nowrap shrink-0" data-i18n="flasher_banner_badge">
+                            esptool Ready
+                        </span>
+                    </div>
+
+                    <!-- Flasher Setup Controls Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        
+                        <!-- Left Column: Port & Chip Target -->
+                        <div class="space-y-4 bg-[#1c1c22] p-5 rounded-3xl">
+                            <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center space-x-2">
+                                <img src="icons/pixelarticons/zap.svg" class="w-4 h-4 pixelated icon-white" alt="Chip">
+                                <span data-i18n="flasher_chip_iface">Chip & Schnittstelle</span>
+                            </h3>
+
+                            <!-- Target Chip Selection -->
+                            <div class="space-y-1.5">
+                                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400" data-i18n="flasher_target_chip">Ziel-Chip (SoC)</label>
+                                <div class="custom-select-container relative w-full" data-select-id="settings-flasher-chip">
+                                    <button type="button" class="custom-select-trigger w-full bg-[#25252d] hover:bg-[#2e2e38] rounded-full px-4 py-2.5 text-xs text-white flex items-center justify-between cursor-pointer transition focus:outline-none focus:ring-2 focus:ring-[#00ead0] select-none">
+                                        <span class="custom-select-label truncate">ESP32 (Standard · ESP32-WROOM / DevKit)</span>
+                                        <img src="icons/pixelarticons/chevron-down.svg" class="w-3.5 h-3.5 pixelated icon-white opacity-60 ml-2 transition-transform duration-200 custom-select-arrow shrink-0" alt="Expand">
+                                    </button>
+                                    <div class="custom-select-dropdown hidden absolute left-0 right-0 top-full mt-1.5 bg-[#1c1c22] border border-[#2e2e38] rounded-2xl shadow-2xl p-1.5 space-y-1 z-50 max-h-56 overflow-y-auto scrollbar-none">
+                                    </div>
+                                    <select id="settings-flasher-chip" class="hidden">
+                                        <option value="esp32" selected data-i18n="flasher_chip_esp32">ESP32 (Standard · ESP32-WROOM / DevKit)</option>
+                                        <option value="esp32s3">ESP32-S3 (Xtensa Dual-Core LX7)</option>
+                                        <option value="auto" data-i18n="flasher_chip_auto">Auto-Detect (Liest Chip-ROM Bootloader)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- COM Port Selector with Refresh Button -->
+                            <div class="space-y-1.5">
+                                <div class="flex items-center justify-between">
+                                    <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400" data-i18n="flasher_com_port">Serieller COM-Port</label>
+                                    <button type="button" 
+                                            data-click="refreshFlasherPorts()" 
+                                            title="Ports scannen"
+                                            data-i18n-title="flasher_scan_ports"
+                                            aria-label="Ports scannen"
+                                            class="w-7 h-7 rounded-full bg-[#25252d] hover:bg-[#303038] flex items-center justify-center cursor-pointer transition">
+                                        <img src="icons/pixelarticons/reload.svg" class="w-3.5 h-3.5 pixelated icon-white" alt="Reload">
+                                    </button>
+                                </div>
+                                <div class="custom-select-container relative w-full" data-select-id="settings-flasher-port">
+                                    <button type="button" class="custom-select-trigger w-full bg-[#25252d] hover:bg-[#2e2e38] rounded-full px-4 py-2.5 text-xs text-white flex items-center justify-between cursor-pointer transition focus:outline-none focus:ring-2 focus:ring-[#00ead0] select-none">
+                                        <span class="custom-select-label truncate">Scanne Ports...</span>
+                                        <img src="icons/pixelarticons/chevron-down.svg" class="w-3.5 h-3.5 pixelated icon-white opacity-60 ml-2 transition-transform duration-200 custom-select-arrow shrink-0" alt="Expand">
+                                    </button>
+                                    <div class="custom-select-dropdown hidden absolute left-0 right-0 top-full mt-1.5 bg-[#1c1c22] border border-[#2e2e38] rounded-2xl shadow-2xl p-1.5 space-y-1 z-50 max-h-56 overflow-y-auto scrollbar-none">
+                                    </div>
+                                    <select id="settings-flasher-port" class="hidden">
+                                        <option value="">Scanne Ports...</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Flashing Baudrate -->
+                            <div class="space-y-1.5">
+                                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Baudrate</label>
+                                <div class="custom-select-container relative w-full" data-select-id="settings-flasher-baud">
+                                    <button type="button" class="custom-select-trigger w-full bg-[#25252d] hover:bg-[#2e2e38] rounded-full px-4 py-2.5 text-xs text-white flex items-center justify-between cursor-pointer transition focus:outline-none focus:ring-2 focus:ring-[#00ead0] select-none">
+                                        <span class="custom-select-label truncate">921600 Baud (Ultra-Fast ~ 8s)</span>
+                                        <img src="icons/pixelarticons/chevron-down.svg" class="w-3.5 h-3.5 pixelated icon-white opacity-60 ml-2 transition-transform duration-200 custom-select-arrow shrink-0" alt="Expand">
+                                    </button>
+                                    <div class="custom-select-dropdown hidden absolute left-0 right-0 top-full mt-1.5 bg-[#1c1c22] border border-[#2e2e38] rounded-2xl shadow-2xl p-1.5 space-y-1 z-50 max-h-56 overflow-y-auto scrollbar-none">
+                                    </div>
+                                    <select id="settings-flasher-baud" class="hidden">
+                                        <option value="921600" selected>921600 Baud (Ultra-Fast ~ 8s)</option>
+                                        <option value="460800" data-i18n="flasher_baud_460800">460800 Baud (Standard)</option>
+                                        <option value="115200" data-i18n="flasher_baud_115200">115200 Baud (Sicher)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Display Size / Driver Selection -->
+                            <div class="space-y-1.5">
+                                <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400" data-i18n="flasher_display_driver">Display-Größe & Treiber</label>
+                                <div class="custom-select-container relative w-full" data-select-id="settings-flasher-display">
+                                    <button type="button" class="custom-select-trigger w-full bg-[#25252d] hover:bg-[#2e2e38] rounded-full px-4 py-2.5 text-xs text-white flex items-center justify-between cursor-pointer transition focus:outline-none focus:ring-2 focus:ring-[#00ead0] select-none">
+                                        <span class="custom-select-label truncate">1.3" OLED (128×64 · SH1106 I2C)</span>
+                                        <img src="icons/pixelarticons/chevron-down.svg" class="w-3.5 h-3.5 pixelated icon-white opacity-60 ml-2 transition-transform duration-200 custom-select-arrow shrink-0" alt="Expand">
+                                    </button>
+                                    <div class="custom-select-dropdown hidden absolute left-0 right-0 top-full mt-1.5 bg-[#1c1c22] border border-[#2e2e38] rounded-2xl shadow-2xl p-1.5 space-y-1 z-50 max-h-56 overflow-y-auto scrollbar-none">
+                                    </div>
+                                    <select id="settings-flasher-display" class="hidden">
+                                        <option value="sh1106" selected>1.3" OLED (128×64 · SH1106 I2C)</option>
+                                        <option value="ssd1306">0.96" OLED (128×64 · SSD1306 I2C)</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Right Column: Flash Source & Bootloader Reset -->
+                        <div class="space-y-4 bg-[#1c1c22] p-5 rounded-3xl flex flex-col justify-between">
+                            <div>
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center space-x-2">
+                                    <img src="icons/pixelarticons/code.svg" class="w-4 h-4 pixelated icon-white" alt="Source">
+                                    <span data-i18n="flasher_source_title">Firmware-Quelle</span>
+                                </h3>
+
+                                <div class="space-y-2.5 mt-3">
+                                    <!-- Option 1: Direct Release Binary -->
+                                    <label class="flex items-start space-x-3 p-3.5 rounded-2xl bg-[#25252d] hover:bg-[#2d2d37] cursor-pointer transition">
+                                        <input type="radio" name="flash_source_mode" value="factory" checked class="mt-0.5 text-logi-teal">
+                                        <div>
+                                            <p class="text-xs font-bold text-white" data-i18n="flasher_opt_factory_title">Direktes Factory Image (firmware.factory.bin)</p>
+                                            <p class="text-[10px] text-slate-400 mt-0.5" data-i18n="flasher_opt_factory_desc">Offiziell verifiziertes Release-Image. Blitzschneller Flash in ca. 10 Sekunden ohne Kompilierung.</p>
+                                        </div>
+                                    </label>
+
+                                    <!-- Option 2: Compile from Source via PlatformIO -->
+                                    <label class="flex items-start space-x-3 p-3.5 rounded-2xl bg-[#25252d] hover:bg-[#2d2d37] cursor-pointer transition">
+                                        <input type="radio" name="flash_source_mode" value="compile" class="mt-0.5 text-logi-teal">
+                                        <div>
+                                            <p class="text-xs font-bold text-white" data-i18n="flasher_opt_compile_title">Quellcode kompilieren & flashen (PlatformIO)</p>
+                                            <p class="text-[10px] text-slate-400 mt-0.5" data-i18n="flasher_opt_compile_desc">Baut die aktuellen Änderungen aus /src neu und flasht die frisch kompilierte Firmware.</p>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Zero Touch Bootloader Reset -->
+                            <div class="pt-3 flex items-center justify-between">
+                                <span class="text-[11px] text-slate-400" data-i18n="flasher_no_buttons">Keine physischen Tasten nötig:</span>
+                                <button type="button" 
+                                        data-click="triggerBootloaderReset()" 
+                                        class="px-4 py-2 rounded-full bg-[#282832] hover:bg-[#343440] text-xs font-semibold text-slate-200 hover:text-white flex items-center space-x-1.5 transition active:scale-95 cursor-pointer">
+                                    <img src="icons/pixelarticons/reload.svg" class="w-3.5 h-3.5 pixelated icon-white" alt="Bootloader">
+                                    <span data-i18n="flasher_bootloader_btn">In Bootloader neustarten</span>
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Flash Action Button -->
+                    <div>
+                        <button type="button" 
+                                id="btn-start-flash"
+                                data-click="startFirmwareFlash()" 
+                                class="w-full py-4 rounded-full bg-[#00ead0] text-black font-extrabold text-sm tracking-wider uppercase flex items-center justify-center space-x-2.5 shadow-lg shadow-[#00ead0]/20 hover:brightness-110 active:scale-[0.99] transition cursor-pointer active-pill">
+                            <img src="icons/pixelarticons/zap.svg" class="w-4 h-4 pixelated icon-black" style="filter: brightness(0) invert(0) !important;" alt="Flash">
+                            <span data-i18n="flasher_start_btn">Firmware jetzt auf ESP32 flashen</span>
+                        </button>
+                    </div>
+
+                    <!-- Progress Bar & Live Status -->
+                    <div id="flasher-progress-container" class="space-y-2 p-4 rounded-3xl bg-[#1c1c22]">
+                        <div class="flex items-center justify-between text-xs font-semibold">
+                            <span id="flasher-step-label" class="text-white" data-i18n="flasher_ready_status">Bereit zum Flashen</span>
+                            <span id="flasher-percent-label" class="text-logi-teal font-bold font-mono">0%</span>
+                        </div>
+                        <div class="w-full h-3 bg-[#282832] rounded-full overflow-hidden p-0.5">
+                            <div id="flasher-progress-bar" class="h-full bg-gradient-to-r from-logi-teal to-emerald-400 rounded-full transition-all duration-300 w-0"></div>
+                        </div>
+                    </div>
+
+                    <!-- Live Terminal Output -->
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400" data-i18n="flasher_log_title">esptool Terminal Live-Log</span>
+                            <button type="button" data-click="clearFlasherLog()" class="text-[10px] text-slate-400 hover:text-white transition cursor-pointer" data-i18n="flasher_log_clear">Log leeren</button>
+                        </div>
+                        <pre id="flasher-log-output" class="bg-[#101014] rounded-3xl p-4 font-mono text-[11px] text-emerald-400 h-44 overflow-y-auto whitespace-pre-wrap select-text leading-relaxed" data-i18n="flasher_log_wait">Warte auf Flasher-Start...</pre>
+                    </div>
+
+                </div>
+
+                <!-- TAB 2: GERÄTE-PARAMETER -->
+                <div id="settings-view-params" class="hidden space-y-5">
+                    <div class="bg-[#1c1c22] p-5 rounded-3xl space-y-4">
+                        <h3 class="text-xs font-bold uppercase tracking-wider text-white" data-i18n="params_section_title">System & Verhalten</h3>
+
+                        <!-- UI Language -->
+                        <div class="flex items-center justify-between py-2">
+                            <div>
+                                <p class="text-xs font-semibold text-white" data-i18n="params_language_title">Sprache / Language</p>
+                                <p class="text-[11px] text-slate-400" data-i18n="params_language_desc">Anzeigesprache der Benutzeroberfläche.</p>
+                            </div>
+                            <div class="custom-select-container relative min-w-[210px]" data-select-id="settings-language">
+                                <button type="button" class="custom-select-trigger w-full bg-[#25252d] hover:bg-[#2e2e38] rounded-full px-4 py-2 text-xs text-white flex items-center justify-between cursor-pointer transition focus:outline-none focus:ring-2 focus:ring-[#00ead0] select-none">
+                                    <span class="custom-select-label truncate">Deutsch</span>
+                                    <img src="icons/pixelarticons/chevron-down.svg" class="w-3.5 h-3.5 pixelated icon-white opacity-60 ml-2 transition-transform duration-200 custom-select-arrow shrink-0" alt="Expand">
+                                </button>
+                                <div class="custom-select-dropdown hidden absolute right-0 top-full mt-1.5 w-64 bg-[#1c1c22] border border-[#2e2e38] rounded-2xl shadow-2xl p-1.5 space-y-1 z-50 max-h-56 overflow-y-auto scrollbar-none">
+                                </div>
+                                <select id="settings-language" class="hidden">
+                                    <option value="de" selected>Deutsch</option>
+                                    <option value="en">English</option>
+                                    <option value="fr">Français</option>
+                                    <option value="es">Español</option>
+                                    <option value="it">Italiano</option>
+                                    <option value="pt">Português</option>
+                                    <option value="nl">Nederlands</option>
+                                    <option value="pl">Polski</option>
+                                    <option value="tr">Türkçe</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <!-- Default Startup Screen -->
+                        <div class="flex items-center justify-between py-2">
+                            <div>
+                                <p class="text-xs font-semibold text-white" data-i18n="params_startup_title">Standard-Startbildschirm beim Einschalten</p>
+                                <p class="text-[11px] text-slate-400" data-i18n="params_startup_desc">Der Digital Twin und das Hardware-OLED starten immer in diesem Modus.</p>
+                            </div>
+                            <div class="custom-select-container relative min-w-[210px]" data-select-id="settings-default-mode">
+                                <button type="button" class="custom-select-trigger w-full bg-[#25252d] hover:bg-[#2e2e38] rounded-full px-4 py-2 text-xs text-white flex items-center justify-between cursor-pointer transition focus:outline-none focus:ring-2 focus:ring-[#00ead0] select-none">
+                                    <span class="custom-select-label truncate">Uhr / Standby (State 1)</span>
+                                    <img src="icons/pixelarticons/chevron-down.svg" class="w-3.5 h-3.5 pixelated icon-white opacity-60 ml-2 transition-transform duration-200 custom-select-arrow shrink-0" alt="Expand">
+                                </button>
+                                <div class="custom-select-dropdown hidden absolute right-0 top-full mt-1.5 w-64 bg-[#1c1c22] border border-[#2e2e38] rounded-2xl shadow-2xl p-1.5 space-y-1 z-50 max-h-56 overflow-y-auto scrollbar-none">
+                                </div>
+                                <select id="settings-default-mode" class="hidden">
+                                    <option value="clock" selected data-i18n="params_startup_clock">Uhr / Standby (State 1)</option>
+                                    <option value="macro" data-i18n="params_startup_macro">Makro-Modus (State 4)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- USB Polling Rate -->
+                        <div class="flex items-center justify-between py-2">
+                            <div>
+                                <p class="text-xs font-semibold text-white" data-i18n="params_polling_title">USB HID Abtastrate (Polling Rate)</p>
+                                <p class="text-[11px] text-slate-400" data-i18n="params_polling_desc">Reaktionszeit der Drehencoder- und Klick-Eingaben.</p>
+                            </div>
+                            <div class="custom-select-container relative min-w-[210px]" data-select-id="settings-polling-rate">
+                                <button type="button" class="custom-select-trigger w-full bg-[#25252d] hover:bg-[#2e2e38] rounded-full px-4 py-2 text-xs text-white flex items-center justify-between cursor-pointer transition focus:outline-none focus:ring-2 focus:ring-[#00ead0] select-none">
+                                    <span class="custom-select-label truncate">1000 Hz (1 ms - Gaming & Studio)</span>
+                                    <img src="icons/pixelarticons/chevron-down.svg" class="w-3.5 h-3.5 pixelated icon-white opacity-60 ml-2 transition-transform duration-200 custom-select-arrow shrink-0" alt="Expand">
+                                </button>
+                                <div class="custom-select-dropdown hidden absolute right-0 top-full mt-1.5 w-64 bg-[#1c1c22] border border-[#2e2e38] rounded-2xl shadow-2xl p-1.5 space-y-1 z-50 max-h-56 overflow-y-auto scrollbar-none">
+                                </div>
+                                <select id="settings-polling-rate" class="hidden">
+                                    <option value="1000" selected data-i18n="params_polling_1000">1000 Hz (1 ms - Gaming & Studio)</option>
+                                    <option value="500" data-i18n="params_polling_500">500 Hz (2 ms)</option>
+                                    <option value="250" data-i18n="params_polling_250">250 Hz (4 ms)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- LED Halo Brightness Slider -->
+                        <div class="py-2 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <p class="text-xs font-semibold text-white" data-i18n="params_halo_brightness">Halo LED Helligkeit</p>
+                                <span id="settings-halo-brightness-val" class="text-xs font-bold text-logi-teal">50%</span>
+                            </div>
+                            <input type="range" id="settings-halo-brightness" min="0" max="100" value="50" data-input="document.getElementById('settings-halo-brightness-val').innerText = this.value + '%'" class="w-full cursor-pointer">
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Core Digital Twin & 3D Morph Scripts -->
+    <script src="app.js"></script>
+</body>
+</html>

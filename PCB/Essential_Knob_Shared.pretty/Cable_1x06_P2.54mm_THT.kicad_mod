@@ -1,0 +1,92 @@
+(footprint "Cable_1x06_P2.54mm_THT"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "1x6 2.54mm THT pad row for single inter-board cable (5V, GND, 3V3, SDA, SCL, LED)")
+  (tags "cable 1x06 2.54mm tht")
+
+  (property "Reference" "REF**" (at 0 -1.27 0)
+    (layer "F.SilkS")
+    (uuid "51dd45b7-3639-4c3e-8d16-5949e3db3dea")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "Cable_1x06_P2.54mm_THT" (at 0 1.27 0)
+    (layer "F.Fab")
+    (uuid "756510f6-955d-4945-bfc3-e92d87e3353a")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "20d06da4-aabd-46b3-9db6-314021b4b2f4")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -1.27 -1.27)
+    (end 13.97 1.27)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "3fdcf488-84d6-4d0a-a2f4-2b61a588e586")
+  )
+
+  (fp_rect
+    (start -1.27 -1.27)
+    (end 13.97 1.27)
+    (stroke (width 0.12) (type default))
+    (fill none)
+    (layer "F.SilkS")
+    (uuid "3f371e62-4f47-499e-ace4-d9a4a5869854")
+  )
+
+  (pad "1" thru_hole roundrect
+    (at 0 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "4aca82e0-8499-4c5b-89a0-0a18840497c1")
+  )
+
+  (pad "2" thru_hole circle
+    (at 2.54 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "5c2e7fea-42c5-4413-bd61-57247213c9c8")
+  )
+
+  (pad "3" thru_hole circle
+    (at 5.08 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "7960e032-f0dc-477e-830f-732993cd5e6b")
+  )
+
+  (pad "4" thru_hole circle
+    (at 7.62 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "2a16104c-96c2-4fff-bb43-5f36595b8870")
+  )
+
+  (pad "5" thru_hole circle
+    (at 10.16 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "a437d7e5-665e-45b7-bebf-b19b33eb3493")
+  )
+
+  (pad "6" thru_hole circle
+    (at 12.7 0)
+    (size 1.8 1.8)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "748384fd-9c52-40a6-8ff3-d38644ded5eb")
+  )
+
+)

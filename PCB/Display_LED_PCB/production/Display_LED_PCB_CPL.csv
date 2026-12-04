@@ -1,0 +1,12 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"J1","InterBoard_Cable","Cable_1x06_P2.54mm_THT",93.650000,-104.500000,0.000000,top
+"J2","OLED_0.96_I2C","PinHeader_1x04_P2.54mm_Vertical",96.190000,-87.840000,90.000000,top
+"J3","NeoPixel_LED_IN","WirePad_THT_D1.0mm_P2.2mm",89.200000,-96.300000,0.000000,top
+"J4","NeoPixel_5V","WirePad_THT_D1.0mm_P2.2mm",89.200000,-104.500000,0.000000,top
+"J5","NeoPixel_GND","WirePad_THT_D1.0mm_P2.2mm",110.600000,-104.500000,0.000000,top
+"TP1","TP_5V","TestPad_D1.5mm_DualVia",93.800000,-97.600000,0.000000,top
+"TP2","TP_GND","TestPad_D1.5mm_DualVia",94.850000,-95.400000,0.000000,top
+"TP3","TP_3V3","TestPad_D1.5mm_DualVia",100.800000,-90.750000,0.000000,top
+"TP4","TP_SDA","TestPad_D1.5mm_DualVia",105.150000,-90.750000,0.000000,top
+"TP5","TP_SCL","TestPad_D1.5mm_DualVia",103.000000,-90.750000,0.000000,top
+"TP6","TP_LED","TestPad_D1.5mm_DualVia",91.700000,-95.350000,0.000000,top

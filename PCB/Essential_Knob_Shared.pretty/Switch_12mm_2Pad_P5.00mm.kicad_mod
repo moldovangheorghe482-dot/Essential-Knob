@@ -1,0 +1,51 @@
+(footprint "Switch_12mm_2Pad_P5.00mm"
+  (version 20241229)
+  (generator "kicad-mcp")
+  (generator_version "9.0")
+  (layer "F.Cu")
+  (descr "2 adjacent THT solder pads (5.00mm pitch) for 12mm tactile switch -Y pins (BTN, GND)")
+  (tags "switch 12mm 2pad 5.00mm")
+
+  (property "Reference" "REF**" (at 0 -1.27 0)
+    (layer "F.SilkS")
+    (uuid "285fb4c2-a3ee-4073-b38b-d811414e812e")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Value" "Switch_12mm_2Pad_P5.00mm" (at 0 1.27 0)
+    (layer "F.Fab")
+    (uuid "b0533ad3-1625-41c6-bcdd-a5a355a13e6d")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+  (property "Datasheet" "" (at 0 0 0)
+    (layer "F.Fab")
+    (uuid "350feb85-6be8-4a2a-acaf-fc0967d8e937")
+    (effects (font (size 1 1) (thickness 0.15)))
+  )
+
+  (fp_rect
+    (start -3.85 -1.35)
+    (end 3.85 1.35)
+    (stroke (width 0.05) (type default))
+    (fill none)
+    (layer "F.CrtYd")
+    (uuid "277667a6-90f4-45ef-b48a-98ad142b66ac")
+  )
+
+  (pad "1" thru_hole roundrect
+    (at -2.5 0)
+    (size 2.2 2.2)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (roundrect_rratio 0.25)
+    (uuid "1fc61e7d-d50f-4ea5-8b28-5534c2a7d765")
+  )
+
+  (pad "2" thru_hole circle
+    (at 2.5 0)
+    (size 2.2 2.2)
+    (drill 1)
+    (layers "*.Cu" "*.Mask")
+    (uuid "08f203db-c92f-436b-9515-2d85dcaa4c9a")
+  )
+
+)
