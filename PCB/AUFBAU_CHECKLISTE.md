@@ -1,27 +1,27 @@
 # Essential Knob – Aufbau-, Bestell- & Löt-Checkliste (Anfängerfreundlich)
 
-Diese Anleitung begleitet dich Schritt für Schritt von der **JLCPCB-Bestellung** über das **Handlöten** bis zum **Multimeter-Test** und **Einbau** in dein unverändertes `Essential Knob`-Gehäuse.
+Diese Anleitung begleitet dich Schritt für Schritt von der **PCBWay-Bestellung** über das **Handlöten** bis zum **Multimeter-Test** und **Einbau** in dein unverändertes `Essential Knob`-Gehäuse.
 
 > **Wichtiger Grundsatz:** Beide Platinen sind **100 % passive Leerplatinen (Bare PCBs)** ohne Vorbestückung (kein SMD-Löten nötig). Du übernimmst alle vorhandenen Komponenten unverändert.
 
 ---
 
-## 1. JLCPCB Bestell-Parameter (für beide ZIP-Dateien identisch)
+## 1. PCBWay Bestell-Parameter (für beide ZIP-Dateien identisch)
 
-Lade jeweils eine ZIP-Datei direkt bei JLCPCB hoch:
-- **Platine 1 (Hauptplatine):** `PCB/Main_PCB/production/Main_PCB_JLCPCB_Gerbers.zip` (`48,6 × 48,7 mm`)
-- **Platine 2 (Display + LED):** `PCB/Display_LED_PCB/production/Display_LED_PCB_JLCPCB_Gerbers.zip` (`25,2 × 20,2 mm`)
+Lade jeweils eine ZIP-Datei direkt bei PCBWay hoch:
+- **Platine 1 (Hauptplatine):** `PCB/Main_PCB/production/Main_PCB_PCBWay_Gerbers.zip` (`48,6 × 48,7 mm`)
+- **Platine 2 (Display + LED):** `PCB/Display_LED_PCB/production/Display_LED_PCB_PCBWay_Gerbers.zip` (`25,2 × 20,2 mm`)
 
-| Parameter bei JLCPCB | Einstellung | Hinweis |
+| Parameter bei PCBWay | Einstellung | Hinweis |
 |---|---|---|
-| **Base Material** | `FR-4` | Standard |
-| **Layers** | `2` | 2-Layer |
+| **Base Material** | `FR-4` (TG150-160) | Standard |
+| **Layers** | `2 Layers` | 2-Layer |
 | **PCB Thickness** | **`1.0 mm`** *(WICHTIG!)* | Nicht `1.6 mm` wählen – `1,0 mm` ist exakt auf den Gehäusespalt abgestimmt |
-| **PCB Color (Solder Mask)** | **`Black`** (oder `Matte Black` falls gewählt) | Matt-Schwarz passend zum weißen Silkscreen |
+| **Solder Mask** | **`Black`** / **`Matte Black`** | Matt-Schwarz passend zum weißen Silkscreen |
 | **Silkscreen** | **`White`** | Einfarbig weiß (inkl. Bootup-Infinity \| Antigravity-Logo) |
-| **Surface Finish** | `HASL(with lead)` oder `LeadFree HASL` (empfohlen) | Lötfreundlich für Handlötung; ENIG optional |
-| **Outer Copper Weight** | `1 oz` | Standard |
-| **PCB Assembly** | **AUS (nicht aktivieren)** | Reine Leerplatinen ohne Vorbestückung |
+| **Surface Finish** | `HASL lead free` (empfohlen) | Lötfreundlich für Handlötung; ENIG optional |
+| **Finished Copper** | `1 oz Cu` | Standard |
+| **Assembly Service** | **AUS (nicht aktivieren)** | Reine Leerplatinen ohne Vorbestückung |
 
 ---
 
@@ -34,7 +34,10 @@ Lade jeweils eine ZIP-Datei direkt bei JLCPCB hoch:
 4. **0,96" SSD1306 I2C OLED Display** (`GND – VCC – SCL – SDA`)
 5. **16-LED NeoPixel Ring (`WS2812`)**
 
-### Kleinteile & Kabel
+### Mechanik, Optik & Kleinteile
+- **1× Axial-Nadellager `AXK3047` (McMaster `5909K17`, Ø 30 × 47 mm, ~1,7–2,0 mm Bauhöhe)**
+- **1× gewölbtes Uhrenglas (Ø 50 mm)** + **Auto-Abdunklungsfolie (KFZ-Tönungsfolie, ~15–20 % Lichtdurchlässigkeit)** auf der Innenseite
+- **1× Anti-Slip-Silikonmatte (~41 × 42 × 1 mm)** für die Unterseite von `Bottom Button` + **B-7000 / Sekundenkleber**
 - **1× 6-adriges Flachbandkabel oder flexible Silikonlitze (AWG 26–28)**, ca. **65–75 mm** lang *(einziges Verbindungskabel zwischen `Main_PCB` `J5` und `Display_LED_PCB` `J1`)*
   - *Optional:* 1× `1×6` Pinheader/Buchsenleiste `2,54 mm` falls steckbar gewünscht (standardmäßig direktes Einlöten empfohlen, da sehr kompakt).
 - **Kurze starre Drahtbrücken / Bauteilbeinchen-Reste (~15–20 mm)** zum direkten Verbinden von `J1`/`J2` auf die direkt daneben liegenden QT-Py-Pads.
@@ -160,9 +163,13 @@ Alle Testpads auf beiden Platinen sind **beidseitig (`Ø 1,5 mm`)** zugänglich:
 
 ## 6. Endmontage & wiederverwendbares Creator-Emblem
 
-1. `Display_LED_PCB` mit angelötetem OLED in `Screen Backing` über `Central Shaft` einlegen; die 3 NeoPixel-Litzen sauber durch die 3 Schaftkanäle zum Ring führen.
-2. Das `1×6`-Kabel vertikal durch den freien Schacht neben dem `Button Holder` nach unten zur `Main_PCB` führen.
-3. `Main_PCB` über die beiden M2-Schraubenlöcher (`MH1`, `MH2`) plan einsetzen, Gehäusedeckel schließen und Schrauben ohne Gewalt anziehen.
+> **Inspiration & Video-Referenz:** Dieses Projekt wurde vom **Focus Dial** inspiriert. Die meisten mechanischen Montageschritte sind im entsprechenden **YouTube-Video zum Focus Dial** genauestens abgebildet — **nur die Verkabelung ist anders** (hier vereinfacht durch `Main_PCB` & `Display_LED_PCB`).
+
+1. 12×12-mm-Taster in `Button Holder` einsetzen, Encoder (`56-11`) in `Encoder Bottom` einlegen, QT Py ESP32-S3 kopfüber (USB-C am Gehäuseschlitz) ausrichten und `Main_PCB` plan über die beiden Ø 4,8-mm-Standoffs (`MH1`, `MH2`) auflegen.
+2. **Axial-Nadellager `AXK3047` (30×47 mm)** auf den Lagersitz legen, `Central Shaft` einsetzen und den drehbaren `Central Ring` aufsetzen (Leichtgängigkeit prüfen).
+3. Das `1×6`-Kabel vertikal durch den freien Schacht neben dem `Button Holder` nach oben führen; 16-LED NeoPixel-Ring einlegen und seine 3 Litzen durch die 3 `Central Shaft`-Kanäle nach oben zu `Display_LED_PCB` (`J3`, `J4`, `J5`) führen.
+4. `Display_LED_PCB` mit angelötetem OLED in `Screen Backing` auf `Central Shaft` einlegen, `Face` (Blende) ausrichten und den Silikon-TiO₂-Diffusor über dem LED-Ring positionieren.
+5. Das mit Auto-Abdunklungsfolie getönte **50-mm-Uhrenglas** (Folienseite nach innen!) staubfrei auflegen; unten `Button Cap`, `Bottom Button` und `Bottom` schließen/verschrauben und die **Anti-Slip-Silikonmatte** unter `Bottom Button` kleben.
 
 ### Wiederverwendbares Marken-/Silkscreen-Asset
 - Vektor-SVG (`9,186 × 2,400 mm`): [infinity_bar_antigravity.svg](file:///c:/Users/darko/Documents/Essential%20Knob/PCB/assets/infinity_bar_antigravity.svg)
