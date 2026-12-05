@@ -716,9 +716,7 @@ function updateOledScreen(force = false) {
 
             const hdr = document.getElementById("macro-app-header");
             if (hdr) {
-                hdr.innerText = isHome 
-                    ? (prof.name.toUpperCase() + " [16/16 · HOME]") 
-                    : (prof.name.toUpperCase() + " [" + (slotIdx + 1) + "/16]");
+                hdr.innerText = prof.name.toUpperCase() + " [" + (slotIdx + 1) + "/16]";
             }
 
             const iconC = document.getElementById("macro-icon-container");
@@ -1003,35 +1001,38 @@ function startMorphSequence() {
     }
     if (editPin) editPin.classList.add("opacity-0", "pointer-events-none");
 
-    // Step 1: Graceful OLED screen shutoff + diffuser fade
-    if (oled) oled.classList.add("screen-off");
-    if (halo) halo.classList.add("diffuser-dark");
+    // Step 1: Graceful OLED screen shutoff + diffuser fade (only when 3D WebGL knob replaces 2D Digital Twin)
+    const has3DKnob = !!(window.knob3D && window.knob3D.isLoaded);
+    if (has3DKnob) {
+        if (oled) oled.classList.add("screen-off");
+        if (halo) halo.classList.add("diffuser-dark");
 
-    // Symmetrical LED power-off: Ausklingen einzeln paarweise aus der Mitte nach unten
-    const ledSymmetricPairs = [
-        [0],
-        [1, 15],
-        [2, 14],
-        [3, 13],
-        [4, 12],
-        [5, 11],
-        [6, 10],
-        [7, 9],
-        [8]
-    ];
+        // Symmetrical LED power-off: Ausklingen einzeln paarweise aus der Mitte nach unten
+        const ledSymmetricPairs = [
+            [0],
+            [1, 15],
+            [2, 14],
+            [3, 13],
+            [4, 12],
+            [5, 11],
+            [6, 10],
+            [7, 9],
+            [8]
+        ];
 
-    if (cachedLeds && cachedLeds.length >= 16) {
-        ledSymmetricPairs.forEach((pair, stepIndex) => {
-            setTimeout(() => {
-                pair.forEach(ledIdx => {
-                    const glow = cachedLeds[ledIdx];
-                    if (glow) {
-                        glow.style.transition = "opacity 240ms cubic-bezier(0.4, 0, 0.2, 1)";
-                        glow.style.opacity = "0";
-                    }
-                });
-            }, stepIndex * 28);
-        });
+        if (cachedLeds && cachedLeds.length >= 16) {
+            ledSymmetricPairs.forEach((pair, stepIndex) => {
+                setTimeout(() => {
+                    pair.forEach(ledIdx => {
+                        const glow = cachedLeds[ledIdx];
+                        if (glow) {
+                            glow.style.transition = "opacity 240ms cubic-bezier(0.4, 0, 0.2, 1)";
+                            glow.style.opacity = "0";
+                        }
+                    });
+                }, stepIndex * 28);
+            });
+        }
     }
 
     // Step 2: GPU-composited Knob Morph glide + open Macro Studio Drawer
@@ -1716,7 +1717,7 @@ function renderMarketplaceCards(query = "") {
               '</button>'
             : '';
 
-        return '<div class="bg-[#18181d] hover:bg-[#1e1e24] rounded-3xl p-5 flex flex-col justify-between transition-all duration-200 group hover:shadow-2xl">' +
+        return '<div class="h-full bg-[#18181d] hover:bg-[#1e1e24] rounded-3xl p-5 flex flex-col justify-between transition-all duration-200 group hover:shadow-2xl">' +
             '<div>' +
                 '<div class="flex items-start justify-between gap-2">' +
                     '<div class="w-11 h-11 rounded-2xl bg-[#24242c] flex items-center justify-center p-2 group-hover:scale-105 transition-transform shrink-0">' +
@@ -1893,9 +1894,9 @@ function renderProfileDropdownList() {
     const container = document.getElementById("profile-list-container");
     if (!container) return;
 
-    const hintBanner = '<div class="px-3.5 py-1.5 mb-1.5 flex items-center justify-between text-[11px] text-slate-300 bg-[#222228] rounded-full">' +
-        '<div class="flex items-center space-x-2">' +
-            '<span class="w-1.5 h-1.5 rounded-full bg-[#00ead0]"></span>' +
+    const hintBanner = '<div class="px-3.5 py-2 mb-1.5 flex items-center justify-between text-[11px] text-slate-300 bg-[#222228] rounded-2xl">' +
+        '<div class="flex items-center space-x-2 min-w-0">' +
+            '<span class="w-1.5 h-1.5 rounded-full bg-[#00ead0] shrink-0"></span>' +
             '<span class="font-medium text-slate-300">' + t("double_click_profile") + '</span>' +
         '</div>' +
         '<span class="text-[10px] text-logi-teal font-bold uppercase tracking-wider bg-[#103a2e] px-2 py-0.5 rounded-full">' + t("active_label") + '</span>' +

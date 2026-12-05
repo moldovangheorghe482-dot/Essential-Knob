@@ -303,9 +303,14 @@
             transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1);
             contain: layout style;
         }
-        @media (min-width: 1024px) {
+        @media (min-width: 1024px) and (max-width: 1279px) {
             #knob-center-wrapper.knob-drawer-open {
-                transform: translate3d(-195px, 0, 0) scale(0.86);
+                transform: translate3d(-210px, 0, 0) scale(0.74);
+            }
+        }
+        @media (min-width: 1280px) {
+            #knob-center-wrapper.knob-drawer-open {
+                transform: translate3d(-210px, 0, 0) scale(0.86);
             }
         }
 
@@ -803,7 +808,7 @@
                     </button>
 
                     <!-- Search Bar ("daneben die Suchleiste") -->
-                    <div class="relative flex-1 min-w-[200px] sm:flex-none sm:w-72 xl:w-80 shrink-0">
+                    <div class="relative flex-1 min-w-[220px] sm:flex-none sm:w-80 lg:w-96 shrink-0">
                         <img src="icons/pixelarticons/search.svg" class="w-4 h-4 pixelated absolute left-3.5 top-1/2 -translate-y-1/2 opacity-50 icon-white" style="filter: invert(1) brightness(1.15) !important;" alt="Search">
                         <input type="text" 
                                id="marketplace-search-input" 
@@ -814,14 +819,14 @@
                     </div>
 
                     <!-- Category Filter Pills -->
-                    <div class="flex items-center space-x-2 overflow-x-auto py-1 scrollbar-none basis-full xl:basis-auto xl:flex-1 min-w-0" id="marketplace-category-bar">
+                    <div class="flex flex-wrap items-center gap-2 py-1 basis-full min-w-0" id="marketplace-category-bar">
                         <!-- Injected by JS -->
                     </div>
                 </div>
 
                 <!-- Scrollable Grid of 16-Macro Profiles -->
                 <div id="marketplace-scroll-container" class="flex-1 overflow-y-auto p-6 sm:p-8">
-                    <div id="marketplace-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div id="marketplace-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 items-stretch">
                         <!-- Injected by JS -->
                     </div>
                 </div>
@@ -873,7 +878,7 @@
                            data-input="onMacroFormChange()" 
                            placeholder="z.B. Nächster Tab, Extrude, Snipping Tool..." 
                            data-i18n-placeholder="drawer_macro_name_placeholder"
-                           class="w-full bg-[#222228] focus:bg-[#2a2a32] rounded-full px-4 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] font-semibold transition">
+                           class="w-full bg-[#222228] focus:bg-[#2a2a32] disabled:opacity-45 disabled:cursor-not-allowed disabled:bg-[#19191f] rounded-full px-4 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] font-semibold transition">
                 </div>
 
                 <!-- Action Type Selector -->
@@ -905,7 +910,7 @@
                                data-input="onMacroFormChange()" 
                                placeholder="z.B. Ctrl + Tab oder Win + Shift + S" 
                                data-i18n-placeholder="drawer_shortcut_placeholder"
-                               class="w-full bg-[#222228] focus:bg-[#2a2a32] rounded-full px-4 py-2.5 text-xs text-white font-semibold placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition">
+                               class="w-full bg-[#222228] focus:bg-[#2a2a32] disabled:opacity-45 disabled:cursor-not-allowed disabled:bg-[#19191f] rounded-full px-4 py-2.5 text-xs text-white font-semibold placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition">
                     </div>
                 </div>
 
@@ -914,7 +919,7 @@
                     <label class="text-[10px] font-bold uppercase tracking-wider text-slate-400">System- / Medienaktion</label>
                     <select id="edit-macro-system"
                             data-input="onMacroFormChange()"
-                            class="w-full bg-[#222228] rounded-full px-4 py-2.5 text-xs text-white font-semibold focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition">
+                            class="w-full bg-[#222228] disabled:opacity-45 disabled:cursor-not-allowed disabled:bg-[#19191f] rounded-full px-4 py-2.5 text-xs text-white font-semibold focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition">
                         <option value="Play / Pause">Medien: Play / Pause</option>
                         <option value="Nächster Track">Medien: Nächster Track</option>
                         <option value="Vorheriger Track">Medien: Vorheriger Track</option>
@@ -934,7 +939,7 @@
                               rows="3"
                               data-input="onMacroFormChange()"
                               placeholder="Text eingeben, der beim Drücken eingefügt wird..."
-                              class="w-full bg-[#222228] focus:bg-[#2a2a32] rounded-2xl px-4 py-2.5 text-xs text-white font-semibold placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition resize-none"></textarea>
+                              class="w-full bg-[#222228] focus:bg-[#2a2a32] disabled:opacity-45 disabled:cursor-not-allowed disabled:bg-[#19191f] rounded-2xl px-4 py-2.5 text-xs text-white font-semibold placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition resize-none"></textarea>
                 </div>
 
                 <!-- Pixelarticon Selection (Access to all 5,646 Icons with Search & Categories) -->
@@ -956,7 +961,7 @@
                     </div>
 
                     <!-- Category Pills -->
-                    <div class="flex items-center space-x-1.5 overflow-x-auto pb-1" id="macro-icon-category-bar">
+                    <div class="flex flex-wrap items-center gap-1.5 pb-1" id="macro-icon-category-bar">
                         <!-- Injected by JS -->
                     </div>
 
@@ -991,7 +996,7 @@
                            data-input="onMacroFormChange()" 
                            placeholder="Kurze Funktionserklärung..." 
                            data-i18n-placeholder="drawer_desc_placeholder"
-                           class="w-full bg-[#222228] focus:bg-[#2a2a32] rounded-full px-4 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition">
+                           class="w-full bg-[#222228] focus:bg-[#2a2a32] disabled:opacity-45 disabled:cursor-not-allowed disabled:bg-[#19191f] rounded-full px-4 py-2.5 text-xs text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#00ead0] transition">
                 </div>
 
                 <!-- Test Macro Button -->
@@ -1028,7 +1033,7 @@
     </div>
 
     <!-- Toast Notifications Container -->
-    <div id="toast-container" class="fixed top-20 right-5 z-50 flex flex-col items-end space-y-2 pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-5 left-5 lg:left-[276px] z-50 flex flex-col items-start space-y-2 pointer-events-none"></div>
 
     <!-- ============================================================ -->
     <!-- NEW PROFILE IN-APP MODAL                                     -->

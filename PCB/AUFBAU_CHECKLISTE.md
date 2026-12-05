@@ -36,6 +36,7 @@ Lade jeweils eine ZIP-Datei direkt bei PCBWay hoch:
 
 ### Mechanik, Optik & Kleinteile
 - **1× Axial-Nadellager `AXK3047` (McMaster `5909K17`, Ø 30 × 47 mm, ~1,7–2,0 mm Bauhöhe)**
+- **3× kleine Druckfedern (~Ø 4–5 mm × 5–10 mm)** für die 3 modellierten Federaufnahmen zwischen `Bottom Button` & `Button Cap` (für sattere Button-Klicks)
 - **1× gewölbtes Uhrenglas (Ø 50 mm)** + **Auto-Abdunklungsfolie (KFZ-Tönungsfolie, ~15–20 % Lichtdurchlässigkeit)** auf der Innenseite
 - **1× Anti-Slip-Silikonmatte (~41 × 42 × 1 mm)** für die Unterseite von `Bottom Button` + **B-7000 / Sekundenkleber**
 - **1× 6-adriges Flachbandkabel oder flexible Silikonlitze (AWG 26–28)**, ca. **65–75 mm** lang *(einziges Verbindungskabel zwischen `Main_PCB` `J5` und `Display_LED_PCB` `J1`)*
@@ -169,7 +170,7 @@ Alle Testpads auf beiden Platinen sind **beidseitig (`Ø 1,5 mm`)** zugänglich:
 2. **Axial-Nadellager `AXK3047` (30×47 mm)** auf den Lagersitz legen, `Central Shaft` einsetzen und den drehbaren `Central Ring` aufsetzen (Leichtgängigkeit prüfen).
 3. Das `1×6`-Kabel vertikal durch den freien Schacht neben dem `Button Holder` nach oben führen; 16-LED NeoPixel-Ring einlegen und seine 3 Litzen durch die 3 `Central Shaft`-Kanäle nach oben zu `Display_LED_PCB` (`J3`, `J4`, `J5`) führen.
 4. `Display_LED_PCB` mit angelötetem OLED in `Screen Backing` auf `Central Shaft` einlegen, `Face` (Blende) ausrichten und den Silikon-TiO₂-Diffusor über dem LED-Ring positionieren.
-5. Das mit Auto-Abdunklungsfolie getönte **50-mm-Uhrenglas** (Folienseite nach innen!) staubfrei auflegen; unten `Button Cap`, `Bottom Button` und `Bottom` schließen/verschrauben und die **Anti-Slip-Silikonmatte** unter `Bottom Button` kleben.
+5. Das mit Auto-Abdunklungsfolie getönte **50-mm-Uhrenglas** (Folienseite nach innen!) staubfrei auflegen; unten die **3 Druckfedern** in die 3 modellierten Federaufnahmen zwischen `Button Cap` und `Bottom Button` einsetzen (für sattere Klicks), `Bottom` schließen/verschrauben und die **Anti-Slip-Silikonmatte** unter `Bottom Button` kleben.
 
 ### Wiederverwendbares Marken-/Silkscreen-Asset
 - Vektor-SVG (`9,186 × 2,400 mm`): [infinity_bar_antigravity.svg](file:///c:/Users/darko/Documents/Essential%20Knob/PCB/assets/infinity_bar_antigravity.svg)
