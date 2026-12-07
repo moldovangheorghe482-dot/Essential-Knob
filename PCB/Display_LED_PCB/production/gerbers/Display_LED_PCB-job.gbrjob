@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-01T09:08:02+01:00"
+    "CreationDate": "2026-12-07T10:28:22+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -39,6 +39,16 @@
     {
       "Path": "Display_LED_PCB-B_Cu.gbl",
       "FileFunction": "Copper,L2,Bot",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "Display_LED_PCB-F_Paste.gtp",
+      "FileFunction": "SolderPaste,Top",
+      "FilePolarity": "Positive"
+    },
+    {
+      "Path": "Display_LED_PCB-B_Paste.gbp",
+      "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {
