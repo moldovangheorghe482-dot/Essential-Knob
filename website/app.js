@@ -90,34 +90,34 @@ function createTwinLedHaloTexture() {
 
   ctx.clearRect(0, 0, size, size);
 
-  // 1. Soft frosted acrylic light-guide band
-  const ringGrad = ctx.createRadialGradient(cx, cy, 148, cx, cy, 246);
+  // 1. Creamy frosted acrylic light-guide band
+  const ringGrad = ctx.createRadialGradient(cx, cy, 146, cx, cy, 248);
   ringGrad.addColorStop(0.00, 'rgba(255,255,255,0.0)');
-  ringGrad.addColorStop(0.18, 'rgba(255,255,255,0.32)');
-  ringGrad.addColorStop(0.50, 'rgba(255,255,255,0.48)');
-  ringGrad.addColorStop(0.82, 'rgba(255,255,255,0.30)');
+  ringGrad.addColorStop(0.18, 'rgba(255,255,255,0.40)');
+  ringGrad.addColorStop(0.50, 'rgba(255,255,255,0.58)');
+  ringGrad.addColorStop(0.82, 'rgba(255,255,255,0.38)');
   ringGrad.addColorStop(1.00, 'rgba(255,255,255,0.0)');
 
   ctx.fillStyle = ringGrad;
   ctx.beginPath();
-  ctx.arc(cx, cy, 246, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 248, 0, Math.PI * 2);
   ctx.fill();
 
-  // 2. 16 softly diffused WS2812 LED hotspots (smooth frosted-acrylic falloff, no hard dot core)
+  // 2. 16 ultra-smoothly diffused WS2812 LED glows
   const ledRadius = 197;
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * Math.PI * 2;
     const lx = cx + Math.cos(a) * ledRadius;
     const ly = cy + Math.sin(a) * ledRadius;
 
-    const ledGrad = ctx.createRadialGradient(lx, ly, 0, lx, ly, 34);
-    ledGrad.addColorStop(0.00, 'rgba(255,255,255,0.88)');
-    ledGrad.addColorStop(0.32, 'rgba(255,255,255,0.52)');
-    ledGrad.addColorStop(0.68, 'rgba(255,255,255,0.16)');
+    const ledGrad = ctx.createRadialGradient(lx, ly, 0, lx, ly, 44);
+    ledGrad.addColorStop(0.00, 'rgba(255,255,255,0.68)');
+    ledGrad.addColorStop(0.38, 'rgba(255,255,255,0.36)');
+    ledGrad.addColorStop(0.74, 'rgba(255,255,255,0.10)');
     ledGrad.addColorStop(1.00, 'rgba(255,255,255,0.0)');
     ctx.fillStyle = ledGrad;
     ctx.beginPath();
-    ctx.arc(lx, ly, 34, 0, Math.PI * 2);
+    ctx.arc(lx, ly, 44, 0, Math.PI * 2);
     ctx.fill();
   }
 
