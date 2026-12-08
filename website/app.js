@@ -90,32 +90,41 @@ function createTwinLedHaloTexture() {
 
   ctx.clearRect(0, 0, size, size);
 
-  // 1. Continuous frosted light-guide band (matches .frosted-diffuser-band in Essential Options+)
-  const ringGrad = ctx.createRadialGradient(cx, cy, 148, cx, cy, 246);
+  // 1. Subtle continuous frosted light-guide band (keeps gaps glowing softly without washing out LEDs)
+  const ringGrad = ctx.createRadialGradient(cx, cy, 152, cx, cy, 242);
   ringGrad.addColorStop(0.00, 'rgba(255,255,255,0.0)');
-  ringGrad.addColorStop(0.14, 'rgba(255,255,255,0.68)');
-  ringGrad.addColorStop(0.50, 'rgba(255,255,255,0.92)');
-  ringGrad.addColorStop(0.84, 'rgba(255,255,255,0.62)');
+  ringGrad.addColorStop(0.18, 'rgba(255,255,255,0.22)');
+  ringGrad.addColorStop(0.50, 'rgba(255,255,255,0.34)');
+  ringGrad.addColorStop(0.82, 'rgba(255,255,255,0.20)');
   ringGrad.addColorStop(1.00, 'rgba(255,255,255,0.0)');
 
   ctx.fillStyle = ringGrad;
   ctx.beginPath();
-  ctx.arc(cx, cy, 246, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 242, 0, Math.PI * 2);
   ctx.fill();
 
-  // 2. 16 individual bright WS2812 LED blooms around the ring (exact 16-LED NeoPixel pitch)
+  // 2. 16 clearly defined, crisp WS2812 LED hotspots around the ring (1:1 Digital Twin look)
   const ledRadius = 197;
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * Math.PI * 2;
     const lx = cx + Math.cos(a) * ledRadius;
     const ly = cy + Math.sin(a) * ledRadius;
-    const ledGrad = ctx.createRadialGradient(lx, ly, 2, lx, ly, 38);
-    ledGrad.addColorStop(0.0, 'rgba(255,255,255,0.95)');
-    ledGrad.addColorStop(0.35, 'rgba(255,255,255,0.45)');
-    ledGrad.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+
+    // Focused radial bloom per LED
+    const ledGrad = ctx.createRadialGradient(lx, ly, 3, lx, ly, 25);
+    ledGrad.addColorStop(0.00, 'rgba(255,255,255,1.0)');
+    ledGrad.addColorStop(0.32, 'rgba(255,255,255,0.82)');
+    ledGrad.addColorStop(0.65, 'rgba(255,255,255,0.24)');
+    ledGrad.addColorStop(1.00, 'rgba(255,255,255,0.0)');
     ctx.fillStyle = ledGrad;
     ctx.beginPath();
-    ctx.arc(lx, ly, 38, 0, Math.PI * 2);
+    ctx.arc(lx, ly, 25, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Crisp bright LED emitter core
+    ctx.fillStyle = 'rgba(255,255,255,0.95)';
+    ctx.beginPath();
+    ctx.arc(lx, ly, 5.5, 0, Math.PI * 2);
     ctx.fill();
   }
 
