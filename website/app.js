@@ -72,9 +72,67 @@ const matWatchGlass = new THREE.MeshPhysicalMaterial({
 const matDiffuser = new THREE.MeshStandardMaterial({
   color: 0x00ead0,
   emissive: 0x00ead0,
-  emissiveIntensity: 2.2,
-  roughness: 0.22,
-  metalness: 0.02,
+  emissiveIntensity: 1.6,
+  roughness: 0.20,
+  metalness: 0.0,
+  toneMapped: false,
+});
+
+// 1:1 Digital Twin 16-LED Frosted Halo Glow Texture (shines vibrantly through smoked watch crystal)
+function createTwinLedHaloTexture() {
+  const size = 512;
+  const c = document.createElement('canvas');
+  c.width = size;
+  c.height = size;
+  const ctx = c.getContext('2d');
+  const cx = size / 2;
+  const cy = size / 2;
+
+  ctx.clearRect(0, 0, size, size);
+
+  // 1. Continuous frosted light-guide band (matches .frosted-diffuser-band in Essential Options+)
+  const ringGrad = ctx.createRadialGradient(cx, cy, 148, cx, cy, 246);
+  ringGrad.addColorStop(0.00, 'rgba(255,255,255,0.0)');
+  ringGrad.addColorStop(0.14, 'rgba(255,255,255,0.68)');
+  ringGrad.addColorStop(0.50, 'rgba(255,255,255,0.92)');
+  ringGrad.addColorStop(0.84, 'rgba(255,255,255,0.62)');
+  ringGrad.addColorStop(1.00, 'rgba(255,255,255,0.0)');
+
+  ctx.fillStyle = ringGrad;
+  ctx.beginPath();
+  ctx.arc(cx, cy, 246, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 2. 16 individual bright WS2812 LED blooms around the ring (exact 16-LED NeoPixel pitch)
+  const ledRadius = 197;
+  for (let i = 0; i < 16; i++) {
+    const a = (i / 16) * Math.PI * 2;
+    const lx = cx + Math.cos(a) * ledRadius;
+    const ly = cy + Math.sin(a) * ledRadius;
+    const ledGrad = ctx.createRadialGradient(lx, ly, 2, lx, ly, 38);
+    ledGrad.addColorStop(0.0, 'rgba(255,255,255,0.95)');
+    ledGrad.addColorStop(0.35, 'rgba(255,255,255,0.45)');
+    ledGrad.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+    ctx.fillStyle = ledGrad;
+    ctx.beginPath();
+    ctx.arc(lx, ly, 38, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+const matLedHaloOverlay = new THREE.MeshBasicMaterial({
+  map: createTwinLedHaloTexture(),
+  color: 0x00ead0,
+  transparent: true,
+  opacity: 0.92,
+  blending: THREE.AdditiveBlending,
+  depthWrite: false,
+  side: THREE.DoubleSide,
+  toneMapped: false,
 });
 
 const matObsidianMatte = new THREE.MeshStandardMaterial({
@@ -254,6 +312,21 @@ loader.load(
       }
     }
     collectRigidGroups(model);
+
+    // Mount the bright 16-LED Digital Twin halo right on the real Diffuser plane (y = 35.6 mm)
+    const ledHaloMesh = new THREE.Mesh(
+      new THREE.PlaneGeometry(0.049, 0.049),
+      matLedHaloOverlay
+    );
+    ledHaloMesh.rotation.x = -Math.PI / 2;
+    ledHaloMesh.position.set(0, 0.0358 - center.y, 0);
+    ledHaloMesh.renderOrder = 11; // Shines additively through the dark smoked watch crystal
+    cadScaleGroup.add(ledHaloMesh);
+    animatedParts.push({
+      obj: ledHaloMesh,
+      basePos: ledHaloMesh.position.clone(),
+      localDelta: new THREE.Vector3(0, 0.080, 0), // Locked 1:1 with Diffuser:1
+    });
 
     dracoLoader.dispose();
     requestRender();
@@ -446,11 +519,13 @@ function renderFrame() {
     liveHaloColor.lerp(targetHaloColor, 0.12);
     matDiffuser.color.copy(liveHaloColor);
     matDiffuser.emissive.copy(liveHaloColor);
+    matLedHaloOverlay.color.copy(liveHaloColor);
     requestRender();
   } else {
     liveHaloColor.copy(targetHaloColor);
     matDiffuser.color.copy(liveHaloColor);
     matDiffuser.emissive.copy(liveHaloColor);
+    matLedHaloOverlay.color.copy(liveHaloColor);
   }
 
   const totalExplode = Math.min(1.0, Math.max(state.explode, state.manualExplode));
