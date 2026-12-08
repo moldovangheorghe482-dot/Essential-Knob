@@ -359,15 +359,15 @@ masterTl.to(state, {
   ease: 'power2.inOut',
 });
 
-// 04 Architecture -> 05 Quiet Finale (Full 90° Top-Down View like the Essential Options+ Digital Twin)
+// 04 Architecture -> 05 Quiet Finale (Full 90° Top-Down View aligned top & bottom with text block)
 masterTl.to(state, {
   posX: -1.95,
-  posY: 0.0,
+  posY: -0.52,
   posZ: -0.65,
   rotX: Math.PI / 2,
   rotY: Math.PI * 2,
   rotZ: 0.0,
-  scale: 0.96,
+  scale: 0.98,
   explode: 0.0,
   duration: 1.05,
   ease: 'power2.inOut',
