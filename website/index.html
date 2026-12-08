@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Essential Knob</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body class="is-loading">
+
+  <!-- Minimal Preloader -->
+  <div id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <svg class="preloader-ring" viewBox="0 0 100 100" width="76" height="76">
+        <circle class="ring-track" cx="50" cy="50" r="44" />
+        <circle class="ring-glow" cx="50" cy="50" r="44" />
+      </svg>
+      <img src="./logo.png" alt="" class="preloader-logo" />
+    </div>
+  </div>
+
+  <!-- Full-Viewport Fixed WebGL Canvas -->
+  <canvas id="webgl-canvas" aria-label="Essential Knob 3D CAD Model"></canvas>
+
+  <!-- Quiet Top Bar -->
+  <header class="top-nav">
+    <a href="#section-hero" class="brand" data-scroll-to="#section-hero">
+      <img src="./logo.png" alt="" class="brand-logo" />
+      <span>Essential Knob</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#section-craft" data-scroll-to="#section-craft">Optics</a>
+      <a href="#section-profile" data-scroll-to="#section-profile">Mechanics</a>
+      <a href="#section-exploded" data-scroll-to="#section-exploded">Architecture</a>
+      <a href="#section-finale" data-scroll-to="#section-finale">Options+</a>
+      <a href="./Essential_Knob_Documentation_EN.pdf" target="_blank" rel="noopener">Docs</a>
+    </nav>
+  </header>
+
+  <!-- Whisper-Quiet Left Index -->
+  <aside class="side-rail" aria-label="Sections">
+    <button class="rail-item is-active" data-target="#section-hero">01</button>
+    <button class="rail-item" data-target="#section-craft">02</button>
+    <button class="rail-item" data-target="#section-profile">03</button>
+    <button class="rail-item" data-target="#section-exploded">04</button>
+    <button class="rail-item" data-target="#section-finale">05</button>
+  </aside>
+
+  <!-- Subtle Corner Fiducials (+) -->
+  <div class="fiducials" aria-hidden="true">
+    <span class="fid f-tl">+</span>
+    <span class="fid f-tr">+</span>
+    <span class="fid f-bl">+</span>
+    <span class="fid f-br">+</span>
+  </div>
+
+  <!-- Scroll Narrative -->
+  <main id="scroll-container">
+
+    <!-- 01: DARK HERO -->
+    <section id="section-hero" class="story-section section-hero">
+      <div class="section-inner hero-inner">
+        <div class="copy-block">
+          <p class="eyebrow">01 / PHILOSOPHY</p>
+          <h1 class="hero-title">Essential Knob.</h1>
+          <p class="body-copy">
+            One precision rotary dial for every workflow. Domed watch glass,
+            reactive light, and calibrated mechanical weight—nothing unnecessary.
+          </p>
+        </div>
+        <span class="scroll-hint">Scroll</span>
+      </div>
+    </section>
+
+    <!-- 02: LIGHT TRANSITION — OPTICS (CROPPED LEFT) -->
+    <section id="section-craft" class="story-section">
+      <div class="section-inner align-right">
+        <div class="copy-block">
+          <p class="eyebrow">02 / OPTICS</p>
+          <h2 class="section-title">Smoked glass.<br />Suspended light.</h2>
+          <p class="body-copy">
+            A 50 mm curved mineral crystal conceals the 0.96" OLED until it wakes.
+            Beneath the bezel, 16 WS2812 LEDs diffuse into a seamless halo that adapts
+            to your active app.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03: EDGE-ON PROFILE — MECHANICS -->
+    <section id="section-profile" class="story-section">
+      <div class="section-inner align-left">
+        <div class="copy-block">
+          <p class="eyebrow">03 / MECHANICS</p>
+          <h2 class="section-title">Zero play.<br />Axial thrust.</h2>
+          <p class="body-copy">
+            An industrial AXK3047 needle thrust bearing carries the matte shell
+            independently from press force. Smooth hollow-shaft rotation paired
+            with a crisp, spring-returned click.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04: EXACT 1:1 EXPLODED ASSEMBLY -->
+    <section id="section-exploded" class="story-section section-exploded">
+      <div class="section-inner align-right">
+        <div class="copy-block">
+          <p class="eyebrow">04 / ARCHITECTURE</p>
+          <h2 class="section-title">Every layer,<br />accounted for.</h2>
+          <p class="body-copy">
+            Nineteen interlocking components—from the domed crystal and dual 1.0 mm
+            matte-black PCBWay boards down to the anti-slip base—engineered to assemble
+            with a single 6-wire bus.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05: QUIET FINALE + SUBTLE ESSENTIAL OPTIONS+ HALO SWITCHER -->
+    <section id="section-finale" class="story-section section-finale">
+      <div class="section-inner align-right">
+        <div class="copy-block">
+          <p class="eyebrow">05 / ESSENTIAL OPTIONS+</p>
+          <h2 class="section-title">158 app profiles.<br />Synced live.</h2>
+          <p class="body-copy">
+            Essential Options+ detects your active window and adapts all 16 radial
+            slots and halo lighting over USB-C or Bluetooth LE.
+          </p>
+
+          <!-- Minimal Color Dots mirroring Essential Options+ Profiles -->
+          <div class="halo-picker" aria-label="Preview profile halo color">
+            <div class="swatch-row">
+              <button type="button" class="swatch is-active" data-color="#00ead0" data-name="Essential" style="--c:#00ead0" aria-label="Essential Teal"></button>
+              <button type="button" class="swatch" data-color="#4285f4" data-name="Chrome" style="--c:#4285f4" aria-label="Chrome Blue"></button>
+              <button type="button" class="swatch" data-color="#814efa" data-name="VS Code" style="--c:#814efa" aria-label="VS Code Purple"></button>
+              <button type="button" class="swatch" data-color="#1db954" data-name="Spotify" style="--c:#1db954" aria-label="Spotify Green"></button>
+              <button type="button" class="swatch" data-color="#f97316" data-name="Blender" style="--c:#f97316" aria-label="Blender Orange"></button>
+            </div>
+            <span class="swatch-label" id="swatch-label">Essential</span>
+          </div>
+
+          <div class="actions">
+            <a href="./Essential_Knob_Documentation_EN.pdf" target="_blank" rel="noopener" class="btn-solid">Documentation</a>
+            <button type="button" id="btn-toggle-explode" class="btn-ghost">Explode View</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+# Internal / Creator-only assets (not needed for consumers)
+MakerWorld_Renders_SolidCraft/
+
+# Build, Python & PlatformIO artifacts
+.pio/
+.venv/
+__pycache__/
+*.pyc
+*.log
+backend.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
