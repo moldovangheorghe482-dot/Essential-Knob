@@ -90,41 +90,34 @@ function createTwinLedHaloTexture() {
 
   ctx.clearRect(0, 0, size, size);
 
-  // 1. Subtle continuous frosted light-guide band (keeps gaps glowing softly without washing out LEDs)
-  const ringGrad = ctx.createRadialGradient(cx, cy, 152, cx, cy, 242);
+  // 1. Soft frosted acrylic light-guide band
+  const ringGrad = ctx.createRadialGradient(cx, cy, 148, cx, cy, 246);
   ringGrad.addColorStop(0.00, 'rgba(255,255,255,0.0)');
-  ringGrad.addColorStop(0.18, 'rgba(255,255,255,0.22)');
-  ringGrad.addColorStop(0.50, 'rgba(255,255,255,0.34)');
-  ringGrad.addColorStop(0.82, 'rgba(255,255,255,0.20)');
+  ringGrad.addColorStop(0.18, 'rgba(255,255,255,0.32)');
+  ringGrad.addColorStop(0.50, 'rgba(255,255,255,0.48)');
+  ringGrad.addColorStop(0.82, 'rgba(255,255,255,0.30)');
   ringGrad.addColorStop(1.00, 'rgba(255,255,255,0.0)');
 
   ctx.fillStyle = ringGrad;
   ctx.beginPath();
-  ctx.arc(cx, cy, 242, 0, Math.PI * 2);
+  ctx.arc(cx, cy, 246, 0, Math.PI * 2);
   ctx.fill();
 
-  // 2. 16 clearly defined, crisp WS2812 LED hotspots around the ring (1:1 Digital Twin look)
+  // 2. 16 softly diffused WS2812 LED hotspots (smooth frosted-acrylic falloff, no hard dot core)
   const ledRadius = 197;
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * Math.PI * 2;
     const lx = cx + Math.cos(a) * ledRadius;
     const ly = cy + Math.sin(a) * ledRadius;
 
-    // Focused radial bloom per LED
-    const ledGrad = ctx.createRadialGradient(lx, ly, 3, lx, ly, 25);
-    ledGrad.addColorStop(0.00, 'rgba(255,255,255,1.0)');
-    ledGrad.addColorStop(0.32, 'rgba(255,255,255,0.82)');
-    ledGrad.addColorStop(0.65, 'rgba(255,255,255,0.24)');
+    const ledGrad = ctx.createRadialGradient(lx, ly, 0, lx, ly, 34);
+    ledGrad.addColorStop(0.00, 'rgba(255,255,255,0.88)');
+    ledGrad.addColorStop(0.32, 'rgba(255,255,255,0.52)');
+    ledGrad.addColorStop(0.68, 'rgba(255,255,255,0.16)');
     ledGrad.addColorStop(1.00, 'rgba(255,255,255,0.0)');
     ctx.fillStyle = ledGrad;
     ctx.beginPath();
-    ctx.arc(lx, ly, 25, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Crisp bright LED emitter core
-    ctx.fillStyle = 'rgba(255,255,255,0.95)';
-    ctx.beginPath();
-    ctx.arc(lx, ly, 5.5, 0, Math.PI * 2);
+    ctx.arc(lx, ly, 34, 0, Math.PI * 2);
     ctx.fill();
   }
 
