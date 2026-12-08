@@ -359,14 +359,14 @@ masterTl.to(state, {
   ease: 'power2.inOut',
 });
 
-// 04 Architecture -> 05 Quiet Finale (Full 90° Top-Down View aligned top & bottom with text block)
+// 04 Architecture -> 05 Quiet Finale (Perspective-compensated 90° Top-Down Digital Twin view)
 masterTl.to(state, {
   posX: -1.95,
   posY: -0.52,
   posZ: -0.65,
-  rotX: Math.PI / 2,
+  rotX: 1.526,
   rotY: Math.PI * 2,
-  rotZ: 0.0,
+  rotZ: -0.166,
   scale: 0.98,
   explode: 0.0,
   duration: 1.05,
@@ -460,7 +460,8 @@ function renderFrame() {
   const manualScaleComp = 1 - state.manualExplode * 0.48;
   const manualZComp = -2.45 * state.manualExplode;
   const manualYComp = 0.30 * state.manualExplode;
-  const manualRotXComp = -1.29 * state.manualExplode;
+  const manualRotXComp = -1.246 * state.manualExplode;
+  const manualRotZComp = 0.166 * state.manualExplode;
   const scrollExplodeYComp = 0.26 * state.explode;
 
   knobRoot.position.set(
@@ -472,7 +473,7 @@ function renderFrame() {
   knobRoot.rotation.set(
     state.rotX + manualRotXComp,
     state.rotY,
-    state.rotZ
+    state.rotZ + manualRotZComp
   );
 
   const s = state.scale * vf * manualScaleComp;
