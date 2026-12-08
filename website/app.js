@@ -56,14 +56,13 @@ scene.add(fillLight);
    3. REFINED PBR MATERIALS FOR REAL SOLIDCRAFT CAD BODIES
    ========================================================================== */
 const matWatchGlass = new THREE.MeshPhysicalMaterial({
-  color: 0x040507,
-  metalness: 0.08,
+  color: 0x020305,
+  metalness: 0.12,
   roughness: 0.03,
-  transmission: 0.24,
+  transmission: 0.0,
   transparent: true,
-  opacity: 0.78,
+  opacity: 0.88,
   ior: 1.52,
-  thickness: 0.006,
   clearcoat: 1.0,
   clearcoatRoughness: 0.02,
   reflectivity: 1.0,
@@ -73,8 +72,8 @@ const matWatchGlass = new THREE.MeshPhysicalMaterial({
 const matDiffuser = new THREE.MeshStandardMaterial({
   color: 0x00ead0,
   emissive: 0x00ead0,
-  emissiveIntensity: 1.45,
-  roughness: 0.24,
+  emissiveIntensity: 2.2,
+  roughness: 0.22,
   metalness: 0.02,
 });
 
