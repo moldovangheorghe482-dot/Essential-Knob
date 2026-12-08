@@ -358,15 +358,15 @@ masterTl.to(state, {
   ease: 'power2.inOut',
 });
 
-// 04 Architecture -> 05 Quiet Finale (Clean Reassembled Elevation on Left)
+// 04 Architecture -> 05 Quiet Finale (Faces directly toward the user like 00_Cover_Floating_Knob)
 masterTl.to(state, {
   posX: -1.95,
   posY: -0.02,
-  posZ: -0.85,
-  rotX: 0.62,
-  rotY: 5.30,
+  posZ: -0.75,
+  rotX: 1.04,
+  rotY: Math.PI * 2,
   rotZ: 0.0,
-  scale: 0.92,
+  scale: 0.94,
   explode: 0.0,
   duration: 1.05,
   ease: 'power2.inOut',
@@ -457,10 +457,11 @@ function renderFrame() {
 
   const totalExplode = Math.min(1.0, Math.max(state.explode, state.manualExplode));
 
-  // Auto-compensate framing when manually exploded in Stage 5 so top Lens & bottom Anti-Slip never clip
+  // Auto-compensate framing & tilt when manually exploded in Stage 5 so top Lens & bottom Anti-Slip never clip
   const manualScaleComp = 1 - state.manualExplode * 0.48;
   const manualZComp = -2.45 * state.manualExplode;
   const manualYComp = 0.30 * state.manualExplode;
+  const manualRotXComp = -0.76 * state.manualExplode;
   const scrollExplodeYComp = 0.26 * state.explode;
 
   knobRoot.position.set(
@@ -470,7 +471,7 @@ function renderFrame() {
   );
 
   knobRoot.rotation.set(
-    state.rotX,
+    state.rotX + manualRotXComp,
     state.rotY,
     state.rotZ
   );
