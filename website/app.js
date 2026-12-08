@@ -20,6 +20,7 @@ renderer.toneMappingExposure = 1.16;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
+let rafId = null;
 
 const camera = new THREE.PerspectiveCamera(
   32,
@@ -426,8 +427,6 @@ if (btnExplode) {
 /* ==========================================================================
    7. ON-DEMAND RENDER LOOP (0% IDLE GPU — RENDERS AT FULL FPS WHEN MOVING)
    ========================================================================== */
-let rafId = null;
-
 function requestRender() {
   if (rafId === null) {
     rafId = requestAnimationFrame(renderFrame);
