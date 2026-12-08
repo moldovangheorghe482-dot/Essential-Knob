@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /* ==========================================================================
@@ -215,7 +216,12 @@ function dismissPreloader() {
   }
 }
 
+const dracoLoader = new DRACOLoader();
+dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
+dracoLoader.preload();
+
 const loader = new GLTFLoader();
+loader.setDRACOLoader(dracoLoader);
 loader.load(
   './essential_knob.glb',
   (gltf) => {
@@ -249,7 +255,9 @@ loader.load(
     }
     collectRigidGroups(model);
 
-    setTimeout(dismissPreloader, 350);
+    dracoLoader.dispose();
+    requestRender();
+    setTimeout(dismissPreloader, 250);
   },
   undefined,
   (err) => {
@@ -271,6 +279,7 @@ document.querySelectorAll('.swatch').forEach((btn) => {
     btn.classList.add('is-active');
     targetHaloColor.set(btn.dataset.color);
     if (swatchLabel) swatchLabel.textContent = btn.dataset.name;
+    requestRender();
   });
 });
 
@@ -298,6 +307,7 @@ function getViewportFactor() {
 gsap.registerPlugin(ScrollTrigger);
 
 const masterTl = gsap.timeline({
+  onUpdate: () => requestRender(),
   scrollTrigger: {
     trigger: '#scroll-container',
     start: 'top top',
@@ -408,21 +418,42 @@ if (btnExplode) {
       manualExplode: isManuallyExploded ? 1.0 : 0.0,
       duration: 1.15,
       ease: 'power3.inOut',
+      onUpdate: () => requestRender(),
     });
   });
 }
 
 /* ==========================================================================
-   7. RENDER LOOP (ROCK-SOLID — NO IDLE FLOATING OR AUTO-SPIN)
+   7. ON-DEMAND RENDER LOOP (0% IDLE GPU — RENDERS AT FULL FPS WHEN MOVING)
    ========================================================================== */
-function animate() {
-  requestAnimationFrame(animate);
+let rafId = null;
+
+function requestRender() {
+  if (rafId === null) {
+    rafId = requestAnimationFrame(renderFrame);
+  }
+}
+
+function renderFrame() {
+  rafId = null;
   const vf = getViewportFactor();
 
-  // Smooth halo color transition
-  liveHaloColor.lerp(targetHaloColor, 0.08);
-  matDiffuser.color.copy(liveHaloColor);
-  matDiffuser.emissive.copy(liveHaloColor);
+  // Smooth halo color transition (keeps animating only until converged)
+  const colorDiff =
+    Math.abs(liveHaloColor.r - targetHaloColor.r) +
+    Math.abs(liveHaloColor.g - targetHaloColor.g) +
+    Math.abs(liveHaloColor.b - targetHaloColor.b);
+
+  if (colorDiff > 0.002) {
+    liveHaloColor.lerp(targetHaloColor, 0.12);
+    matDiffuser.color.copy(liveHaloColor);
+    matDiffuser.emissive.copy(liveHaloColor);
+    requestRender();
+  } else {
+    liveHaloColor.copy(targetHaloColor);
+    matDiffuser.color.copy(liveHaloColor);
+    matDiffuser.emissive.copy(liveHaloColor);
+  }
 
   const totalExplode = Math.min(1.0, Math.max(state.explode, state.manualExplode));
 
@@ -456,11 +487,12 @@ function animate() {
   renderer.render(scene, camera);
 }
 
-animate();
+requestRender();
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight;
   camera.updateProjectionMatrix();
   renderer.setSize(window.innerWidth, window.innerHeight);
   ScrollTrigger.refresh();
+  requestRender();
 });
