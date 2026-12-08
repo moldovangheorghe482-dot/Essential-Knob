@@ -135,6 +135,12 @@ a {
   justify-content: space-between;
 }
 
+.brand-collab {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+}
+
 .brand {
   display: inline-flex;
   align-items: center;
@@ -148,6 +154,32 @@ a {
   width: 22px;
   height: 22px;
   object-fit: contain;
+}
+
+.collab-x {
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--fg-faint);
+  line-height: 1;
+  user-select: none;
+}
+
+.pcbway-link {
+  display: inline-flex;
+  align-items: center;
+  opacity: 0.92;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.pcbway-link:hover {
+  opacity: 1;
+  transform: translateY(-0.5px);
+}
+
+.pcbway-logo {
+  height: 21px;
+  width: auto;
+  display: block;
 }
 
 .nav-links {
