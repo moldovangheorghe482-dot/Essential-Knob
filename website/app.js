@@ -359,15 +359,15 @@ masterTl.to(state, {
   ease: 'power2.inOut',
 });
 
-// 04 Architecture -> 05 Quiet Finale (Faces directly toward the user like 00_Cover_Floating_Knob)
+// 04 Architecture -> 05 Quiet Finale (Full 90° Top-Down View like the Essential Options+ Digital Twin)
 masterTl.to(state, {
   posX: -1.95,
-  posY: -0.02,
-  posZ: -0.75,
-  rotX: 1.04,
+  posY: 0.0,
+  posZ: -0.65,
+  rotX: Math.PI / 2,
   rotY: Math.PI * 2,
   rotZ: 0.0,
-  scale: 0.94,
+  scale: 0.96,
   explode: 0.0,
   duration: 1.05,
   ease: 'power2.inOut',
@@ -460,7 +460,7 @@ function renderFrame() {
   const manualScaleComp = 1 - state.manualExplode * 0.48;
   const manualZComp = -2.45 * state.manualExplode;
   const manualYComp = 0.30 * state.manualExplode;
-  const manualRotXComp = -0.76 * state.manualExplode;
+  const manualRotXComp = -1.29 * state.manualExplode;
   const scrollExplodeYComp = 0.26 * state.explode;
 
   knobRoot.position.set(
