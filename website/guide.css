@@ -498,10 +498,10 @@ a {
   cursor: not-allowed;
 }
 
-/* Numbered Step Strip (1..11) */
+/* Numbered Step Strip (1..12) */
 .step-dots {
   display: grid;
-  grid-template-columns: repeat(11, 1fr);
+  grid-template-columns: repeat(12, 1fr);
   gap: 4px;
   margin-top: 16px;
 }

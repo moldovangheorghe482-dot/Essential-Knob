@@ -352,32 +352,57 @@ const STEPS = [
     },
   },
   {
-    // AFTER BUTTON CAP IS PLACED -> SCREW IN THE 3 BUTTON CAP SCREWS + 3 SPRINGS + BOTTOM BUTTON!
-    parts: ['buttoncap', 'screws_3_cap', 'springs3', 'bottombutton'],
+    // STEP 9: BUTTON CAP + 3× M2 SCREWS (COMPLETELY UNOBSTRUCTED — NO BOTTOM BUTTON YET!)
+    parts: ['buttoncap', 'screws_3_cap'],
     dropDir: -1,
     isScrewStep: true,
-    cam: [3.4, -3.8, 3.6],
-    camTarget: [0, -0.55, 0],
+    cam: [3.3, -3.9, 3.5],
+    camTarget: [0, -0.52, 0],
     de: {
       phase: 'MONTAGE · BUTTON CAP & 3× M2',
-      title: 'Button Cap, 3× M2-Schrauben, 3× Federn & Bottom Button',
-      desc: 'Setze die Button Cap auf und schraube ERST JETZT die 3 M2-Schrauben in die drei großen Feder-Aufnahmeringe (120°) ein. Stecke anschließend die 3 Druckfedern ein und lege den Bottom Button sauber darüber.',
-      tip: 'Die 3 Schrauben halten die Button Cap, während die 3 Druckfedern zwischen Button Cap und Bottom Button für den satten Klick sorgen.',
+      title: 'Button Cap aufsetzen & mit 3× M2 verschrauben',
+      desc: 'Setze die Button Cap auf den Taster-Bereich und schraube jetzt sichtbar die 3 M2-Zylinderschrauben in die drei 120°-Ringe ein, damit die Button Cap fest und sauber sitzt.',
+      tip: 'Die 3 Schrauben fixieren die Button Cap – danach kommen im nächsten Schritt die 3 Druckfedern und der Bottom Button darauf.',
       items: [
-        { qty: '1×', name: 'Button Cap & Bottom Button (3D-Druck)' },
+        { qty: '1×', name: 'Button Cap (3D-Druck)' },
         { qty: '3×', name: 'M2-Schrauben (Button-Cap-Kreis 120°)', extra: true },
-        { qty: '3×', name: 'Druckfedern Ø 4–5 × 5–10 mm', extra: true },
       ],
     },
     en: {
       phase: 'BUILD · BUTTON CAP & 3× M2',
-      title: 'Button Cap, 3× M2 Screws, 3× Springs & Bottom Button',
-      desc: 'Place Button Cap and ONLY NOW drive the 3 M2 screws into the three 120° circular pockets. Then insert the 3 compression springs and seat Bottom Button cleanly over them.',
-      tip: 'The 3 screws secure Button Cap while the 3 springs between Button Cap and Bottom Button create the tactile click.',
+      title: 'Mount & Screw Button Cap (3× M2)',
+      desc: 'Seat Button Cap over the switch bay and visibly drive the 3 M2 socket-head screws into the three 120° circular rings to lock Button Cap cleanly in place.',
+      tip: 'These 3 screws secure Button Cap before the 3 return springs and Bottom Button go on in the next step.',
       items: [
-        { qty: '1×', name: 'Button Cap & Bottom Button (3D Print)' },
+        { qty: '1×', name: 'Button Cap (3D Print)' },
         { qty: '3×', name: 'M2 Screws (120° Button Cap Ring)', extra: true },
+      ],
+    },
+  },
+  {
+    // STEP 10: 3× HELICAL COMPRESSION SPRINGS & BOTTOM BUTTON
+    parts: ['springs3', 'bottombutton'],
+    dropDir: -1,
+    cam: [3.4, -3.8, 3.6],
+    camTarget: [0, -0.55, 0],
+    de: {
+      phase: 'MONTAGE · KLICK-MECHANIK',
+      title: '3× Druckfedern & Bottom Button',
+      desc: 'Stecke jetzt die 3 Druckfedern exakt in die 3 Federaufnahmen der verschraubten Button Cap und lege den Bottom Button (mit seitlicher Führungsnase) sauber darüber.',
+      tip: 'Die 3 Federn (Ø 4–5 mm × 5–10 mm) sorgen für einen satten, gleichmäßigen Druckpunkt über die gesamte Unterseite.',
+      items: [
+        { qty: '3×', name: 'Druckfedern Ø 4–5 × 5–10 mm', extra: true },
+        { qty: '1×', name: 'Bottom Button (3D-Druck)' },
+      ],
+    },
+    en: {
+      phase: 'BUILD · CLICK MECHANISM',
+      title: '3× Compression Springs & Bottom Button',
+      desc: 'Insert the 3 compression springs into the 3 pockets of the secured Button Cap and seat Bottom Button cleanly over them.',
+      tip: 'The 3 springs (Ø 4–5 mm × 5–10 mm) deliver a crisp, balanced tactile click across the entire base.',
+      items: [
         { qty: '3×', name: 'Compression Springs Ø 4–5 × 5–10 mm', extra: true },
+        { qty: '1×', name: 'Bottom Button (3D Print)' },
       ],
     },
   },
