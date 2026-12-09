@@ -685,7 +685,7 @@ function createNeoPixelWires(center) {
 }
 
 /**
- * 6 real 3D color-coded bus wires hanging from Display_LED_PCB J1 (Step 1 isolated preview — free end ready for housing).
+ * 6 ultra-thin 3D color-coded bus wires hanging from Display_LED_PCB J1 (Step 1 isolated preview — free end ready for housing).
  */
 function createBusWiresHanging(center) {
   const g = new THREE.Group();
@@ -697,27 +697,33 @@ function createBusWiresHanging(center) {
       new THREE.Vector3((x * 0.7) / 1000 - center.x, 0.0170 - center.y, 0.0075 - center.z),
     ]);
     const mat = new THREE.MeshStandardMaterial({ color: BUS_WIRE_COLORS[idx], roughness: 0.45, metalness: 0.05 });
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.00042, 8, false), mat));
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.00018, 8, false), mat));
   });
   return g;
 }
 
 /**
- * 6 real 3D color-coded bus wires routed inside the housing from Display_LED_PCB J1 straight into Main_PCB J5!
+ * 6 ultra-thin (Ø 0.36 mm) color-coded bus wires routed vertically down through the central Button hole
+ * and curving neatly across the underside of Main_PCB straight onto the 6 J5 pads!
  */
 function createBusWiresRouted(center) {
   const g = new THREE.Group();
   const j1Xs = [-6.35, -3.81, -1.27, 1.27, 3.81, 6.35];
   const j5Zs = [0.6, 3.14, 5.68, 8.22, 10.76, 13.3];
   for (let i = 0; i < 6; i++) {
+    const spreadZ = 1.2 + i * 0.75; // Tightly bundled through the central Button hole beside the 12 mm switch
     const curve = new THREE.CatmullRomCurve3([
       new THREE.Vector3(j1Xs[i] / 1000 - center.x, 0.0338 - center.y, 0.0045 - center.z),
-      new THREE.Vector3(0.0085 - center.x, 0.0235 - center.y, (3.5 + i * 1.1) / 1000 - center.z),
-      new THREE.Vector3(0.0148 - center.x, 0.0145 - center.y, j5Zs[i] / 1000 - center.z),
-      new THREE.Vector3(0.0162 - center.x, 0.0092 - center.y, j5Zs[i] / 1000 - center.z),
+      new THREE.Vector3(0.0058 - center.x, 0.0215 - center.y, spreadZ / 1000 - center.z),
+      // Emerges cleanly out of the central Button hole right beside the 12 mm switch
+      new THREE.Vector3(0.0068 - center.x, 0.0098 - center.y, (spreadZ + 1.2) / 1000 - center.z),
+      // Runs flat along the underside of Main_PCB toward J5
+      new THREE.Vector3(0.0118 - center.x, 0.0087 - center.y, j5Zs[i] / 1000 - center.z),
+      // Lands dead-center into the J5 pad on the underside
+      new THREE.Vector3(0.0162 - center.x, 0.0091 - center.y, j5Zs[i] / 1000 - center.z),
     ]);
     const mat = new THREE.MeshStandardMaterial({ color: BUS_WIRE_COLORS[i], roughness: 0.45, metalness: 0.05 });
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.00042, 8, false), mat));
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 32, 0.00018, 8, false), mat));
   }
   return g;
 }
