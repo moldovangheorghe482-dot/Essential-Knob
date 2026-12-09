@@ -1,0 +1,508 @@
+/* ==========================================================================
+   ESSENTIAL KNOB — LEGO-Style Interactive 3D Assembly Manual
+   Clean Scandinavian / LEGO Technic booklet layout on quiet studio paper.
+   ========================================================================== */
+
+:root {
+  --paper: #f3f3f1;
+  --surface: #ffffff;
+  --parts-bg: #ebebe7;
+  --ink: #111113;
+  --ink-muted: rgba(17, 17, 19, 0.58);
+  --ink-faint: rgba(17, 17, 19, 0.28);
+  --line: rgba(17, 17, 19, 0.10);
+  --accent: #00b8a3;
+  --accent-soft: rgba(0, 184, 163, 0.12);
+  --header-h: 64px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   TOP HEADER
+   -------------------------------------------------------------------------- */
+.guide-header {
+  height: var(--header-h);
+  padding: 0 clamp(20px, 3vw, 40px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(243, 243, 241, 0.88);
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 20;
+}
+
+.header-left,
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.back-link {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  transition: color 0.2s ease;
+}
+
+.back-link:hover {
+  color: var(--ink);
+}
+
+.divider {
+  color: var(--ink-faint);
+  font-size: 13px;
+}
+
+.brand-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.brand-logo {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+.collab-x {
+  color: var(--ink-faint);
+  font-weight: 400;
+}
+
+.pcbway-logo {
+  height: 18px;
+  width: auto;
+  display: block;
+}
+
+.lang-toggle {
+  display: inline-flex;
+  background: var(--parts-bg);
+  border-radius: 999px;
+  padding: 3px;
+  border: 1px solid var(--line);
+}
+
+.lang-btn {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 5px 11px;
+  border-radius: 999px;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.lang-btn.is-active {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.pdf-link {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.pdf-link:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+/* --------------------------------------------------------------------------
+   MAIN TWO-COLUMN LEGO BOOKLET LAYOUT
+   -------------------------------------------------------------------------- */
+.booklet-layout {
+  height: calc(100vh - var(--header-h));
+  display: grid;
+  grid-template-columns: 1fr 410px;
+}
+
+/* Left: Interactive 3D CAD Stage */
+.stage-panel {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 48%, #ffffff 0%, #f3f3f1 68%, #e9e9e5 100%);
+}
+
+#guide-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+
+#guide-canvas:active {
+  cursor: grabbing;
+}
+
+.stage-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: opacity 0.5s ease, visibility 0.5s;
+}
+
+.stage-loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-ring {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Iconic LEGO Parts Callout Box (Top-Left of Stage) */
+.parts-box {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  z-index: 10;
+  width: min(290px, calc(100% - 48px));
+  background: rgba(255, 255, 255, 0.90);
+  backdrop-filter: blur(12px);
+  border: 1.5px solid rgba(17, 17, 19, 0.14);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 10px 30px rgba(17, 17, 19, 0.06);
+}
+
+.parts-box-head {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.parts-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.parts-list li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.part-qty {
+  font-size: 11px;
+  font-weight: 800;
+  min-width: 28px;
+  height: 22px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.part-qty.is-extra {
+  background: var(--parts-bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+/* Bottom Stage Controls & Hint */
+.stage-controls {
+  position: absolute;
+  bottom: 22px;
+  left: 24px;
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+
+.stage-btn {
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(8px);
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.stage-btn:hover {
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.orbit-hint {
+  position: absolute;
+  bottom: 26px;
+  right: 24px;
+  z-index: 10;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   RIGHT PANEL: CLEAN LEGO STEP BOOKLET CARD
+   -------------------------------------------------------------------------- */
+.instruction-panel {
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  padding: 36px 34px 30px;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.step-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.step-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.step-phase {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  background: var(--parts-bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.step-number-big {
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.05em;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+.step-title {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+
+.step-desc {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--ink-muted);
+  margin-bottom: 24px;
+}
+
+.step-tip {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 28px;
+}
+
+.tip-badge {
+  display: inline-block;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.step-tip p {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* Previous / Next Buttons */
+.step-nav {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 10px;
+  padding-top: 16px;
+}
+
+.nav-btn {
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 14px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-prev {
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.nav-prev:hover:not(:disabled) {
+  border-color: var(--ink);
+}
+
+.nav-next {
+  background: var(--ink);
+  color: #ffffff;
+  border: 1px solid var(--ink);
+}
+
+.nav-next:hover:not(:disabled) {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.nav-btn:disabled {
+  opacity: 0.32;
+  cursor: not-allowed;
+}
+
+/* Numbered Step Strip (1..12) */
+.step-dots {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 5px;
+  margin-top: 16px;
+}
+
+.step-dot {
+  height: 28px;
+  border-radius: 7px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.step-dot:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.step-dot.is-done {
+  background: var(--accent-soft);
+  border-color: rgba(0, 184, 163, 0.35);
+  color: var(--ink);
+}
+
+.step-dot.is-current {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #ffffff;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .booklet-layout {
+    height: auto;
+    min-height: calc(100vh - var(--header-h));
+    grid-template-columns: 1fr;
+    grid-template-rows: 58vh auto;
+  }
+
+  .instruction-panel {
+    border-left: none;
+    border-top: 1px solid var(--line);
+    padding: 24px 20px 28px;
+  }
+
+  .step-number-big {
+    font-size: 52px;
+  }
+
+  .orbit-hint {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand-mini span,
+  .pcbway-logo,
+  .collab-x {
+    display: none;
+  }
+}

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Essential Knob — Assembly Guide</title>
+  <link rel="icon" type="image/png" href="./logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+  <link rel="preload" href="./essential_knob.glb" as="fetch" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./guide.css" />
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- Minimal Top Header -->
+  <header class="guide-header">
+    <div class="header-left">
+      <a href="./index.html" class="back-link">← Showcase</a>
+      <span class="divider">/</span>
+      <div class="brand-mini">
+        <img src="./logo.png" alt="Essential Knob" class="brand-logo" />
+        <span>Essential Knob</span>
+        <span class="collab-x">×</span>
+        <img src="./pcbway_logo.svg" alt="PCBWay" class="pcbway-logo" />
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" class="lang-btn is-active" data-lang="de">DE</button>
+        <button type="button" class="lang-btn" data-lang="en">EN</button>
+      </div>
+      <a href="./Essential_Knob_Documentation_EN.pdf" target="_blank" rel="noopener" class="pdf-link">PDF</a>
+    </div>
+  </header>
+
+  <!-- Main LEGO-Style Booklet Workspace -->
+  <main class="booklet-layout">
+
+    <!-- Left: Interactive 3D CAD Stage with Iconic LEGO Parts Callout Box -->
+    <section class="stage-panel" aria-label="Interactive 3D Assembly Stage">
+      <div id="stage-loader" class="stage-loader">
+        <div class="loader-ring"></div>
+        <span>Loading 3D CAD…</span>
+      </div>
+
+      <!-- LEGO-Style Parts Required Box (Top-Left of Booklet Page) -->
+      <aside class="parts-box" aria-label="Parts for this step">
+        <div class="parts-box-head">
+          <span id="parts-box-label">TEILE FÜR DIESEN SCHRITT</span>
+        </div>
+        <ul id="parts-list" class="parts-list"></ul>
+      </aside>
+
+      <!-- Subtle Drag Hint & Camera Controls -->
+      <div class="stage-controls">
+        <button type="button" id="btn-replay" class="stage-btn">↻ Animation</button>
+        <button type="button" id="btn-reset-cam" class="stage-btn">Reset View</button>
+      </div>
+      <div class="orbit-hint" id="orbit-hint">Drag to rotate · Scroll to zoom</div>
+
+      <canvas id="guide-canvas"></canvas>
+    </section>
+
+    <!-- Right: Clean LEGO Instruction Step Card -->
+    <aside class="instruction-panel">
+      <div class="step-meta">
+        <span class="step-tag" id="step-tag">SCHRITT 01 / 12</span>
+        <span class="step-phase" id="step-phase">BASIS</span>
+      </div>
+
+      <div class="step-number-big" id="step-number-big">1</div>
+      <h1 class="step-title" id="step-title">Anti-Slip &amp; Bottom Button</h1>
+      <p class="step-desc" id="step-desc"></p>
+
+      <div class="step-tip" id="step-tip-box">
+        <span class="tip-badge" id="tip-badge">TIPP</span>
+        <p id="step-tip"></p>
+      </div>
+
+      <!-- Step-by-Step Navigation -->
+      <div class="step-nav">
+        <button type="button" id="btn-prev" class="nav-btn nav-prev" disabled>← Zurück</button>
+        <button type="button" id="btn-next" class="nav-btn nav-next">Weiter →</button>
+      </div>
+
+      <!-- Quick Step Selector Strip -->
+      <div class="step-dots" id="step-dots" aria-label="Jump to step"></div>
+    </aside>
+
+  </main>
+
+  <script type="module" src="./guide.js"></script>
+</body>
+</html>
