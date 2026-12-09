@@ -124,20 +124,21 @@ function getMainPcbSchematicHtml(lang) {
    ========================================================================== */
 const STEPS = [
   {
-    // ISOLATED SUB-ASSEMBLY 1: Only Display_LED_PCB + OLED + NeoPixel Ring visible!
+    // ISOLATED SUB-ASSEMBLY 1: Only Display_LED_PCB + OLED + NeoPixel Ring + 3D Wires visible!
     isolated: true,
-    visibleParts: ['displayledpcb1', 'weewooday', 'neopixelring16'],
-    parts: ['displayledpcb1', 'weewooday', 'neopixelring16'],
+    visibleParts: ['displayledpcb1', 'weewooday', 'neopixelring16', 'neopixel_wires', 'bus_wires_hanging'],
+    parts: ['displayledpcb1', 'weewooday', 'neopixelring16', 'neopixel_wires', 'bus_wires_hanging'],
     dropDir: -1,
-    cam: [2.4, -2.6, 2.7],
-    camTarget: [0, 0.72, 0],
+    cam: [2.4, -2.5, 2.7],
+    camTarget: [0, 0.70, 0],
     schematic: 'display',
     solderMode: 'display',
+    solderFromTop: false,
     de: {
       phase: 'VORBAU · PLATINE 2',
-      title: 'Display_LED_PCB isoliert verlöten',
-      desc: 'Baue zuerst die obere Platine separat auf: Stecke das 0,96" OLED an J2 (GND–3V3–SCL–SDA, Aussparungen über 662k & C2/C8), löte das 6-adrige Buskabel an J1 und verbinde die 3 NeoPixel-Litzen an J3 (DIN), J4 (+5V) & J5 (GND).',
-      tip: 'Der 3D-Lötkolben zeigt exakt nur die realen Lötpads (J2, J1, J3–J5). Unbedingt an DIN (nicht DOUT!) des NeoPixel-Rings löten!',
+      title: 'Display_LED_PCB & Kabel isoliert verlöten',
+      desc: 'Baue zuerst die obere Platine separat auf: Löte das 0,96" OLED an J2 (GND–3V3–SCL–SDA), das 6-adrige Buskabel an J1 (das andere Ende bleibt noch offen für den Einbau im Gehäuse!) sowie die 3 NeoPixel-Litzen an J3 (DIN), J4 (+5V) & J5 (GND).',
+      tip: 'Die 6 farbigen Bus-Kabel hängen frei nach unten – sie werden erst in Schritt 8 nach dem Durchfädeln im Gehäuse an Main_PCB J5 gelötet.',
       items: [
         { qty: '1×', name: 'Display_LED_PCB (25,2×20,2 mm · 1,0 mm)' },
         { qty: '1×', name: 'Weewooday 0,96" OLED + 16-LED NeoPixel' },
@@ -146,9 +147,9 @@ const STEPS = [
     },
     en: {
       phase: 'SUB-ASSEMBLY · BOARD 2',
-      title: 'Solder Display_LED_PCB (Isolated)',
-      desc: 'Assemble the upper board separately first: solder the 0.96" OLED to J2 (GND–3V3–SCL–SDA, cutouts over 662k & C2/C8), the 6-wire bus to J1, and the 3 NeoPixel leads to J3 (DIN), J4 (+5V), and J5 (GND).',
-      tip: 'The 3D soldering iron hits only the real PCB pads (J2, J1, J3–J5). Always wire LED_IN to DIN (never DOUT!).',
+      title: 'Solder Display_LED_PCB & Leads (Isolated)',
+      desc: 'Assemble the upper board first: solder the 0.96" OLED to J2 (GND–3V3–SCL–SDA), one end of the 6-wire bus to J1 (the free end gets soldered inside the housing later!), and the 3 NeoPixel wires to J3 (DIN), J4 (+5V), and J5 (GND).',
+      tip: 'Leave the 6 color-coded bus wires hanging free—they are routed through the housing and soldered to Main_PCB J5 in Step 8.',
       items: [
         { qty: '1×', name: 'Display_LED_PCB (25.2×20.2 mm · 1.0 mm)' },
         { qty: '1×', name: 'Weewooday 0.96" OLED + 16-LED NeoPixel' },
@@ -157,35 +158,36 @@ const STEPS = [
     },
   },
   {
-    // ISOLATED SUB-ASSEMBLY 2: Only Main_PCB + QT Py + 9x Copper Bridges + 12mm Switch visible!
+    // ISOLATED SUB-ASSEMBLY 2: TOP VIEW of Main_PCB + QT Py + 9 Top-Side Copper Bridges + 12mm Switch!
     isolated: true,
     visibleParts: ['mainpcb1', '5395qtpy', '12mmswitch', 'qtpy_bridges'],
     parts: ['mainpcb1', '5395qtpy', '12mmswitch', 'qtpy_bridges'],
-    dropDir: -1,
-    cam: [2.3, -2.9, 2.7],
-    camTarget: [0, -0.58, -0.15],
+    dropDir: 1,
+    cam: [1.8, 2.5, 2.2],
+    camTarget: [0, -0.52, -0.65],
     schematic: 'main',
-    solderMode: 'main',
+    solderMode: 'main_top',
+    solderFromTop: true,
     de: {
-      phase: 'VORBAU · PLATINE 1',
-      title: 'Main_PCB & QT Py (kopfüber!) verlöten',
-      desc: 'WICHTIG beim QT Py ESP32-S3: Er liegt kopfüber (USB-C nach oben) in der U-Aussparung! Verbinde alle 3 linken Pads (J2: 5V, G, 3V) und alle 6 rechten Pads (J1: A0–CL) über kurze, starre Drahtbrücken direkt mit den QT-Py-Pins. Löte zudem den 12-mm-Taster an J4 und das 6-Pin-Kabel an J5.',
-      tip: 'Die 9 goldenen Drahtbrücken im 3D-Modell zeigen dir exakt die Verbindung zwischen QT Py und J1/J2. Vor dem Einbau TP1/TP2/TP3 mit dem Multimeter auf Kurzschluss prüfen!',
+      phase: 'VORBAU · PLATINE 1 (OBENSEITE)',
+      title: 'Main_PCB & QT Py von OBEN verlöten',
+      desc: 'WICHTIG: QT Py & Main_PCB werden auf der OBENSEITE verlötet! Verbinde alle 3 linken Pads (J2: 5V, G, 3V) und alle 6 rechten Pads (J1: A0–CL) von oben über kurze Drahtbrücken direkt mit dem QT Py, sowie den 12-mm-Taster an J4. (J5-Buskabel & J3-Encoder folgen erst im Gehäuse in Schritt 8!)',
+      tip: 'Der 3D-Lötkolben lötet exakt von oben auf die 9 QT-Py-Brücken (J1/J2) und den Taster (J4). Danach TP1/TP2/TP3 auf Kurzschluss prüfen!',
       items: [
         { qty: '1×', name: 'Main_PCB (48,6×48,7 mm · 1,0 mm)' },
-        { qty: '1×', name: 'Adafruit QT Py ESP32-S3 (kopfüber!)' },
+        { qty: '1×', name: 'Adafruit QT Py ESP32-S3 (Pads oben!)' },
         { qty: '9×', name: 'Kurze Drahtbrücken Ø 0,6 mm (J1 & J2)', extra: true },
         { qty: '1×', name: '12×12 mm Kurzhub-Taster (J4)' },
       ],
     },
     en: {
-      phase: 'SUB-ASSEMBLY · BOARD 1',
-      title: 'Solder Main_PCB & QT Py (Upside-Down!)',
-      desc: 'CRITICAL for QT Py ESP32-S3: it sits upside-down (USB-C facing up) in the U-slot! Link all 3 left pads (J2: 5V, G, 3V) and all 6 right pads (J1: A0–CL) directly to the QT Py pins with short rigid wire bridges, then solder the 12 mm switch at J4 and the 6-wire bus at J5.',
-      tip: 'The 9 copper bridges in 3D show the exact QT Py ↔ J1/J2 pin connections. Check TP1/TP2/TP3 with a multimeter before installing!',
+      phase: 'SUB-ASSEMBLY · BOARD 1 (TOP SIDE)',
+      title: 'Solder Main_PCB & QT Py from TOP',
+      desc: 'CRITICAL: Solder QT Py & Main_PCB on the TOP side! Bridge all 3 left pads (J2: 5V, G, 3V) and all 6 right pads (J1: A0–CL) directly to the QT Py pins from above, plus the 12 mm switch at J4. (The J5 bus wires & J3 encoder pins are soldered inside the housing in Step 8!)',
+      tip: 'The 3D soldering iron works from above on the 9 QT Py bridges (J1/J2) and switch (J4). Check TP1/TP2/TP3 for shorts before installing!',
       items: [
         { qty: '1×', name: 'Main_PCB (48.6×48.7 mm · 1.0 mm)' },
-        { qty: '1×', name: 'Adafruit QT Py ESP32-S3 (upside-down!)' },
+        { qty: '1×', name: 'Adafruit QT Py ESP32-S3 (top pads!)' },
         { qty: '9×', name: 'Short Wire Bridges Ø 0.6 mm (J1 & J2)', extra: true },
         { qty: '1×', name: '12×12 mm Tactile Switch (J4)' },
       ],
@@ -193,7 +195,7 @@ const STEPS = [
   },
   {
     // MECHANICAL ASSEMBLY START (STRICT TOP-TO-BOTTOM, NO DIFFUSER/LENS YET!)
-    parts: ['face', 'weewooday', 'screenbacking', 'displayledpcb1', 'neopixelring16'],
+    parts: ['face', 'weewooday', 'screenbacking', 'displayledpcb1', 'neopixelring16', 'neopixel_wires'],
     dropDir: -1,
     cam: [4.0, 2.5, 4.2],
     camTarget: [0, 0.55, 0],
@@ -319,28 +321,33 @@ const STEPS = [
     },
   },
   {
-    parts: ['buttonholder', '12mmswitch', 'mainpcb1', '5395qtpy', 'qtpy_bridges'],
+    // STEP 8: IN-HOUSING SOLDERING OF THE OTHER END OF THE 6-PIN BUS (J5) + ENCODER PINS (J3)!
+    parts: ['buttonholder', '12mmswitch', 'mainpcb1', '5395qtpy', 'qtpy_bridges', 'bus_wires_routed'],
     dropDir: -1,
-    cam: [3.5, -3.6, 3.7],
-    camTarget: [0, -0.45, 0],
+    cam: [3.2, -3.5, 3.6],
+    camTarget: [0, -0.45, 0.2],
+    solderMode: 'main_in_case',
+    solderFromTop: false,
     de: {
-      phase: 'MONTAGE · HAUPTPLATINE',
-      title: 'Button Holder & Main_PCB einsetzen',
-      desc: 'Lege Button Holder und deine vormontierte Main_PCB (samt QT Py, 12-mm-Taster & 6-Pin-Kabel) auf die Standoffs. Stecke dabei die 3 Encoder-Flachpins sauber durch J3 (A/G/B) und verlöte sie kurz rundum.',
-      tip: 'Achte darauf, dass der USB-C-Port des QT Py exakt auf die Aussparung im Gehäuse zeigt.',
+      phase: 'MONTAGE · IM GEHÄUSE LÖTEN',
+      title: 'Main_PCB einsetzen & Buskabel (J5) + Encoder (J3) löten',
+      desc: 'Lege Button Holder und deine vormontierte Main_PCB ein. Jetzt werden IM GEHÄUSE die beiden offenen Enden verlötet: das von oben durchgeführte 6-adrige Buskabel an J5 (5V–LD) und die 3 Encoder-Flachpins durch den -151°-Schlitz an J3 (A/G/B)!',
+      tip: 'Der 3D-Lötkolben zeigt dir die finalen Lötstellen direkt im Gehäuse (J5 6-Pin Bus & J3 Encoder). Danach 1:1-Durchgangstest TP1–TP6!',
       items: [
         { qty: '1×', name: 'Button Holder (3D-Druck)' },
         { qty: '1×', name: 'Vormontierte Main_PCB + QT Py + Taster' },
+        { qty: '1×', name: '6-Pin Buskabel (anderes Ende an J5)', extra: true },
       ],
     },
     en: {
-      phase: 'BUILD · MAIN BOARD',
-      title: 'Install Button Holder & Main_PCB',
-      desc: 'Seat Button Holder and your pre-soldered Main_PCB (with QT Py, 12 mm switch & 6-wire bus) onto the standoffs, guiding the 3 encoder flat pins through J3 (A/G/B) and soldering them cleanly.',
-      tip: 'Confirm the QT Py USB-C receptacle aligns squarely with the rear housing cutout.',
+      phase: 'BUILD · SOLDER IN HOUSING',
+      title: 'Install Main_PCB & Solder Bus (J5) + Encoder (J3)',
+      desc: 'Seat Button Holder and your pre-soldered Main_PCB. Now solder the two in-housing connections: the free end of the 6-wire bus coming down from the display into J5 (5V–LD), and the 3 encoder flat pins through the -151° slot into J3 (A/G/B)!',
+      tip: 'The 3D soldering iron highlights the final in-housing joints (J5 6-wire bus & J3 encoder). Run the TP1–TP6 continuity test next!',
       items: [
         { qty: '1×', name: 'Button Holder (3D Print)' },
         { qty: '1×', name: 'Pre-soldered Main_PCB + QT Py + Switch' },
+        { qty: '1×', name: '6-Wire Bus (free end into J5)', extra: true },
       ],
     },
   },
@@ -607,16 +614,16 @@ function createHelicalSpringMesh() {
 }
 
 /**
- * Builds the 9 visible 3D copper wire bridges connecting J2 (3 left pads) and J1 (6 right pads)
- * straight inward to the upside-down QT Py ESP32-S3 side pins!
+ * Builds the 9 visible 3D copper wire bridges on the TOP SIDE (Y = 10.55 mm!) of Main_PCB
+ * connecting J2 (3 left pads) and J1 (6 right pads) directly to the purple chip side of QT Py!
  */
 function createQtPyWireBridges(center) {
   const g = new THREE.Group();
-  const y = 0.0091 - center.y;
+  const y = 0.01055 - center.y; // TOP side of Main_PCB (1.0 mm board @ 9.31..10.31 mm)
   const bridgeGeo = new THREE.CylinderGeometry(0.00032, 0.00032, 0.0036, 10);
   bridgeGeo.rotateZ(Math.PI / 2);
 
-  // J2 Left (3 pads -> inward +X to QT Py)
+  // J2 Left (3 pads: 5V, G, 3V -> inward +X to QT Py)
   const j2Zs = [-0.02537, -0.02283, -0.02029];
   for (const z of j2Zs) {
     const wire = new THREE.Mesh(bridgeGeo, matCopperWire);
@@ -624,7 +631,7 @@ function createQtPyWireBridges(center) {
     g.add(wire);
   }
 
-  // J1 Right (6 pads -> inward -X to QT Py)
+  // J1 Right (6 pads: A0..CL -> inward -X to QT Py)
   const j1Zs = [-0.02537, -0.02283, -0.02029, -0.01775, -0.01521, -0.01267];
   for (const z of j1Zs) {
     const wire = new THREE.Mesh(bridgeGeo, matCopperWire);
@@ -635,14 +642,78 @@ function createQtPyWireBridges(center) {
   return g;
 }
 
+const BUS_WIRE_COLORS = [0xef4444, 0x374151, 0xf59e0b, 0x3b82f6, 0x22c55e, 0xa855f7];
+
 /**
- * Animated 3D Soldering Iron (Lötkolben) — tip right at (0,0,0) approaching from below-right!
+ * 3 real 3D color-coded NeoPixel wires (Purple DIN, Red +5V, Black GND) linking Display_LED_PCB J3/J4/J5 to NeoPixelRing16.
+ */
+function createNeoPixelWires(center) {
+  const g = new THREE.Group();
+  const routes = [
+    { color: 0xa855f7, pts: [[-10.8, 33.8, -3.7], [-14.0, 33.4, -7.5], [-16.8, 32.8, -10.5]] }, // J3 DIN
+    { color: 0xef4444, pts: [[-10.8, 33.8,  4.5], [-14.2, 33.4,  8.0], [-16.8, 32.8,  10.5]] }, // J4 +5V
+    { color: 0x374151, pts: [[ 10.6, 33.8,  4.5], [ 14.2, 33.4,  8.0], [ 16.8, 32.8,  10.5]] }, // J5 GND
+  ];
+  for (const r of routes) {
+    const curve = new THREE.CatmullRomCurve3(
+      r.pts.map(([x, y, z]) => new THREE.Vector3(x / 1000 - center.x, y / 1000 - center.y, z / 1000 - center.z))
+    );
+    const mat = new THREE.MeshStandardMaterial({ color: r.color, roughness: 0.45, metalness: 0.05 });
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.00042, 8, false), mat));
+  }
+  return g;
+}
+
+/**
+ * 6 real 3D color-coded bus wires hanging from Display_LED_PCB J1 (Step 1 isolated preview — free end ready for housing).
+ */
+function createBusWiresHanging(center) {
+  const g = new THREE.Group();
+  const j1Xs = [-6.35, -3.81, -1.27, 1.27, 3.81, 6.35];
+  j1Xs.forEach((x, idx) => {
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(x / 1000 - center.x, 0.0338 - center.y, 0.0045 - center.z),
+      new THREE.Vector3(x / 1000 - center.x, 0.0255 - center.y, 0.0062 - center.z),
+      new THREE.Vector3((x * 0.7) / 1000 - center.x, 0.0170 - center.y, 0.0075 - center.z),
+    ]);
+    const mat = new THREE.MeshStandardMaterial({ color: BUS_WIRE_COLORS[idx], roughness: 0.45, metalness: 0.05 });
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.00042, 8, false), mat));
+  });
+  return g;
+}
+
+/**
+ * 6 real 3D color-coded bus wires routed inside the housing from Display_LED_PCB J1 straight into Main_PCB J5!
+ */
+function createBusWiresRouted(center) {
+  const g = new THREE.Group();
+  const j1Xs = [-6.35, -3.81, -1.27, 1.27, 3.81, 6.35];
+  const j5Zs = [0.6, 3.14, 5.68, 8.22, 10.76, 13.3];
+  for (let i = 0; i < 6; i++) {
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(j1Xs[i] / 1000 - center.x, 0.0338 - center.y, 0.0045 - center.z),
+      new THREE.Vector3(0.0085 - center.x, 0.0235 - center.y, (3.5 + i * 1.1) / 1000 - center.z),
+      new THREE.Vector3(0.0148 - center.x, 0.0145 - center.y, j5Zs[i] / 1000 - center.z),
+      new THREE.Vector3(0.0162 - center.x, 0.0092 - center.y, j5Zs[i] / 1000 - center.z),
+    ]);
+    const mat = new THREE.MeshStandardMaterial({ color: BUS_WIRE_COLORS[i], roughness: 0.45, metalness: 0.05 });
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 28, 0.00042, 8, false), mat));
+  }
+  return g;
+}
+
+/**
+ * Animated 3D Soldering Iron (Lötkolben) — supports BOTH top-down (solderFromTop=true)
+ * and underside (solderFromTop=false) approaches! Tip sits cleanly at local (0,0,0).
  */
 function createSolderingIron() {
   const iron = new THREE.Group();
+  const pivot = new THREE.Group();
+  iron.add(pivot);
+
   const body = new THREE.Group();
   body.rotation.set(0.55, 0, -0.42);
-  iron.add(body);
+  pivot.add(body);
 
   const tipMat = new THREE.MeshStandardMaterial({
     color: 0xd8dde4,
@@ -681,7 +752,7 @@ function createSolderingIron() {
   iron.add(spark);
 
   iron.visible = false;
-  return { group: iron, sparkMat };
+  return { group: iron, pivot, sparkMat };
 }
 
 const solderingIron = createSolderingIron();
@@ -769,7 +840,7 @@ function matchCanonicalKey(norm) {
 }
 
 let cadCenter = new THREE.Vector3();
-const solderSequences = { display: [], main: [] };
+const solderSequences = { display: [], main_top: [], main_in_case: [] };
 let activeSolderBeads = [];
 
 const dracoLoader = new DRACOLoader();
@@ -824,12 +895,42 @@ loader.load(
     }
     collectRigidParts(model);
 
-    // 2. Register 9× QT Py Copper Wire Bridges (Step 2 & Step 8+)
+    // 2. Register 9× TOP-SIDE QT Py Copper Wire Bridges + 3D Color-Coded NeoPixel & 6-Pin Bus Wires!
     const qtpyBridges = createQtPyWireBridges(cadCenter);
     cadScaleGroup.add(qtpyBridges);
     addToRegistry('qtpy_bridges', {
       obj: qtpyBridges,
       basePos: qtpyBridges.position.clone(),
+      localDropUp: new THREE.Vector3(0, 0.025, 0),
+      localDropDown: new THREE.Vector3(0, -0.025, 0),
+      spinTurns: 0,
+    });
+
+    const neoWires = createNeoPixelWires(cadCenter);
+    cadScaleGroup.add(neoWires);
+    addToRegistry('neopixel_wires', {
+      obj: neoWires,
+      basePos: neoWires.position.clone(),
+      localDropUp: new THREE.Vector3(0, 0.025, 0),
+      localDropDown: new THREE.Vector3(0, -0.025, 0),
+      spinTurns: 0,
+    });
+
+    const busHanging = createBusWiresHanging(cadCenter);
+    cadScaleGroup.add(busHanging);
+    addToRegistry('bus_wires_hanging', {
+      obj: busHanging,
+      basePos: busHanging.position.clone(),
+      localDropUp: new THREE.Vector3(0, 0.025, 0),
+      localDropDown: new THREE.Vector3(0, -0.025, 0),
+      spinTurns: 0,
+    });
+
+    const busRouted = createBusWiresRouted(cadCenter);
+    cadScaleGroup.add(busRouted);
+    addToRegistry('bus_wires_routed', {
+      obj: busRouted,
+      basePos: busRouted.position.clone(),
       localDropUp: new THREE.Vector3(0, 0.025, 0),
       localDropDown: new THREE.Vector3(0, -0.025, 0),
       spinTurns: 0,
@@ -925,19 +1026,30 @@ loader.load(
       ([x, z]) => new THREE.Vector3(x / 1000 - cadCenter.x, dispY, z / 1000 - cadCenter.z)
     );
 
-    const mainY = 0.0092 - cadCenter.y;
-    const mainPadsMm = [
+    // Step 2 (Isolated Main_PCB TOP SIDE @ Y=10.55 mm): ONLY J2 (3) + J1 (6) QT Py bridges + J4 (2) switch!
+    const mainTopY = 0.01055 - cadCenter.y;
+    const mainTopPadsMm = [
       // J2 QT Py Left (3 bridges: 5V, G, 3V)
       [-9.25, -25.37], [-9.25, -22.83], [-9.25, -20.29],
       // J1 QT Py Right (6 bridges: A0..CL)
       [9.15, -25.37], [9.15, -22.83], [9.15, -20.29], [9.15, -17.75], [9.15, -15.21], [9.15, -12.67],
       // J4 12mm Switch (2 pads: SW, G)
       [2.5, 8.05], [-2.5, 8.05],
+    ];
+    solderSequences.main_top = mainTopPadsMm.map(
+      ([x, z]) => new THREE.Vector3(x / 1000 - cadCenter.x, mainTopY, z / 1000 - cadCenter.z)
+    );
+
+    // Step 8 (In-Housing Main_PCB UNDERSIDE @ Y=9.2 mm): ONLY J5 (6 bus wires) + J3 (3 encoder flat pins)!
+    const mainBottomY = 0.0092 - cadCenter.y;
+    const mainInCasePadsMm = [
       // J5 6-Pin Bus (6 pins: 5V..LD)
       [16.2, 0.6], [16.2, 3.14], [16.2, 5.68], [16.2, 8.22], [16.2, 10.76], [16.2, 13.3],
+      // J3 Encoder 56-11 (3 flat pins: A, G, B)
+      [-23.38, 10.1], [-22.17, 12.29], [-20.96, 14.47],
     ];
-    solderSequences.main = mainPadsMm.map(
-      ([x, z]) => new THREE.Vector3(x / 1000 - cadCenter.x, mainY, z / 1000 - cadCenter.z)
+    solderSequences.main_in_case = mainInCasePadsMm.map(
+      ([x, z]) => new THREE.Vector3(x / 1000 - cadCenter.x, mainBottomY, z / 1000 - cadCenter.z)
     );
 
     dracoLoader.dispose();
@@ -1212,22 +1324,27 @@ function animate() {
     arrowMat.opacity = 0.0;
   }
 
-  // Animated 3D Soldering Iron on isolated PCB steps (Steps 1 & 2) — ONLY real KiCad pads!
+  // Animated 3D Soldering Iron — supports BOTH top-side (Step 2) & underside (Steps 1 & 8) soldering!
   const solderMode = stepDef.solderMode;
-  if (modelReady && solderMode && solderSequences[solderMode].length > 0) {
+  const readyForIron = stepDef.isolated || dropAnimT >= 0.85;
+  if (modelReady && readyForIron && solderMode && solderSequences[solderMode] && solderSequences[solderMode].length > 0) {
     const pts = solderSequences[solderMode];
     const totalPads = pts.length;
-    solderAnimT += dt * 1.5;
+    const fromTop = !!stepDef.solderFromTop;
+    solderingIron.pivot.rotation.x = fromTop ? Math.PI : 0;
+
+    solderAnimT += dt * 1.45;
     const cyclePos = solderAnimT % (totalPads + 1.2);
     const padIdx = Math.min(totalPads - 1, Math.floor(cyclePos));
     const localPhase = cyclePos - Math.floor(cyclePos);
 
     tmpWorldPt.copy(pts[padIdx]).multiplyScalar(CAD_SCALE);
 
+    const liftSign = fromTop ? 1 : -1;
     const liftY = localPhase < 0.25
-      ? (1 - localPhase / 0.25) * -0.22
+      ? (1 - localPhase / 0.25) * 0.22 * liftSign
       : localPhase > 0.75
-        ? ((localPhase - 0.75) / 0.25) * -0.22
+        ? ((localPhase - 0.75) / 0.25) * 0.22 * liftSign
         : 0.0;
 
     solderingIron.group.visible = true;
