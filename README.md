@@ -2,6 +2,9 @@
 
 An open-source hardware and software project featuring a custom rotary knob controller, PCB, and 3D-printed enclosure.
 
+- **Live 3D Showcase:** [moldovangheorghe482-dot.github.io/Essential-Knob](https://moldovangheorghe482-dot.github.io/Essential-Knob/)
+- **Interactive 3D Assembly Guide:** [moldovangheorghe482-dot.github.io/Essential-Knob/guide.html](https://moldovangheorghe482-dot.github.io/Essential-Knob/guide.html)
+
 **Table of Contents**
 1. [Project Sponsor](#project-sponsor)
 2. [Documentation](#documentation)
