@@ -214,17 +214,17 @@ a {
   top: 24px;
   left: 24px;
   z-index: 10;
-  width: min(290px, calc(100% - 48px));
+  width: min(275px, calc(100% - 48px));
   background: rgba(255, 255, 255, 0.90);
-  backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(17, 17, 19, 0.14);
-  border-radius: 14px;
-  padding: 14px 16px;
-  box-shadow: 0 10px 30px rgba(17, 17, 19, 0.06);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(17, 17, 19, 0.10);
+  border-radius: 24px;
+  padding: 16px 18px;
+  box-shadow: 0 12px 32px rgba(17, 17, 19, 0.06);
 }
 
 .parts-box-head {
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--ink-muted);
@@ -244,17 +244,17 @@ a {
   display: flex;
   align-items: center;
   gap: 10px;
-  font-size: 13px;
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--ink);
 }
 
 .part-qty {
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 800;
   min-width: 28px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: 999px;
   background: var(--ink);
   color: #ffffff;
   display: inline-flex;
@@ -363,31 +363,31 @@ a {
 }
 
 .step-desc {
-  font-size: 14.5px;
-  line-height: 1.7;
+  font-size: 14px;
+  line-height: 1.65;
   color: var(--ink-muted);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
-/* Interactive Soldering Schematic Card (Steps 2 & 5) */
+/* Interactive Soldering Schematic Card (Steps 1–3) */
 .solder-card {
   background: #121316;
   color: #f3f3f1;
-  border-radius: 14px;
-  padding: 14px 15px;
-  margin-bottom: 18px;
-  border: 1px solid rgba(17, 17, 19, 0.16);
+  border-radius: 22px;
+  padding: 15px 16px;
+  margin-bottom: 16px;
+  border: 1px solid rgba(17, 17, 19, 0.14);
 }
 
 .solder-card-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: #00ead0;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .solder-legend {
@@ -400,7 +400,6 @@ a {
   width: 100%;
   height: auto;
   display: block;
-  margin-bottom: 10px;
 }
 
 .wire-list {
@@ -433,9 +432,9 @@ a {
 .step-tip {
   background: var(--paper);
   border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 14px 16px;
-  margin-bottom: 28px;
+  border-radius: 20px;
+  padding: 13px 16px;
+  margin-bottom: 22px;
 }
 
 .tip-badge {
@@ -498,21 +497,21 @@ a {
   cursor: not-allowed;
 }
 
-/* Numbered Step Strip (1..13) */
+/* Numbered Step Strip (1..13) — Round Pills */
 .step-dots {
   display: grid;
   grid-template-columns: repeat(13, 1fr);
-  gap: 3px;
+  gap: 4px;
   margin-top: 16px;
 }
 
 .step-dot {
-  height: 28px;
-  border-radius: 7px;
+  height: 26px;
+  border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--paper);
   font-family: inherit;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   color: var(--ink-muted);
   cursor: pointer;
