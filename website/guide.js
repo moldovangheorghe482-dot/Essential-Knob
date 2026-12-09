@@ -171,8 +171,8 @@ const STEPS = [
     de: {
       phase: 'VORBAU · PLATINE 1 (OBENSEITE)',
       title: 'Main_PCB & QT Py von OBEN verlöten',
-      desc: 'WICHTIG: QT Py & Main_PCB werden auf der OBENSEITE verlötet! Verbinde alle 3 linken Pads (J2: 5V, G, 3V) und alle 6 rechten Pads (J1: A0–CL) von oben über kurze Drahtbrücken direkt mit dem QT Py, sowie den 12-mm-Taster an J4. (J5-Buskabel & J3-Encoder folgen erst im Gehäuse in Schritt 8!)',
-      tip: 'Der 3D-Lötkolben lötet exakt von oben auf die 9 QT-Py-Brücken (J1/J2) und den Taster (J4). Danach TP1/TP2/TP3 auf Kurzschluss prüfen!',
+      desc: 'WICHTIG: QT Py & Main_PCB werden auf der OBENSEITE verlötet! Verbinde alle 3 linken Pads (J2: 5V, G, 3V) und alle 6 rechten Pads (J1: A0–CL) von oben über kurze Drahtbrücken direkt mit dem QT Py. Biege die beiden vorderen Füße des 12-mm-Tasters flach auf die Pads J4 (G & SW) und verlöte sie. (J5 & J3 folgen erst im Gehäuse in Schritt 8!)',
+      tip: 'Der 3D-Lötkolben lötet exakt von oben auf die 9 QT-Py-Brücken (J1/J2) und die umgebogenen Taster-Füße an J4. Danach TP1/TP2/TP3 prüfen!',
       items: [
         { qty: '1×', name: 'Main_PCB (48,6×48,7 mm · 1,0 mm)' },
         { qty: '1×', name: 'Adafruit QT Py ESP32-S3 (Pads oben!)' },
@@ -183,8 +183,8 @@ const STEPS = [
     en: {
       phase: 'SUB-ASSEMBLY · BOARD 1 (TOP SIDE)',
       title: 'Solder Main_PCB & QT Py from TOP',
-      desc: 'CRITICAL: Solder QT Py & Main_PCB on the TOP side! Bridge all 3 left pads (J2: 5V, G, 3V) and all 6 right pads (J1: A0–CL) directly to the QT Py pins from above, plus the 12 mm switch at J4. (The J5 bus wires & J3 encoder pins are soldered inside the housing in Step 8!)',
-      tip: 'The 3D soldering iron works from above on the 9 QT Py bridges (J1/J2) and switch (J4). Check TP1/TP2/TP3 for shorts before installing!',
+      desc: 'CRITICAL: Solder QT Py & Main_PCB on the TOP side! Bridge all 3 left pads (J2: 5V, G, 3V) and all 6 right pads (J1: A0–CL) directly to the QT Py pins from above. Bend the two front legs of the 12 mm switch flat onto pads J4 (G & SW) and solder them. (J5 bus & J3 encoder are soldered inside the housing in Step 8!)',
+      tip: 'The 3D soldering iron works from above on the 9 QT Py bridges (J1/J2) and the bent switch legs at J4. Check TP1/TP2/TP3 for shorts!',
       items: [
         { qty: '1×', name: 'Main_PCB (48.6×48.7 mm · 1.0 mm)' },
         { qty: '1×', name: 'Adafruit QT Py ESP32-S3 (top pads!)' },
@@ -639,6 +639,26 @@ function createQtPyWireBridges(center) {
     g.add(wire);
   }
 
+  // 2× Front 12mm tactile switch legs bent 90° flat onto J4 pads (G @ -2.5, 8.05 & SW @ +2.5, 8.05)
+  const legXs = [-0.0025, 0.0025];
+  for (const lx of legXs) {
+    // Flat horizontal metallic leg resting right onto the J4 pad
+    const flatLeg = new THREE.Mesh(
+      new THREE.BoxGeometry(0.0010, 0.00035, 0.0034),
+      matSteel
+    );
+    flatLeg.position.set(lx - center.x, 0.01048 - center.y, 0.0067 - center.z);
+    g.add(flatLeg);
+
+    // Small vertical shoulder rising cleanly from the switch body edge
+    const shoulder = new THREE.Mesh(
+      new THREE.BoxGeometry(0.0010, 0.0009, 0.00045),
+      matSteel
+    );
+    shoulder.position.set(lx - center.x, 0.0101 - center.y, 0.0051 - center.z);
+    g.add(shoulder);
+  }
+
   return g;
 }
 
@@ -866,6 +886,18 @@ loader.load(
     model.traverse((obj) => {
       if (obj.isMesh) {
         enhanceCadMaterial(obj, obj.name || (obj.parent ? obj.parent.name : ''));
+
+        // Hide the 2 unbent upright front legs of the 12mm tactile switch (replaced by bent flat legs onto J4 pads!)
+        if (normName(obj.name).startsWith('12mmswitch')) {
+          const mb = new THREE.Box3().setFromObject(obj);
+          const sz = mb.getSize(new THREE.Vector3()).divideScalar(CAD_SCALE);
+          const mc = mb.getCenter(new THREE.Vector3()).divideScalar(CAD_SCALE).add(cadCenter);
+          // Front upright leg is tiny (< 4 mm wide), sits near Z_glTF > 4.2 mm (facing J4), and rises above Y = 10.6 mm
+          if (sz.x < 0.004 && sz.z < 0.004 && mc.z > 0.0042 && (mb.max.y / CAD_SCALE + cadCenter.y) > 0.0106) {
+            obj.visible = false;
+            obj.userData.permanentlyHidden = true;
+          }
+        }
       }
     });
 
