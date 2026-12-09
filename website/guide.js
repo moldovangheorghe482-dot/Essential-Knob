@@ -47,8 +47,8 @@ function getDisplayPcbSchematicHtml(lang) {
 }
 
 function getMainPcbSchematicHtml(lang) {
-  const title = lang === 'de' ? 'LÖTSCHEMA · MAIN_PCB (PLATINE 1)' : 'SOLDERING · MAIN_PCB (BOARD 1)';
-  const legend = lang === 'de' ? '■ Eckiges Pad = Pin 1' : '■ Square Pad = Pin 1';
+  const title = lang === 'de' ? 'LÖTSCHEMA · MAIN_PCB + QT PY (KOPFÜBER!)' : 'SOLDERING · MAIN_PCB + QT PY (UPSIDE-DOWN!)';
+  const legend = lang === 'de' ? '■ Pin 1 · kurze Drahtbrücken' : '■ Pin 1 · short wire bridges';
   return `
     <div class="solder-card-head">
       <span>${title}</span>
@@ -58,8 +58,8 @@ function getMainPcbSchematicHtml(lang) {
       <rect x="4" y="4" width="332" height="156" rx="10" fill="#181a1f" stroke="#2c303a" stroke-width="1.2"/>
       <rect x="130" y="16" width="80" height="72" rx="6" fill="#231c38" stroke="#814efa" stroke-width="1.2"/>
       <rect x="155" y="10" width="30" height="10" rx="2" fill="#9ca3af"/>
-      <text x="170" y="48" fill="#f3f3f1" font-size="9.5" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">QT Py ESP32</text>
-      <text x="170" y="61" fill="#9ca3af" font-size="7.5" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">USB-C ↑</text>
+      <text x="170" y="45" fill="#f3f3f1" font-size="9.5" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">QT Py ESP32</text>
+      <text x="170" y="58" fill="#00ead0" font-size="7.2" font-weight="600" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif">KOPFÜBER · USB-C ↑</text>
 
       <text x="86" y="24" fill="#00ead0" font-size="8.5" font-weight="700" text-anchor="end">J2</text>
       <rect x="92" y="29" width="7" height="7" fill="#ef4444"/><line x1="99" y1="32.5" x2="130" y2="32.5" stroke="#ef4444" stroke-width="1.6"/>
@@ -116,109 +116,127 @@ function getMainPcbSchematicHtml(lang) {
 }
 
 /* ==========================================================================
-   2. 10 STRICT TOP-TO-BOTTOM LEGO BUILD STEPS
-      (Lens -> OLED -> Solder Display_LED_PCB -> Central Shaft -> AXK3047
-       -> Central Ring -> Encoder + 3x M2 -> Solder Main_PCB -> Button + 3x Springs
-       -> Bottom + 4x Exact Outer M2 Screws -> Anti-Slip)
+   2. 11 STEPS:
+      - Steps 1–2: ISOLATED PCB SOLDERING SUB-ASSEMBLIES (ONLY PCB + PARTS!)
+      - Steps 3–10: STRICT TOP-TO-BOTTOM MECHANICAL ASSEMBLY
+        (5x Inner Screws FIRST -> Button Cap -> 3x Button Cap Screws -> Bottom + 4x Outer Screws)
+      - Step 11: DIFFUSER & SMOKED WATCH GLASS AT THE VERY END!
    ========================================================================== */
 const STEPS = [
   {
-    parts: ['lens1', 'diffuser1'],
+    // ISOLATED SUB-ASSEMBLY 1: Only Display_LED_PCB + OLED + NeoPixel Ring visible!
+    isolated: true,
+    visibleParts: ['displayledpcb1', 'weewooday', 'neopixelring16'],
+    parts: ['displayledpcb1', 'weewooday', 'neopixelring16'],
     dropDir: -1,
-    cam: [4.0, 2.8, 4.2],
-    de: {
-      phase: '01 · OPTIK (OBEN)',
-      title: 'Getöntes Uhrenglas & Diffusor',
-      desc: 'Wir bauen konsequent von oben nach unten: Beginne mit dem innen getönten Ø 50 mm Uhrenglas (15–20 % KFZ-Tönungsfolie nach innen) und lege den gegossenen Silikon-TiO₂-Diffusorring exakt darunter.',
-      tip: 'Reinige die Glas-Innenseite vor dem Folieren fusselfrei mit Isopropanol – die Folie liegt später geschützt innen.',
-      items: [
-        { qty: '1×', name: 'Ø 50 mm gewölbtes Uhrenglas + Tönungsfolie' },
-        { qty: '1×', name: 'Silikon-Diffusor (2K-Silikon + TiO₂)' },
-      ],
-    },
-    en: {
-      phase: '01 · OPTICS (TOP)',
-      title: 'Smoked Watch Crystal & Diffuser',
-      desc: 'We build strictly top-to-bottom: start with the Ø 50 mm domed watch crystal (15–20% tint film on the concave underside) and seat the cast silicone TiO₂ diffuser ring beneath it.',
-      tip: 'Clean the inside glass surface with isopropyl alcohol before applying the tint film.',
-      items: [
-        { qty: '1×', name: 'Ø 50 mm Domed Watch Glass + Tint Film' },
-        { qty: '1×', name: 'Cast Silicone Diffuser (TiO₂)' },
-      ],
-    },
-  },
-  {
-    parts: ['face', 'weewooday', 'screenbacking'],
-    dropDir: -1,
-    cam: [3.9, 2.6, 4.1],
-    de: {
-      phase: '02 · DISPLAY',
-      title: 'Face-Blende, 0,96" OLED & Backing',
-      desc: 'Richte die Face-Blende mittig unter dem Glas aus, lege das Weewooday 0,96" OLED (27×27 mm) bündig ein und schließe die Display-Kammer mit dem Screen Backing.',
-      tip: 'Pin-Reihenfolge des OLED zwingend prüfen: GND – VCC – SCL – SDA (vertauschte Pole zerstören das Modul!).',
-      items: [
-        { qty: '1×', name: 'Face Bezel & Screen Backing (3D-Druck)' },
-        { qty: '1×', name: 'Weewooday 0,96" I²C OLED (27×27 mm)' },
-      ],
-    },
-    en: {
-      phase: '02 · DISPLAY',
-      title: 'Face Bezel, 0.96" OLED & Backing',
-      desc: 'Align the Face bezel beneath the crystal, seat the Weewooday 0.96" OLED (27×27 mm) flush inside, and back it with Screen Backing.',
-      tip: 'Verify OLED pinout strictly: GND – VCC – SCL – SDA (reversed power will damage the display).',
-      items: [
-        { qty: '1×', name: 'Face Bezel & Screen Backing (3D Print)' },
-        { qty: '1×', name: 'Weewooday 0.96" I²C OLED (27×27 mm)' },
-      ],
-    },
-  },
-  {
-    parts: ['displayledpcb1', 'neopixelring16'],
-    dropDir: -1,
-    cam: [3.2, -2.9, 3.6],
+    cam: [2.4, -2.6, 2.7],
+    camTarget: [0, 0.72, 0],
     schematic: 'display',
     solderMode: 'display',
     de: {
-      phase: '03 · LÖTEN (OBEN)',
-      title: 'Display_LED_PCB & NeoPixel verlöten',
-      desc: 'Lege die 1,0 mm Display_LED_PCB unter das OLED (Aussparungen über 662k & C2/C8) und verlöte J2 (OLED), J1 (6-Pin Buskabel) sowie die 3 NeoPixel-Litzen an J3 (DIN), J4 (+5V) und J5 (GND).',
-      tip: 'Der 3D-Lötkolben zeigt dir die Lötfolge direkt an den Pads – achte immer auf das eckige Pad = Pin 1!',
+      phase: 'VORBAU · PLATINE 2',
+      title: 'Display_LED_PCB isoliert verlöten',
+      desc: 'Baue zuerst die obere Platine separat auf: Stecke das 0,96" OLED an J2 (GND–3V3–SCL–SDA, Aussparungen über 662k & C2/C8), löte das 6-adrige Buskabel an J1 und verbinde die 3 NeoPixel-Litzen an J3 (DIN), J4 (+5V) & J5 (GND).',
+      tip: 'Der 3D-Lötkolben zeigt exakt nur die realen Lötpads (J2, J1, J3–J5). Unbedingt an DIN (nicht DOUT!) des NeoPixel-Rings löten!',
       items: [
         { qty: '1×', name: 'Display_LED_PCB (25,2×20,2 mm · 1,0 mm)' },
-        { qty: '1×', name: '16-LED NeoPixel Ring (WS2812B)' },
-        { qty: '3×', name: 'NeoPixel-Litzen (25 mm) + 6-Pin Bus', extra: true },
+        { qty: '1×', name: 'Weewooday 0,96" OLED + 16-LED NeoPixel' },
+        { qty: '1×', name: '6-Pin Buskabel (70 mm) + 3× Litze (25 mm)', extra: true },
       ],
     },
     en: {
-      phase: '03 · SOLDER (TOP)',
-      title: 'Solder Display_LED_PCB & NeoPixel',
-      desc: 'Seat the 1.0 mm Display_LED_PCB beneath the OLED (cutouts over 662k & C2/C8) and solder J2 (OLED), J1 (6-wire bus), and the 3 NeoPixel leads to J3 (DIN), J4 (+5V), and J5 (GND).',
-      tip: 'Watch the 3D soldering iron step through each pad—always align square Pad = Pin 1!',
+      phase: 'SUB-ASSEMBLY · BOARD 2',
+      title: 'Solder Display_LED_PCB (Isolated)',
+      desc: 'Assemble the upper board separately first: solder the 0.96" OLED to J2 (GND–3V3–SCL–SDA, cutouts over 662k & C2/C8), the 6-wire bus to J1, and the 3 NeoPixel leads to J3 (DIN), J4 (+5V), and J5 (GND).',
+      tip: 'The 3D soldering iron hits only the real PCB pads (J2, J1, J3–J5). Always wire LED_IN to DIN (never DOUT!).',
       items: [
         { qty: '1×', name: 'Display_LED_PCB (25.2×20.2 mm · 1.0 mm)' },
-        { qty: '1×', name: '16-LED NeoPixel Ring (WS2812B)' },
-        { qty: '3×', name: 'NeoPixel Wires (25 mm) + 6-Wire Bus', extra: true },
+        { qty: '1×', name: 'Weewooday 0.96" OLED + 16-LED NeoPixel' },
+        { qty: '1×', name: '6-Wire Bus (70 mm) + 3× Leads (25 mm)', extra: true },
+      ],
+    },
+  },
+  {
+    // ISOLATED SUB-ASSEMBLY 2: Only Main_PCB + QT Py + 9x Copper Bridges + 12mm Switch visible!
+    isolated: true,
+    visibleParts: ['mainpcb1', '5395qtpy', '12mmswitch', 'qtpy_bridges'],
+    parts: ['mainpcb1', '5395qtpy', '12mmswitch', 'qtpy_bridges'],
+    dropDir: -1,
+    cam: [2.3, -2.9, 2.7],
+    camTarget: [0, -0.58, -0.15],
+    schematic: 'main',
+    solderMode: 'main',
+    de: {
+      phase: 'VORBAU · PLATINE 1',
+      title: 'Main_PCB & QT Py (kopfüber!) verlöten',
+      desc: 'WICHTIG beim QT Py ESP32-S3: Er liegt kopfüber (USB-C nach oben) in der U-Aussparung! Verbinde alle 3 linken Pads (J2: 5V, G, 3V) und alle 6 rechten Pads (J1: A0–CL) über kurze, starre Drahtbrücken direkt mit den QT-Py-Pins. Löte zudem den 12-mm-Taster an J4 und das 6-Pin-Kabel an J5.',
+      tip: 'Die 9 goldenen Drahtbrücken im 3D-Modell zeigen dir exakt die Verbindung zwischen QT Py und J1/J2. Vor dem Einbau TP1/TP2/TP3 mit dem Multimeter auf Kurzschluss prüfen!',
+      items: [
+        { qty: '1×', name: 'Main_PCB (48,6×48,7 mm · 1,0 mm)' },
+        { qty: '1×', name: 'Adafruit QT Py ESP32-S3 (kopfüber!)' },
+        { qty: '9×', name: 'Kurze Drahtbrücken Ø 0,6 mm (J1 & J2)', extra: true },
+        { qty: '1×', name: '12×12 mm Kurzhub-Taster (J4)' },
+      ],
+    },
+    en: {
+      phase: 'SUB-ASSEMBLY · BOARD 1',
+      title: 'Solder Main_PCB & QT Py (Upside-Down!)',
+      desc: 'CRITICAL for QT Py ESP32-S3: it sits upside-down (USB-C facing up) in the U-slot! Link all 3 left pads (J2: 5V, G, 3V) and all 6 right pads (J1: A0–CL) directly to the QT Py pins with short rigid wire bridges, then solder the 12 mm switch at J4 and the 6-wire bus at J5.',
+      tip: 'The 9 copper bridges in 3D show the exact QT Py ↔ J1/J2 pin connections. Check TP1/TP2/TP3 with a multimeter before installing!',
+      items: [
+        { qty: '1×', name: 'Main_PCB (48.6×48.7 mm · 1.0 mm)' },
+        { qty: '1×', name: 'Adafruit QT Py ESP32-S3 (upside-down!)' },
+        { qty: '9×', name: 'Short Wire Bridges Ø 0.6 mm (J1 & J2)', extra: true },
+        { qty: '1×', name: '12×12 mm Tactile Switch (J4)' },
+      ],
+    },
+  },
+  {
+    // MECHANICAL ASSEMBLY START (STRICT TOP-TO-BOTTOM, NO DIFFUSER/LENS YET!)
+    parts: ['face', 'weewooday', 'screenbacking', 'displayledpcb1', 'neopixelring16'],
+    dropDir: -1,
+    cam: [4.0, 2.5, 4.2],
+    camTarget: [0, 0.55, 0],
+    de: {
+      phase: 'MONTAGE · OBEN',
+      title: 'Display-Paket in Face & Screen Backing',
+      desc: 'Jetzt startet die Endmontage strikt von oben nach unten (Diffusor und Uhrenglas kommen ganz zum Schluss!): Lege dein fertig verlötetes OLED + Display_LED_PCB + NeoPixel-Paket sauber in Face und Screen Backing ein.',
+      tip: 'Achte darauf, dass die 4-Pin-Leiste des OLED plan liegt und das 6-adrige Buskabel frei nach unten hängt.',
+      items: [
+        { qty: '1×', name: 'Face Bezel & Screen Backing (3D-Druck)' },
+        { qty: '1×', name: 'Vormontierte Display_LED_PCB + OLED + Ring' },
+      ],
+    },
+    en: {
+      phase: 'BUILD · TOP',
+      title: 'Seat Display Core into Face & Backing',
+      desc: 'Now mechanical assembly starts strictly top-to-bottom (Diffuser and watch glass go on at the very end!): seat your soldered OLED + Display_LED_PCB + NeoPixel unit into Face and Screen Backing.',
+      tip: 'Ensure the OLED sits flush and the 6-wire bus hangs freely downward.',
+      items: [
+        { qty: '1×', name: 'Face Bezel & Screen Backing (3D Print)' },
+        { qty: '1×', name: 'Pre-soldered Display_LED_PCB + OLED + Ring' },
       ],
     },
   },
   {
     parts: ['centralshaft'],
     dropDir: -1,
-    cam: [4.2, -1.8, 4.4],
+    cam: [4.2, -1.6, 4.4],
+    camTarget: [0, 0.2, 0],
     de: {
-      phase: '04 · ACHSE',
+      phase: 'MONTAGE · ACHSE',
       title: 'Central Shaft einsetzen',
-      desc: 'Setze den Central Shaft direkt unter das Display-Paket. Die 3 kurzen NeoPixel-Litzen liegen sauber in den 3 seitlichen Kanälen des Schafts, das 6-adrige Buskabel läuft durch die Mitte nach unten.',
-      tip: 'Der Central Shaft bleibt später feststehend, während sich außen herum der Central Ring auf dem Nadellager dreht.',
+      desc: 'Führe den Central Shaft direkt von unten unter das Screen Backing. Die 3 NeoPixel-Litzen liegen sauber in den 3 seitlichen Kanälen, das 6-adrige Buskabel läuft durch die hohle Mitte.',
+      tip: 'Der Central Shaft bildet die feststehende Innenachse für das Axial-Nadellager.',
       items: [
         { qty: '1×', name: 'Central Shaft (3D-Druck)' },
       ],
     },
     en: {
-      phase: '04 · SHAFT',
+      phase: 'BUILD · SHAFT',
       title: 'Mount Central Shaft',
-      desc: 'Seat Central Shaft directly beneath the display stack. Route the 3 NeoPixel wires in the 3 outer channels and pass the 6-wire bus down through the hollow core.',
-      tip: 'Central Shaft stays stationary while the outer Central Ring spins freely around it on the bearing.',
+      desc: 'Seat Central Shaft directly beneath Screen Backing, tucking the 3 NeoPixel leads into the 3 outer channels and feeding the 6-wire bus down through the hollow core.',
+      tip: 'Central Shaft serves as the stationary inner axle for the needle bearing.',
       items: [
         { qty: '1×', name: 'Central Shaft (3D Print)' },
       ],
@@ -227,20 +245,21 @@ const STEPS = [
   {
     parts: ['bearing11'],
     dropDir: -1,
-    cam: [4.2, -1.6, 4.4],
+    cam: [4.2, -1.5, 4.4],
+    camTarget: [0, 0.15, 0],
     de: {
-      phase: '05 · LAGERUNG',
+      phase: 'MONTAGE · LAGER',
       title: 'Axial-Nadellager (AXK3047) aufschieben',
-      desc: 'Schiebe jetzt das Axial-Nadellager AXK3047 (McMaster 5909K17, Ø 30×47 mm) über den Central Shaft plan auf seine Schulter. Erst nach dem Schaft kommt das Lager – und danach der Außenring!',
-      tip: 'Ein Hauch Silikon- oder PTFE-Fett macht die 24 gehärteten Stahlrollen flüsterleise.',
+      desc: 'Schiebe das Axial-Nadellager AXK3047 (McMaster 5909K17, Ø 30×47 mm) über den Central Shaft plan auf seine Schulter – exakt zwischen Shaft und Außenring!',
+      tip: 'Ein Hauch Silikon- oder PTFE-Fett macht die 24 Stahlrollen dauerhaft geräuschlos.',
       items: [
         { qty: '1×', name: 'AXK3047 Axial-Nadellager (5909K17)' },
       ],
     },
     en: {
-      phase: '05 · BEARING',
+      phase: 'BUILD · BEARING',
       title: 'Slide AXK3047 Bearing onto Shaft',
-      desc: 'Slide the AXK3047 axial needle thrust bearing (McMaster 5909K17, Ø 30×47 mm) onto Central Shaft flat against its shoulder—always shaft first, then bearing, then outer ring!',
+      desc: 'Slide the AXK3047 axial needle thrust bearing (McMaster 5909K17, Ø 30×47 mm) onto Central Shaft flat against its shoulder—right between the shaft and outer ring!',
       tip: 'A light touch of silicone or PTFE grease keeps all 24 steel rollers whisper-quiet.',
       items: [
         { qty: '1×', name: 'AXK3047 Thrust Bearing (5909K17)' },
@@ -250,118 +269,123 @@ const STEPS = [
   {
     parts: ['centralring'],
     dropDir: -1,
-    cam: [4.6, -1.4, 4.6],
+    cam: [4.6, -1.3, 4.6],
+    camTarget: [0, 0.05, 0],
     de: {
-      phase: '06 · AUSSENRING',
+      phase: 'MONTAGE · AUSSENRING',
       title: 'Central Ring über das Lager setzen',
-      desc: 'Führe den mattschwarzen Central Ring sauber über das AXK3047-Nadellager und die obere Optik-Einheit. Er läuft jetzt spielfrei auf dem Nadelkranz.',
-      tip: 'Prüfe kurz per Hand, dass der Central Ring leichtgängig und absolut ohne Schleifen rotiert.',
+      desc: 'Setze den mattschwarzen Central Ring sauber über das AXK3047-Nadellager und das obere Display-Paket. Er dreht sich jetzt spielfrei auf dem Nadelkranz.',
+      tip: 'Kurz von Hand drehen – der Ring muss weich und ohne jedes Kratzen laufen.',
       items: [
         { qty: '1×', name: 'Central Ring (3D-Druck)' },
       ],
     },
     en: {
-      phase: '06 · OUTER DIAL',
+      phase: 'BUILD · DIAL',
       title: 'Seat Central Ring over Bearing',
-      desc: 'Bring the matte-black Central Ring over the AXK3047 thrust bearing and top optics so it rides smoothly on the steel needle rollers.',
-      tip: 'Give it a gentle spin to verify silky-smooth, zero-play rotation.',
+      desc: 'Bring the matte-black Central Ring over the AXK3047 thrust bearing and upper display core so it rides smoothly on the needle rollers.',
+      tip: 'Give it a quick spin by hand to verify silky-smooth, rub-free motion.',
       items: [
         { qty: '1×', name: 'Central Ring (3D Print)' },
       ],
     },
   },
   {
-    parts: ['per561', 'encoderbottom', 'screws_inner'],
+    // FIRST: THE 5 INNER M2 SCREWS IN ENCODER BOTTOM (r ≈ 12.8 mm)!
+    parts: ['per561', 'encoderbottom', 'screws_5_inner'],
     dropDir: -1,
     isScrewStep: true,
-    cam: [4.2, -3.1, 4.2],
+    cam: [3.6, -3.5, 3.8],
+    camTarget: [0, -0.25, 0],
     de: {
-      phase: '07 · ENCODER & 3× M2',
-      title: 'Hohlwellen-Encoder, Encoder Bottom & 3× M2',
-      desc: 'Setze den PER561 Hohlwellen-Encoder und das Encoder Bottom an (3 Flachpins durch den -151°-Schlitz) und verschraube den Kern mit den 3 inneren M2-Schrauben in den exakten 120°-Bohrungen.',
-      tip: 'Die 3 inneren M2-Schrauben fixieren den stehenden Kern (Central Shaft ↔ Encoder Bottom) spielfrei.',
+      phase: 'MONTAGE · 5× M2 INNEN',
+      title: 'Encoder, Encoder Bottom & 5× M2-Schrauben',
+      desc: 'Setze den PER561 Hohlwellen-Encoder und das Encoder Bottom an (3 Flachpins durch den -151°-Schlitz). Schraube jetzt ZUERST die 5 inneren M2-Schrauben rund um die Mitte ein (die 3 äußeren Button-Cap-Löcher bleiben noch frei!).',
+      tip: 'Erst wenn diese 5 inneren Schrauben sitzen, ist der stehende Kern (Central Shaft ↔ Encoder Bottom) fest verbunden.',
       items: [
-        { qty: '1×', name: 'PER561-P115 Hohlwellen-Encoder' },
-        { qty: '1×', name: 'Encoder Bottom (3D-Druck)' },
-        { qty: '3×', name: 'M2×8 mm Zylinderschrauben (innen 120°)', extra: true },
+        { qty: '1×', name: 'PER561-P115 Encoder & Encoder Bottom' },
+        { qty: '5×', name: 'M2-Schrauben (innerer 5er-Kreis)', extra: true },
       ],
     },
     en: {
-      phase: '07 · ENCODER & 3× M2',
-      title: 'Hollow Encoder, Encoder Bottom & 3× M2',
-      desc: 'Seat the PER561 hollow-shaft encoder and Encoder Bottom (3 flat pins through the -151° slot), then lock the core with the 3 inner M2 screws at the exact 120° holes.',
-      tip: 'These 3 inner M2 screws clamp the stationary core (Central Shaft ↔ Encoder Bottom) rigidly.',
+      phase: 'BUILD · 5× INNER M2',
+      title: 'Encoder, Encoder Bottom & 5× M2 Screws',
+      desc: 'Seat the PER561 hollow-shaft encoder and Encoder Bottom (3 flat pins through the -151° slot). Drive the 5 inner M2 screws around the center ring FIRST (leave the 3 Button Cap screw pockets open for now!).',
+      tip: 'These 5 inner screws lock the stationary core (Central Shaft ↔ Encoder Bottom) before electronics go in.',
       items: [
-        { qty: '1×', name: 'PER561-P115 Hollow-Shaft Encoder' },
-        { qty: '1×', name: 'Encoder Bottom (3D Print)' },
-        { qty: '3×', name: 'M2×8 mm Socket Screws (Inner 120°)', extra: true },
+        { qty: '1×', name: 'PER561-P115 Encoder & Encoder Bottom' },
+        { qty: '5×', name: 'M2 Screws (Inner 5-Hole Ring)', extra: true },
       ],
     },
   },
   {
-    parts: ['buttonholder', '12mmswitch', 'mainpcb1', '5395qtpy'],
+    parts: ['buttonholder', '12mmswitch', 'mainpcb1', '5395qtpy', 'qtpy_bridges'],
     dropDir: -1,
-    cam: [3.2, -3.6, 3.6],
-    schematic: 'main',
-    solderMode: 'main',
+    cam: [3.5, -3.6, 3.7],
+    camTarget: [0, -0.45, 0],
     de: {
-      phase: '08 · LÖTEN (UNTEN)',
-      title: 'Main_PCB, QT Py & 12-mm-Taster verlöten',
-      desc: 'Setze Button Holder, 12-mm-Taster, QT Py ESP32 (kopfüber, USB-C nach oben) und die 1,0 mm Main_PCB ein. Verlöte J5 (6-Pin Bus), J4 (Taster), J3 (Encoder A/G/B) und kurze Drahtbrücken an J1/J2.',
-      tip: 'Multimeter-Check vor dem Einschalten: kein Durchgang zwischen TP1 (5V), TP2 (GND) und TP3 (3V3)!',
+      phase: 'MONTAGE · HAUPTPLATINE',
+      title: 'Button Holder & Main_PCB einsetzen',
+      desc: 'Lege Button Holder und deine vormontierte Main_PCB (samt QT Py, 12-mm-Taster & 6-Pin-Kabel) auf die Standoffs. Stecke dabei die 3 Encoder-Flachpins sauber durch J3 (A/G/B) und verlöte sie kurz rundum.',
+      tip: 'Achte darauf, dass der USB-C-Port des QT Py exakt auf die Aussparung im Gehäuse zeigt.',
       items: [
-        { qty: '1×', name: 'Main_PCB (48,6×48,7 mm · 1,0 mm)' },
-        { qty: '1×', name: 'Adafruit QT Py ESP32-S3 + 12 mm Taster' },
         { qty: '1×', name: 'Button Holder (3D-Druck)' },
+        { qty: '1×', name: 'Vormontierte Main_PCB + QT Py + Taster' },
       ],
     },
     en: {
-      phase: '08 · SOLDER (BOTTOM)',
-      title: 'Solder Main_PCB, QT Py & 12 mm Switch',
-      desc: 'Seat Button Holder, 12 mm switch, QT Py ESP32 (upside-down, USB-C up), and the 1.0 mm Main_PCB. Solder J5 (6-wire bus), J4 (switch), J3 (encoder A/G/B), and wire bridges at J1/J2.',
-      tip: 'Multimeter check before power-on: confirm no continuity between TP1 (5V), TP2 (GND), and TP3 (3V3).',
+      phase: 'BUILD · MAIN BOARD',
+      title: 'Install Button Holder & Main_PCB',
+      desc: 'Seat Button Holder and your pre-soldered Main_PCB (with QT Py, 12 mm switch & 6-wire bus) onto the standoffs, guiding the 3 encoder flat pins through J3 (A/G/B) and soldering them cleanly.',
+      tip: 'Confirm the QT Py USB-C receptacle aligns squarely with the rear housing cutout.',
       items: [
-        { qty: '1×', name: 'Main_PCB (48.6×48.7 mm · 1.0 mm)' },
-        { qty: '1×', name: 'Adafruit QT Py ESP32-S3 + 12 mm Switch' },
         { qty: '1×', name: 'Button Holder (3D Print)' },
+        { qty: '1×', name: 'Pre-soldered Main_PCB + QT Py + Switch' },
       ],
     },
   },
   {
-    parts: ['buttoncap', 'springs3', 'bottombutton'],
+    // AFTER BUTTON CAP IS PLACED -> SCREW IN THE 3 BUTTON CAP SCREWS + 3 SPRINGS + BOTTOM BUTTON!
+    parts: ['buttoncap', 'screws_3_cap', 'springs3', 'bottombutton'],
     dropDir: -1,
-    cam: [3.5, -3.7, 3.7],
+    isScrewStep: true,
+    cam: [3.4, -3.8, 3.6],
+    camTarget: [0, -0.55, 0],
     de: {
-      phase: '09 · KLICK-MECHANIK',
-      title: 'Button Cap, 3× Federn & Bottom Button',
-      desc: 'Setze Button Cap auf den Taster, stecke die 3 Druckfedern exakt in die 3 modellierten Federaufnahmen und lege den Bottom Button (mit seitlicher Führungsnase) sauber darüber.',
-      tip: 'Die 3 Federn (Ø 4–5 mm × 5–10 mm) sorgen für einen satten, gleichmäßigen Druckpunkt über die gesamte Unterseite.',
+      phase: 'MONTAGE · BUTTON CAP & 3× M2',
+      title: 'Button Cap, 3× M2-Schrauben, 3× Federn & Bottom Button',
+      desc: 'Setze die Button Cap auf und schraube ERST JETZT die 3 M2-Schrauben in die drei großen Feder-Aufnahmeringe (120°) ein. Stecke anschließend die 3 Druckfedern ein und lege den Bottom Button sauber darüber.',
+      tip: 'Die 3 Schrauben halten die Button Cap, während die 3 Druckfedern zwischen Button Cap und Bottom Button für den satten Klick sorgen.',
       items: [
         { qty: '1×', name: 'Button Cap & Bottom Button (3D-Druck)' },
-        { qty: '3×', name: 'Druckfedern Ø 4–5 mm × 5–10 mm', extra: true },
+        { qty: '3×', name: 'M2-Schrauben (Button-Cap-Kreis 120°)', extra: true },
+        { qty: '3×', name: 'Druckfedern Ø 4–5 × 5–10 mm', extra: true },
       ],
     },
     en: {
-      phase: '09 · CLICK MECHANISM',
-      title: 'Button Cap, 3× Springs & Bottom Button',
-      desc: 'Place Button Cap over the switch, insert the 3 compression springs into the 3 exact 120° pockets, and seat Bottom Button cleanly over them.',
-      tip: 'The 3 springs (Ø 4–5 mm × 5–10 mm) deliver a crisp, balanced tactile click across the entire base.',
+      phase: 'BUILD · BUTTON CAP & 3× M2',
+      title: 'Button Cap, 3× M2 Screws, 3× Springs & Bottom Button',
+      desc: 'Place Button Cap and ONLY NOW drive the 3 M2 screws into the three 120° circular pockets. Then insert the 3 compression springs and seat Bottom Button cleanly over them.',
+      tip: 'The 3 screws secure Button Cap while the 3 springs between Button Cap and Bottom Button create the tactile click.',
       items: [
         { qty: '1×', name: 'Button Cap & Bottom Button (3D Print)' },
+        { qty: '3×', name: 'M2 Screws (120° Button Cap Ring)', extra: true },
         { qty: '3×', name: 'Compression Springs Ø 4–5 × 5–10 mm', extra: true },
       ],
     },
   },
   {
-    parts: ['bottom', 'screws_outer', 'antislip1'],
+    // BOTTOM + 4 EXACT OUTER M2 SCREWS + ANTI-SLIP
+    parts: ['bottom', 'screws_4_outer', 'antislip1'],
     dropDir: -1,
     isScrewStep: true,
     cam: [3.5, -3.9, 3.8],
+    camTarget: [0, -0.55, 0],
     de: {
-      phase: '10 · ABSCHLUSS & 4× M2',
+      phase: 'MONTAGE · 4× M2 AUSSEN',
       title: 'Bottom, 4× M2-Schrauben & Anti-Slip',
-      desc: 'Schließe das Gehäuse mit dem Bottom-Ring (USB-C-Aussparung am QT Py), schraube die 4 äußeren M2-Zylinderschrauben in die 4 versenkten Randbohrungen ein und klebe zum Schluss die Anti-Slip-Matte auf!',
-      tip: 'Alle 4 M2-Schrauben handfest anziehen und einmal klicken & drehen – dein Essential Knob ist startklar!',
+      desc: 'Schließe das Gehäuse von unten mit dem Bottom-Ring (USB-C-Aussparung ausrichten), schraube alle 4 äußeren M2-Zylinderschrauben in die 4 versenkten Randbohrungen ein und klebe die Anti-Slip-Matte unter den Bottom Button.',
+      tip: 'Klick & Drehung jetzt einmal testen – alles muss frei laufen und satt klicken!',
       items: [
         { qty: '1×', name: 'Bottom Gehäusering (3D-Druck)' },
         { qty: '4×', name: 'M2×10 mm Zylinderschrauben (Außenrand)', extra: true },
@@ -369,14 +393,41 @@ const STEPS = [
       ],
     },
     en: {
-      phase: '10 · FINAL & 4× M2',
+      phase: 'BUILD · 4× OUTER M2',
       title: 'Bottom, 4× M2 Screws & Anti-Slip',
-      desc: 'Close the enclosure with the Bottom ring (aligning the USB-C cutout), drive all 4 outer M2 socket-head screws into the 4 countersunk rim holes, and adhere the Anti-Slip silicone pad!',
-      tip: 'Tighten all 4 M2 screws snug by hand, test click & spin—your Essential Knob is ready!',
+      desc: 'Close the enclosure with the Bottom ring (aligning the USB-C slot), drive all 4 outer M2 socket-head screws into the 4 countersunk rim holes, and adhere the Anti-Slip silicone pad onto Bottom Button.',
+      tip: 'Test click and spin now—everything should rotate freely and click crisply!',
       items: [
         { qty: '1×', name: 'Bottom Housing Ring (3D Print)' },
         { qty: '4×', name: 'M2×10 mm Socket Screws (Outer Rim)', extra: true },
         { qty: '1×', name: 'Anti-Slip Silicone Pad (~41×42 mm)', extra: true },
+      ],
+    },
+  },
+  {
+    // FINAL STEP: DIFFUSER & SMOKED WATCH GLASS AT THE VERY END!
+    parts: ['diffuser1', 'lens1'],
+    dropDir: 1,
+    cam: [3.8, 3.6, 4.2],
+    camTarget: [0, 0.05, 0],
+    de: {
+      phase: 'FINALE · OPTIK',
+      title: 'Silikon-Diffusor & getöntes Uhrenglas',
+      desc: 'Ganz zum Schluss drehst du den Essential Knob wieder um: Lege den gegossenen Silikon-TiO₂-Diffusorring gleichmäßig über die 16 LEDs und setze das innen getönte Ø 50 mm Uhrenglas staubfrei auf. Fertig!',
+      tip: 'Die 15–20 % KFZ-Tönungsfolie liegt geschützt auf der Glas-Innenseite. Jetzt per USB-C oder BLE mit Essential Options+ verbinden!',
+      items: [
+        { qty: '1×', name: 'Silikon-Diffusor (2K-Silikon + TiO₂)' },
+        { qty: '1×', name: 'Ø 50 mm gewölbtes Uhrenglas + Tönungsfolie' },
+      ],
+    },
+    en: {
+      phase: 'COMPLETE · OPTICS',
+      title: 'Silicone Diffuser & Smoked Watch Crystal',
+      desc: 'At the very end, flip the Essential Knob upright: drop the cast TiO₂ silicone diffuser ring evenly over the 16 LEDs and crown the build with the tinted Ø 50 mm domed watch crystal. Complete!',
+      tip: 'Keep the 15–20% tint film on the concave underside. Connect via USB-C or BLE to Essential Options+!',
+      items: [
+        { qty: '1×', name: 'Cast Silicone Diffuser (TiO₂)' },
+        { qty: '1×', name: 'Ø 50 mm Domed Watch Glass + Tint Film' },
       ],
     },
   },
@@ -408,26 +459,26 @@ const camera = new THREE.PerspectiveCamera(
   0.1,
   100
 );
-camera.position.set(4.0, 2.8, 4.2);
+camera.position.set(2.4, -2.6, 2.7);
 
 const controls = new OrbitControls(camera, canvas);
 controls.enableDamping = true;
 controls.dampingFactor = 0.08;
 controls.enablePan = false;
-controls.minDistance = 2.4;
+controls.minDistance = 1.8;
 controls.maxDistance = 10.0;
-controls.target.set(0, -0.05, 0);
+controls.target.set(0, 0.72, 0);
 
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 scene.environmentIntensity = 0.86;
 
-scene.add(new THREE.AmbientLight(0xffffff, 0.50));
+scene.add(new THREE.AmbientLight(0xffffff, 0.52));
 const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
 keyLight.position.set(5, 9, 6);
 scene.add(keyLight);
 
-const bottomLight = new THREE.DirectionalLight(0xffffff, 1.5);
+const bottomLight = new THREE.DirectionalLight(0xffffff, 1.55);
 bottomLight.position.set(-4, -8, 5);
 scene.add(bottomLight);
 
@@ -442,8 +493,8 @@ const arrowMat = new THREE.MeshBasicMaterial({
   transparent: true,
   opacity: 0.0,
 });
-const arrowShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.48, 16), arrowMat);
-arrowShaft.position.y = 0.32;
+const arrowShaft = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.032, 0.46, 16), arrowMat);
+arrowShaft.position.y = 0.31;
 const arrowHead = new THREE.Mesh(new THREE.ConeGeometry(0.10, 0.22, 20), arrowMat);
 arrowHead.rotation.x = Math.PI;
 arrowHead.position.y = 0.0;
@@ -451,7 +502,7 @@ arrowGroup.add(arrowShaft, arrowHead);
 scene.add(arrowGroup);
 
 /* ==========================================================================
-   4. MATERIALS & PROCEDURAL HARDWARE (M2 SCREWS, SPRINGS & 3D SOLDERING IRON)
+   4. MATERIALS & PROCEDURAL HARDWARE (M2 SCREWS, SPRINGS, BRIDGES, SOLDERING IRON)
    ========================================================================== */
 const matWatchGlass = new THREE.MeshPhysicalMaterial({
   color: 0x020305,
@@ -500,53 +551,46 @@ const matScrewDark = new THREE.MeshStandardMaterial({
   metalness: 0.86,
 });
 
-/**
- * Realistic M2 socket-head cap screw (in CAD meters).
- * Head at y = 0 facing -Y, threaded shaft extending upward (+Y).
- */
+const matCopperWire = new THREE.MeshStandardMaterial({
+  color: 0xe8a45a,
+  roughness: 0.24,
+  metalness: 0.92,
+});
+
 function createM2ScrewMesh(shaftLen = 0.008) {
   const g = new THREE.Group();
-
-  // Socket cap head (Ø 3.7 mm, height 1.8 mm — fits cleanly into Ø 4.2 mm counterbore!)
   const head = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.00185, 0.00185, 0.0018, 24),
+    new THREE.CylinderGeometry(0.00180, 0.00180, 0.0017, 24),
     matSteel
   );
-  head.position.y = 0.0009;
+  head.position.y = 0.00085;
   g.add(head);
 
-  // Dark recessed hex Allen socket on bottom face of head
   const hex = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.00095, 0.00095, 0.0004, 6),
+    new THREE.CylinderGeometry(0.00092, 0.00092, 0.0004, 6),
     matScrewDark
   );
   hex.position.y = 0.00005;
   g.add(hex);
 
-  // Threaded M2 shaft (Ø 1.9 mm)
   const shaft = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.00092, 0.00092, shaftLen, 16),
+    new THREE.CylinderGeometry(0.00090, 0.00090, shaftLen, 16),
     matSteel
   );
-  shaft.position.y = 0.0018 + shaftLen * 0.5;
+  shaft.position.y = 0.0017 + shaftLen * 0.5;
   g.add(shaft);
 
-  // Thread rings so clockwise rotation is visually unmistakable
-  const ringGeo = new THREE.TorusGeometry(0.00098, 0.00013, 8, 18);
+  const ringGeo = new THREE.TorusGeometry(0.00096, 0.00012, 8, 18);
   ringGeo.rotateX(Math.PI / 2);
   const ringCount = Math.floor(shaftLen / 0.0010);
   for (let i = 0; i < ringCount; i++) {
     const ring = new THREE.Mesh(ringGeo, matScrewDark);
-    ring.position.y = 0.0024 + i * 0.00095;
+    ring.position.y = 0.0023 + i * 0.00095;
     g.add(ring);
   }
-
   return g;
 }
 
-/**
- * Realistic helical steel compression spring (Ø 4.2 mm × 5.2 mm, in CAD meters).
- */
 function createHelicalSpringMesh() {
   const pts = [];
   const turns = 5.5;
@@ -559,58 +603,73 @@ function createHelicalSpringMesh() {
     pts.push(new THREE.Vector3(Math.cos(angle) * radius, t * height, Math.sin(angle) * radius));
   }
   const curve = new THREE.CatmullRomCurve3(pts);
-  const geo = new THREE.TubeGeometry(curve, 64, 0.00030, 8, false);
-  return new THREE.Mesh(geo, matSteel);
+  return new THREE.Mesh(new THREE.TubeGeometry(curve, 64, 0.00030, 8, false), matSteel);
 }
 
 /**
- * Animated 3D Soldering Iron (Lötkolben) — tip sits at local origin (0,0,0),
- * body extends diagonally downward/outward so it approaches pads naturally from underneath!
+ * Builds the 9 visible 3D copper wire bridges connecting J2 (3 left pads) and J1 (6 right pads)
+ * straight inward to the upside-down QT Py ESP32-S3 side pins!
+ */
+function createQtPyWireBridges(center) {
+  const g = new THREE.Group();
+  const y = 0.0091 - center.y;
+  const bridgeGeo = new THREE.CylinderGeometry(0.00032, 0.00032, 0.0036, 10);
+  bridgeGeo.rotateZ(Math.PI / 2);
+
+  // J2 Left (3 pads -> inward +X to QT Py)
+  const j2Zs = [-0.02537, -0.02283, -0.02029];
+  for (const z of j2Zs) {
+    const wire = new THREE.Mesh(bridgeGeo, matCopperWire);
+    wire.position.set(-0.0076 - center.x, y, z - center.z);
+    g.add(wire);
+  }
+
+  // J1 Right (6 pads -> inward -X to QT Py)
+  const j1Zs = [-0.02537, -0.02283, -0.02029, -0.01775, -0.01521, -0.01267];
+  for (const z of j1Zs) {
+    const wire = new THREE.Mesh(bridgeGeo, matCopperWire);
+    wire.position.set(0.0075 - center.x, y, z - center.z);
+    g.add(wire);
+  }
+
+  return g;
+}
+
+/**
+ * Animated 3D Soldering Iron (Lötkolben) — tip right at (0,0,0) approaching from below-right!
  */
 function createSolderingIron() {
   const iron = new THREE.Group();
   const body = new THREE.Group();
-  // Tilt iron at ergonomic 38° soldering angle approaching from below-right
   body.rotation.set(0.55, 0, -0.42);
   iron.add(body);
 
-  // Glowing hot copper/tin cone tip right at (0,0,0)
   const tipMat = new THREE.MeshStandardMaterial({
     color: 0xd8dde4,
     emissive: 0xff6b1a,
-    emissiveIntensity: 0.75,
-    roughness: 0.25,
+    emissiveIntensity: 0.78,
+    roughness: 0.24,
     metalness: 0.9,
   });
-  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.24, 20), tipMat);
-  tip.position.y = -0.12;
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.048, 0.22, 20), tipMat);
+  tip.position.y = -0.11;
   body.add(tip);
 
-  // Stainless steel heater barrel
-  const barrel = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.068, 0.078, 0.72, 24),
-    matSteel
-  );
-  barrel.position.y = -0.58;
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.060, 0.068, 0.68, 24), matSteel);
+  barrel.position.y = -0.54;
   body.add(barrel);
 
-  // Teal silicone grip collar (Essential Knob signature accent!)
   const collar = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.115, 0.105, 0.22, 24),
+    new THREE.CylinderGeometry(0.102, 0.092, 0.20, 24),
     new THREE.MeshStandardMaterial({ color: 0x00c9b1, roughness: 0.45, metalness: 0.08 })
   );
-  collar.position.y = -1.04;
+  collar.position.y = -0.96;
   body.add(collar);
 
-  // Matte-black ergonomic handle
-  const handle = new THREE.Mesh(
-    new THREE.CylinderGeometry(0.125, 0.112, 1.35, 24),
-    matObsidianDeep
-  );
-  handle.position.y = -1.82;
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.112, 0.100, 1.25, 24), matObsidianDeep);
+  handle.position.y = -1.68;
   body.add(handle);
 
-  // Warm molten solder glow flash at the tip
   const sparkMat = new THREE.MeshBasicMaterial({
     color: 0xffb347,
     transparent: true,
@@ -618,19 +677,18 @@ function createSolderingIron() {
     blending: THREE.AdditiveBlending,
     depthWrite: false,
   });
-  const spark = new THREE.Mesh(new THREE.SphereGeometry(0.095, 16, 16), sparkMat);
+  const spark = new THREE.Mesh(new THREE.SphereGeometry(0.085, 16, 16), sparkMat);
   iron.add(spark);
 
   iron.visible = false;
-  return { group: iron, sparkMat, tipMat };
+  return { group: iron, sparkMat };
 }
 
 const solderingIron = createSolderingIron();
 scene.add(solderingIron.group);
 
-// Reusable shiny silver solder-joint domes that appear as the iron finishes each pad
 const solderJointsGroup = new THREE.Group();
-const solderJointGeo = new THREE.SphereGeometry(0.00085, 14, 14);
+const solderJointGeo = new THREE.SphereGeometry(0.00072, 12, 12);
 const solderJointMat = new THREE.MeshStandardMaterial({
   color: 0xe8edf3,
   roughness: 0.14,
@@ -676,7 +734,7 @@ function enhanceCadMaterial(mesh, name) {
 }
 
 /* ==========================================================================
-   5. LOAD DRACO GLB & PLACE EXACT CAD SCREWS, SPRINGS & SOLDER PAD TARGETS
+   5. LOAD DRACO GLB & REGISTER NAMED RIGID PART REGISTRY
    ========================================================================== */
 const knobRoot = new THREE.Group();
 scene.add(knobRoot);
@@ -687,24 +745,32 @@ cadScaleGroup.scale.setScalar(CAD_SCALE);
 knobRoot.add(cadScaleGroup);
 cadScaleGroup.add(solderJointsGroup);
 
-const stepPartGroups = Array.from({ length: STEPS.length }, () => []);
-let cadCenter = new THREE.Vector3();
-
-// Exact solder pad sequences (in CAD meters, relative to cadCenter) for the 3D Soldering Iron
-const solderSequences = {
-  display: [], // Step 3 (Display_LED_PCB @ y = 33.8 mm)
-  main: [],    // Step 8 (Main_PCB @ y = 9.3 mm)
-};
-let activeSolderBeads = [];
-
-function findStepIndexForNode(norm) {
-  for (let i = 0; i < STEPS.length; i++) {
-    for (const key of STEPS[i].parts) {
-      if (norm === key || norm.startsWith(key)) return i;
-    }
-  }
-  return -1;
+// Registry of ALL controllable rigid parts by canonical key
+// key -> Array of { obj, basePos, localDropUp, localDropDown, spinTurns }
+const partRegistry = new Map();
+function addToRegistry(key, entry) {
+  if (!partRegistry.has(key)) partRegistry.set(key, []);
+  partRegistry.get(key).push(entry);
 }
+
+const CANONICAL_KEYS = [
+  'lens1', 'diffuser1', 'face', 'weewooday', 'screenbacking',
+  'displayledpcb1', 'neopixelring16', 'centralshaft', 'bearing11',
+  'centralring', 'per561', 'encoderbottom', 'buttonholder',
+  '12mmswitch', 'mainpcb1', '5395qtpy', 'buttoncap',
+  'bottombutton', 'bottom', 'antislip1',
+];
+
+function matchCanonicalKey(norm) {
+  for (const k of CANONICAL_KEYS) {
+    if (norm === k || norm.startsWith(k)) return k;
+  }
+  return null;
+}
+
+let cadCenter = new THREE.Vector3();
+const solderSequences = { display: [], main: [] };
+let activeSolderBeads = [];
 
 const dracoLoader = new DRACOLoader();
 dracoLoader.setDecoderPath('https://www.gstatic.com/draco/versioned/decoders/1.5.7/');
@@ -732,125 +798,147 @@ loader.load(
       }
     });
 
-    // 1. Bind all real CAD subassemblies to their strict top-to-bottom build step
-    function collectSteps(node) {
-      const n = normName(node.name);
-      const stepIdx = findStepIndexForNode(n);
-      if (stepIdx !== -1 && node.parent) {
-        const dir = STEPS[stepIdx].dropDir || -1;
+    // 1. Register every real CAD rigid subassembly
+    function collectRigidParts(node) {
+      const key = matchCanonicalKey(normName(node.name));
+      if (key && node.parent) {
         const p0 = new THREE.Vector3(0, 0, 0).applyMatrix4(cadScaleGroup.matrixWorld);
-        const p1 = new THREE.Vector3(0, 0.038 * dir, 0).applyMatrix4(cadScaleGroup.matrixWorld);
+        const pUp = new THREE.Vector3(0, 0.036, 0).applyMatrix4(cadScaleGroup.matrixWorld);
         node.parent.worldToLocal(p0);
-        node.parent.worldToLocal(p1);
-        const dropVec = p1.sub(p0);
+        node.parent.worldToLocal(pUp);
+        const localDropUp = pUp.sub(p0);
+        const localDropDown = localDropUp.clone().negate();
 
-        stepPartGroups[stepIdx].push({
+        addToRegistry(key, {
           obj: node,
           basePos: node.position.clone(),
-          dropVec,
+          localDropUp,
+          localDropDown,
           spinTurns: 0,
         });
         return;
       }
       for (const child of node.children) {
-        collectSteps(child);
+        collectRigidParts(child);
       }
     }
-    collectSteps(model);
+    collectRigidParts(model);
 
-    // 2. Step 7 (index 6): 3× EXACT Inner M2 Screws extracted from Encoder Bottom.stl @ Z=11.5mm
-    //    CAD (X, Y_cad) -> glTF (X, -Y_cad)
-    const innerScrewsCad = [
-      [-0.00017,  0.01732],
-      [-0.01536, -0.00900],
-      [ 0.01504, -0.00901],
+    // 2. Register 9× QT Py Copper Wire Bridges (Step 2 & Step 8+)
+    const qtpyBridges = createQtPyWireBridges(cadCenter);
+    cadScaleGroup.add(qtpyBridges);
+    addToRegistry('qtpy_bridges', {
+      obj: qtpyBridges,
+      basePos: qtpyBridges.position.clone(),
+      localDropUp: new THREE.Vector3(0, 0.025, 0),
+      localDropDown: new THREE.Vector3(0, -0.025, 0),
+      spinTurns: 0,
+    });
+
+    // 3. Register 5× EXACT Inner M2 Screws (Encoder Bottom.stl @ Z=14.0mm, r ≈ 12.8mm) — Step 7 FIRST!
+    const screws5Inner = [
+      [ 0.01067,  0.00650],
+      [-0.01152,  0.00651],
+      [-0.01151, -0.00630],
+      [ 0.01064, -0.00630],
+      [-0.00044,  0.01290],
     ];
-    for (const [sx, sz] of innerScrewsCad) {
-      const screw = createM2ScrewMesh(0.008);
-      screw.position.set(sx - cadCenter.x, 0.0102 - cadCenter.y, sz - cadCenter.z);
-      cadScaleGroup.add(screw);
-      stepPartGroups[6].push({
-        obj: screw,
-        basePos: screw.position.clone(),
-        dropVec: new THREE.Vector3(0, -0.024, 0),
+    for (const [sx, sz] of screws5Inner) {
+      const s = createM2ScrewMesh(0.0075);
+      s.position.set(sx - cadCenter.x, 0.0108 - cadCenter.y, sz - cadCenter.z);
+      cadScaleGroup.add(s);
+      addToRegistry('screws_5_inner', {
+        obj: s,
+        basePos: s.position.clone(),
+        localDropUp: new THREE.Vector3(0, 0.024, 0),
+        localDropDown: new THREE.Vector3(0, -0.024, 0),
         spinTurns: 3.5,
       });
     }
 
-    // 3. Step 9 (index 8): 3× EXACT Helical Compression Springs at 120° pocket centers
-    const springPocketsCad = [
-      [-0.00013,  0.01269],
-      [-0.01112, -0.00638],
-      [ 0.01090, -0.00649],
+    // 4. Register 3× EXACT Button Cap M2 Screws (Encoder Bottom.stl @ Z=14.0mm, r ≈ 17.6mm) — Step 9 AFTER Button Cap!
+    const screws3Cap = [
+      [-0.00045,  0.01765],
+      [-0.01566, -0.00869],
+      [ 0.01475, -0.00869],
     ];
+    for (const [sx, sz] of screws3Cap) {
+      const s = createM2ScrewMesh(0.0075);
+      s.position.set(sx - cadCenter.x, 0.0075 - cadCenter.y, sz - cadCenter.z);
+      cadScaleGroup.add(s);
+      addToRegistry('screws_3_cap', {
+        obj: s,
+        basePos: s.position.clone(),
+        localDropUp: new THREE.Vector3(0, 0.024, 0),
+        localDropDown: new THREE.Vector3(0, -0.024, 0),
+        spinTurns: 3.5,
+      });
+    }
+
+    // 5. Register 3× Helical Compression Springs at 120° pocket centers — Step 9!
     const springGroup = new THREE.Group();
-    for (const [px, pz] of springPocketsCad) {
-      const spring = createHelicalSpringMesh();
-      spring.position.set(px - cadCenter.x, 0.0034 - cadCenter.y, pz - cadCenter.z);
-      springGroup.add(spring);
+    for (const [px, pz] of screws3Cap) {
+      const sp = createHelicalSpringMesh();
+      sp.position.set(px - cadCenter.x, 0.0032 - cadCenter.y, pz - cadCenter.z);
+      springGroup.add(sp);
     }
     cadScaleGroup.add(springGroup);
-    stepPartGroups[8].push({
+    addToRegistry('springs3', {
       obj: springGroup,
       basePos: springGroup.position.clone(),
-      dropVec: new THREE.Vector3(0, -0.030, 0),
+      localDropUp: new THREE.Vector3(0, 0.028, 0),
+      localDropDown: new THREE.Vector3(0, -0.028, 0),
       spinTurns: 0,
     });
 
-    // 4. Step 10 (index 9): 4× EXACT Outer M2 Screws extracted from Bottom.stl counterbores (Ø 4.2 mm @ Z=5.2 mm)!
-    //    CAD (X, Y_cad) -> glTF (X, -Y_cad)
-    const outerScrewsCad = [
+    // 6. Register 4× EXACT Outer M2 Screws (Bottom.stl counterbores Ø 4.2mm @ Z=5.2mm) — Step 10!
+    const screws4Outer = [
       [ 0.01653, -0.02086],
       [ 0.02119,  0.01705],
       [-0.01678,  0.02166],
       [-0.02137, -0.01620],
     ];
-    for (const [sx, sz] of outerScrewsCad) {
-      const screw = createM2ScrewMesh(0.009);
-      screw.position.set(sx - cadCenter.x, 0.0044 - cadCenter.y, sz - cadCenter.z);
-      cadScaleGroup.add(screw);
-      stepPartGroups[9].push({
-        obj: screw,
-        basePos: screw.position.clone(),
-        dropVec: new THREE.Vector3(0, -0.026, 0),
+    for (const [sx, sz] of screws4Outer) {
+      const s = createM2ScrewMesh(0.009);
+      s.position.set(sx - cadCenter.x, 0.0044 - cadCenter.y, sz - cadCenter.z);
+      cadScaleGroup.add(s);
+      addToRegistry('screws_4_outer', {
+        obj: s,
+        basePos: s.position.clone(),
+        localDropUp: new THREE.Vector3(0, 0.026, 0),
+        localDropDown: new THREE.Vector3(0, -0.026, 0),
         spinTurns: 4.0,
       });
     }
 
-    // 5. Build 3D Soldering Iron pad targets (in CAD meters) for Display_LED_PCB & Main_PCB
-    const dispY = 0.0337 - cadCenter.y;
-    solderSequences.display = [
-      new THREE.Vector3(-0.0038 - cadCenter.x, dispY, -0.0055 - cadCenter.z), // J2 OLED Pin 1..4
-      new THREE.Vector3(-0.0013 - cadCenter.x, dispY, -0.0055 - cadCenter.z),
-      new THREE.Vector3( 0.0013 - cadCenter.x, dispY, -0.0055 - cadCenter.z),
-      new THREE.Vector3( 0.0038 - cadCenter.x, dispY, -0.0055 - cadCenter.z),
-      new THREE.Vector3(-0.0063 - cadCenter.x, dispY,  0.0052 - cadCenter.z), // J1 6-Pin Bus
-      new THREE.Vector3(-0.0038 - cadCenter.x, dispY,  0.0052 - cadCenter.z),
-      new THREE.Vector3(-0.0013 - cadCenter.x, dispY,  0.0052 - cadCenter.z),
-      new THREE.Vector3( 0.0013 - cadCenter.x, dispY,  0.0052 - cadCenter.z),
-      new THREE.Vector3( 0.0038 - cadCenter.x, dispY,  0.0052 - cadCenter.z),
-      new THREE.Vector3( 0.0063 - cadCenter.x, dispY,  0.0052 - cadCenter.z),
-      new THREE.Vector3(-0.0095 - cadCenter.x, dispY, -0.0045 - cadCenter.z), // J3 NeoPixel DIN
-      new THREE.Vector3(-0.0095 - cadCenter.x, dispY,  0.0055 - cadCenter.z), // J4 +5V
-      new THREE.Vector3( 0.0095 - cadCenter.x, dispY,  0.0055 - cadCenter.z), // J5 GND
+    // 7. EXACT REAL KiCad SOLDER PAD COORDINATES (extracted to 0.01 mm from .kicad_pcb!)
+    const dispY = 0.0338 - cadCenter.y;
+    const dispPadsMm = [
+      // J2 OLED (4 pins)
+      [-3.81, -12.16], [-1.27, -12.16], [1.27, -12.16], [3.81, -12.16],
+      // J1 6-Pin Bus (6 pins)
+      [-6.35, 4.5], [-3.81, 4.5], [-1.27, 4.5], [1.27, 4.5], [3.81, 4.5], [6.35, 4.5],
+      // J3 DIN, J4 +5V, J5 GND (3 NeoPixel pads)
+      [-10.8, -3.7], [-10.8, 4.5], [10.6, 4.5],
     ];
+    solderSequences.display = dispPadsMm.map(
+      ([x, z]) => new THREE.Vector3(x / 1000 - cadCenter.x, dispY, z / 1000 - cadCenter.z)
+    );
 
     const mainY = 0.0092 - cadCenter.y;
-    solderSequences.main = [
-      new THREE.Vector3( 0.0140 - cadCenter.x, mainY, -0.0060 - cadCenter.z), // J5 6-Pin Bus
-      new THREE.Vector3( 0.0140 - cadCenter.x, mainY, -0.0035 - cadCenter.z),
-      new THREE.Vector3( 0.0140 - cadCenter.x, mainY, -0.0010 - cadCenter.z),
-      new THREE.Vector3( 0.0140 - cadCenter.x, mainY,  0.0015 - cadCenter.z),
-      new THREE.Vector3( 0.0140 - cadCenter.x, mainY,  0.0040 - cadCenter.z),
-      new THREE.Vector3( 0.0140 - cadCenter.x, mainY,  0.0065 - cadCenter.z),
-      new THREE.Vector3(-0.0025 - cadCenter.x, mainY,  0.0020 - cadCenter.z), // J4 12mm Switch
-      new THREE.Vector3( 0.0025 - cadCenter.x, mainY,  0.0020 - cadCenter.z),
-      new THREE.Vector3(-0.0165 - cadCenter.x, mainY,  0.0085 - cadCenter.z), // J3 Encoder A/G/B
-      new THREE.Vector3(-0.0145 - cadCenter.x, mainY,  0.0102 - cadCenter.z),
-      new THREE.Vector3(-0.0125 - cadCenter.x, mainY,  0.0118 - cadCenter.z),
-      new THREE.Vector3(-0.0090 - cadCenter.x, mainY, -0.0120 - cadCenter.z), // J2 QT Py Power
-      new THREE.Vector3( 0.0090 - cadCenter.x, mainY, -0.0120 - cadCenter.z), // J1 QT Py Signals
+    const mainPadsMm = [
+      // J2 QT Py Left (3 bridges: 5V, G, 3V)
+      [-9.25, -25.37], [-9.25, -22.83], [-9.25, -20.29],
+      // J1 QT Py Right (6 bridges: A0..CL)
+      [9.15, -25.37], [9.15, -22.83], [9.15, -20.29], [9.15, -17.75], [9.15, -15.21], [9.15, -12.67],
+      // J4 12mm Switch (2 pads: SW, G)
+      [2.5, 8.05], [-2.5, 8.05],
+      // J5 6-Pin Bus (6 pins: 5V..LD)
+      [16.2, 0.6], [16.2, 3.14], [16.2, 5.68], [16.2, 8.22], [16.2, 10.76], [16.2, 13.3],
     ];
+    solderSequences.main = mainPadsMm.map(
+      ([x, z]) => new THREE.Vector3(x / 1000 - cadCenter.x, mainY, z / 1000 - cadCenter.z)
+    );
 
     dracoLoader.dispose();
     modelReady = true;
@@ -867,7 +955,7 @@ loader.load(
 );
 
 /* ==========================================================================
-   6. STEP ENGINE, 3D SOLDERING IRON ANIMATION & BILINGUAL UI
+   6. STEP ENGINE (ISOLATED SUB-ASSEMBLIES + CUMULATIVE TOP-DOWN BUILD)
    ========================================================================== */
 let currentStep = 0;
 let currentLang = 'de';
@@ -875,7 +963,11 @@ let dropAnimT = 1.0;
 let solderAnimT = 0.0;
 let camLerpT = 1.0;
 const camStartPos = new THREE.Vector3();
-const camTargetPos = new THREE.Vector3(4.0, 2.8, 4.2);
+const camTargetPos = new THREE.Vector3(2.4, -2.6, 2.7);
+const targetStartVec = new THREE.Vector3();
+const targetEndVec = new THREE.Vector3(0, 0.72, 0);
+
+let activeStepEntries = [];
 
 const UI_STRINGS = {
   de: {
@@ -918,7 +1010,6 @@ function buildStepDots() {
 buildStepDots();
 
 function setupSolderBeadsForStep(mode) {
-  // Clear previous solder beads
   while (solderJointsGroup.children.length > 0) {
     solderJointsGroup.remove(solderJointsGroup.children[0]);
   }
@@ -999,24 +1090,46 @@ function applyStep(idx, moveCamera = false) {
 
   if (!modelReady) return;
 
-  for (let i = 0; i < STEPS.length; i++) {
-    const visible = i <= currentStep;
-    for (const part of stepPartGroups[i]) {
-      part.obj.visible = visible;
-      if (i < currentStep) {
-        part.obj.position.copy(part.basePos);
-        if (part.spinTurns) part.obj.rotation.y = 0;
+  const stepDef = STEPS[currentStep];
+
+  // Determine which canonical part keys should be visible in this step
+  const visibleKeySet = new Set();
+  if (stepDef.isolated) {
+    // Isolated PCB soldering step: show ONLY the PCB + its soldered components!
+    for (const k of stepDef.visibleParts) visibleKeySet.add(k);
+  } else {
+    // Cumulative mechanical assembly (starting from Step index 2 onward)
+    for (let i = 2; i <= currentStep; i++) {
+      for (const k of STEPS[i].parts) visibleKeySet.add(k);
+    }
+  }
+
+  const animateKeySet = new Set(stepDef.parts);
+  activeStepEntries = [];
+
+  for (const [key, entries] of partRegistry.entries()) {
+    const isVis = visibleKeySet.has(key);
+    const shouldAnimate = !stepDef.isolated && animateKeySet.has(key);
+    for (const entry of entries) {
+      entry.obj.visible = isVis;
+      entry.obj.position.copy(entry.basePos);
+      if (entry.spinTurns) entry.obj.rotation.y = 0;
+      if (isVis && shouldAnimate) {
+        activeStepEntries.push(entry);
       }
     }
   }
 
-  dropAnimT = 0.0;
-  setupSolderBeadsForStep(STEPS[currentStep].solderMode || null);
+  dropAnimT = stepDef.isolated ? 1.0 : 0.0;
+  setupSolderBeadsForStep(stepDef.solderMode || null);
 
   if (moveCamera) {
-    const [cx, cy, cz] = STEPS[currentStep].cam;
+    const [cx, cy, cz] = stepDef.cam;
+    const [tx, ty, tz] = stepDef.camTarget || [0, 0, 0];
     camStartPos.copy(camera.position);
     camTargetPos.set(cx, cy, cz);
+    targetStartVec.copy(controls.target);
+    targetEndVec.set(tx, ty, tz);
     camLerpT = 0.0;
   }
 }
@@ -1024,16 +1137,20 @@ function applyStep(idx, moveCamera = false) {
 document.getElementById('btn-prev').addEventListener('click', () => applyStep(currentStep - 1, true));
 document.getElementById('btn-next').addEventListener('click', () => applyStep(currentStep + 1, true));
 document.getElementById('btn-replay').addEventListener('click', () => {
-  dropAnimT = 0.0;
   if (STEPS[currentStep].solderMode) {
     setupSolderBeadsForStep(STEPS[currentStep].solderMode);
+  } else {
+    dropAnimT = 0.0;
   }
 });
 document.getElementById('btn-reset-cam').addEventListener('click', () => {
-  const [cx, cy, cz] = STEPS[currentStep].cam;
+  const stepDef = STEPS[currentStep];
+  const [cx, cy, cz] = stepDef.cam;
+  const [tx, ty, tz] = stepDef.camTarget || [0, 0, 0];
   camStartPos.copy(camera.position);
   camTargetPos.set(cx, cy, cz);
-  controls.target.set(0, -0.05, 0);
+  targetStartVec.copy(controls.target);
+  targetEndVec.set(tx, ty, tz);
   camLerpT = 0.0;
 });
 
@@ -1058,7 +1175,7 @@ controls.addEventListener('start', () => {
 });
 
 /* ==========================================================================
-   7. RENDER LOOP (DROP-IN, EXACT M2 SCREW ROTATION & 3D SOLDERING IRON)
+   7. RENDER LOOP (DROP-IN, EXACT 5+3+4 M2 SCREW ROTATION & 3D SOLDERING IRON)
    ========================================================================== */
 const clock = new THREE.Clock();
 const tmpWorldPt = new THREE.Vector3();
@@ -1071,60 +1188,59 @@ function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.05);
 
+  const stepDef = STEPS[currentStep];
+
   if (modelReady && dropAnimT < 1.0) {
-    const speed = STEPS[currentStep].isScrewStep ? 0.62 : 1.05;
+    const speed = stepDef.isScrewStep ? 0.62 : 1.05;
     dropAnimT = Math.min(1.0, dropAnimT + dt * speed);
     const eased = easeOutCubic(dropAnimT);
     const remaining = 1 - eased;
+    const dir = stepDef.dropDir || -1;
 
-    for (const part of stepPartGroups[currentStep]) {
-      part.obj.position.copy(part.basePos).addScaledVector(part.dropVec, remaining);
-      if (part.spinTurns) {
-        part.obj.rotation.y = eased * part.spinTurns * Math.PI * 2;
+    for (const entry of activeStepEntries) {
+      const vec = dir === 1 ? entry.localDropUp : entry.localDropDown;
+      entry.obj.position.copy(entry.basePos).addScaledVector(vec, remaining);
+      if (entry.spinTurns) {
+        entry.obj.rotation.y = eased * entry.spinTurns * Math.PI * 2;
       }
     }
 
-    const dir = STEPS[currentStep].dropDir || -1;
     arrowGroup.rotation.x = dir === 1 ? 0 : Math.PI;
-    arrowGroup.position.set(0, dir * (1.45 + remaining * 0.75), 0);
+    arrowGroup.position.set(0, dir * (1.45 + remaining * 0.72), 0);
     arrowMat.opacity = Math.sin(dropAnimT * Math.PI) * 0.85;
   } else {
     arrowMat.opacity = 0.0;
   }
 
-  // Animated 3D Soldering Iron moves pad-by-pad once the PCB has seated!
-  const solderMode = STEPS[currentStep].solderMode;
-  if (modelReady && solderMode && dropAnimT >= 0.85) {
+  // Animated 3D Soldering Iron on isolated PCB steps (Steps 1 & 2) — ONLY real KiCad pads!
+  const solderMode = stepDef.solderMode;
+  if (modelReady && solderMode && solderSequences[solderMode].length > 0) {
     const pts = solderSequences[solderMode];
     const totalPads = pts.length;
-    solderAnimT += dt * 1.45; // ~0.7s per solder joint, loops cleanly
+    solderAnimT += dt * 1.5;
     const cyclePos = solderAnimT % (totalPads + 1.2);
     const padIdx = Math.min(totalPads - 1, Math.floor(cyclePos));
-    const localPhase = cyclePos - Math.floor(cyclePos); // 0..1 within current pad
+    const localPhase = cyclePos - Math.floor(cyclePos);
 
-    // Compute world position of current pad
     tmpWorldPt.copy(pts[padIdx]).multiplyScalar(CAD_SCALE);
 
-    // Approach -> touch & solder -> lift slightly
     const liftY = localPhase < 0.25
-      ? (1 - localPhase / 0.25) * -0.28
+      ? (1 - localPhase / 0.25) * -0.22
       : localPhase > 0.75
-        ? ((localPhase - 0.75) / 0.25) * -0.28
+        ? ((localPhase - 0.75) / 0.25) * -0.22
         : 0.0;
 
     solderingIron.group.visible = true;
     solderingIron.group.position.set(tmpWorldPt.x, tmpWorldPt.y + liftY, tmpWorldPt.z);
 
-    // Glowing molten solder spark while iron tip touches pad (0.25..0.75)
     const isTouching = localPhase >= 0.25 && localPhase <= 0.75 && cyclePos < totalPads;
     solderingIron.sparkMat.opacity = isTouching
       ? Math.sin(((localPhase - 0.25) / 0.5) * Math.PI) * 0.95
       : 0.0;
 
-    // Reveal shiny silver solder dome on pads already soldered
     for (let i = 0; i < activeSolderBeads.length; i++) {
       if (cyclePos >= totalPads + 0.8) {
-        activeSolderBeads[i].visible = false; // reset for next loop
+        activeSolderBeads[i].visible = false;
       } else if (i < padIdx || (i === padIdx && localPhase > 0.5)) {
         activeSolderBeads[i].visible = true;
       }
@@ -1135,8 +1251,10 @@ function animate() {
   }
 
   if (camLerpT < 1.0) {
-    camLerpT = Math.min(1.0, camLerpT + dt * 1.6);
-    camera.position.lerpVectors(camStartPos, camTargetPos, easeOutCubic(camLerpT));
+    camLerpT = Math.min(1.0, camLerpT + dt * 1.7);
+    const e = easeOutCubic(camLerpT);
+    camera.position.lerpVectors(camStartPos, camTargetPos, e);
+    controls.target.lerpVectors(targetStartVec, targetEndVec, e);
   }
 
   controls.update();
