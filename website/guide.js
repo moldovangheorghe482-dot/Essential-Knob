@@ -129,11 +129,11 @@ const STEPS = [
     visibleParts: ['displayledpcb1', 'weewooday', 'neopixelring16', 'neopixel_wires', 'bus_wires_hanging'],
     parts: ['displayledpcb1', 'weewooday', 'neopixelring16', 'neopixel_wires', 'bus_wires_hanging'],
     dropDir: -1,
-    cam: [2.4, -2.5, 2.7],
-    camTarget: [0, 0.70, 0],
+    cam: [2.5, 2.1, 2.7],
+    camTarget: [0, 0.72, 0],
     schematic: 'display',
     solderMode: 'display',
-    solderFromTop: false,
+    solderFromTop: true,
     de: {
       phase: 'VORBAU · PLATINE 2',
       title: 'Display_LED_PCB & Kabel isoliert verlöten',
@@ -1045,7 +1045,8 @@ loader.load(
     }
 
     // 7. EXACT REAL KiCad SOLDER PAD COORDINATES (extracted to 0.01 mm from .kicad_pcb!)
-    const dispY = 0.0338 - cadCenter.y;
+    //    Display_LED_PCB soldered on its TOP face (Y = 34.88 mm, facing the OLED display!)
+    const dispY = 0.03488 - cadCenter.y;
     const dispPadsMm = [
       // J2 OLED (4 pins)
       [-3.81, -12.16], [-1.27, -12.16], [1.27, -12.16], [3.81, -12.16],
