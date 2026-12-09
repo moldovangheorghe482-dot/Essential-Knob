@@ -124,36 +124,68 @@ function getMainPcbSchematicHtml(lang) {
    ========================================================================== */
 const STEPS = [
   {
-    // ISOLATED SUB-ASSEMBLY 1: Only Display_LED_PCB + OLED + NeoPixel Ring + 3D Wires visible!
+    // STEP 1 (ISOLATED): Display_LED_PCB + 6-Pin Bus Wires ONLY (NO OLED YET!) — soldered cleanly from TOP!
     isolated: true,
-    visibleParts: ['displayledpcb1', 'weewooday', 'neopixelring16', 'neopixel_wires', 'bus_wires_hanging'],
-    parts: ['displayledpcb1', 'weewooday', 'neopixelring16', 'neopixel_wires', 'bus_wires_hanging'],
+    visibleParts: ['displayledpcb1', 'bus_wires_hanging'],
+    parts: ['displayledpcb1', 'bus_wires_hanging'],
     dropDir: -1,
-    cam: [2.5, 2.1, 2.7],
-    camTarget: [0, 0.72, 0],
+    cam: [2.2, 2.3, 2.5],
+    camTarget: [0, 0.72, 0.15],
     schematic: 'display',
-    solderMode: 'display',
+    solderMode: 'display_j1_top',
     solderFromTop: true,
     de: {
-      phase: 'VORBAU · PLATINE 2',
-      title: 'Display_LED_PCB & Kabel isoliert verlöten',
-      desc: 'Baue zuerst die obere Platine separat auf: Löte das 0,96" OLED an J2 (GND–3V3–SCL–SDA), das 6-adrige Buskabel an J1 (das andere Ende bleibt noch offen für den Einbau im Gehäuse!) sowie die 3 NeoPixel-Litzen an J3 (DIN), J4 (+5V) & J5 (GND).',
-      tip: 'Die 6 farbigen Bus-Kabel hängen frei nach unten – sie werden erst in Schritt 8 nach dem Durchfädeln im Gehäuse an Main_PCB J5 gelötet.',
+      phase: 'VORBAU · PLATINE 2A',
+      title: '6-Pin Buskabel an Display_LED_PCB (ohne Display)',
+      desc: 'Starte OHNE OLED-Display: Führe die 6 sehr dünnen Bus-Litzen von unten durch J1 (eckiges Pad links = 5V) und verlöte sie sauber auf der Oberseite der Display_LED_PCB. So kommst du frei an alle 6 Pads.',
+      tip: 'Die 6 farbigen Litzen hängen nach unten frei – das andere Ende wird erst in Schritt 9 im Gehäuse an Main_PCB J5 gelötet.',
       items: [
         { qty: '1×', name: 'Display_LED_PCB (25,2×20,2 mm · 1,0 mm)' },
-        { qty: '1×', name: 'Weewooday 0,96" OLED + 16-LED NeoPixel' },
-        { qty: '1×', name: '6-Pin Buskabel (70 mm) + 3× Litze (25 mm)', extra: true },
+        { qty: '1×', name: '6-adriges dünnes Buskabel (65–75 mm)', extra: true },
       ],
     },
     en: {
-      phase: 'SUB-ASSEMBLY · BOARD 2',
-      title: 'Solder Display_LED_PCB & Leads (Isolated)',
-      desc: 'Assemble the upper board first: solder the 0.96" OLED to J2 (GND–3V3–SCL–SDA), one end of the 6-wire bus to J1 (the free end gets soldered inside the housing later!), and the 3 NeoPixel wires to J3 (DIN), J4 (+5V), and J5 (GND).',
-      tip: 'Leave the 6 color-coded bus wires hanging free—they are routed through the housing and soldered to Main_PCB J5 in Step 8.',
+      phase: 'SUB-ASSEMBLY · BOARD 2A',
+      title: 'Solder 6-Wire Bus to Display_LED_PCB (No OLED)',
+      desc: 'Start WITHOUT the OLED display: feed the 6 ultra-thin bus wires from below through J1 (square left pad = 5V) and solder them cleanly on the top side of Display_LED_PCB with full access.',
+      tip: 'Leave the 6 color-coded wires hanging free—the other end gets soldered inside the housing to Main_PCB J5 in Step 9.',
       items: [
         { qty: '1×', name: 'Display_LED_PCB (25.2×20.2 mm · 1.0 mm)' },
-        { qty: '1×', name: 'Weewooday 0.96" OLED + 16-LED NeoPixel' },
-        { qty: '1×', name: '6-Wire Bus (70 mm) + 3× Leads (25 mm)', extra: true },
+        { qty: '1×', name: '6-Conductor Thin Bus Cable (65–75 mm)', extra: true },
+      ],
+    },
+  },
+  {
+    // STEP 2 (ISOLATED): OLED with 4-Pin Header + NeoPixel Ring & 3 LED Wires — soldered on UNDERSIDE!
+    isolated: true,
+    visibleParts: ['displayledpcb1', 'weewooday', 'oled_header_pins', 'neopixelring16', 'neopixel_wires', 'bus_wires_hanging'],
+    parts: ['weewooday', 'oled_header_pins', 'neopixelring16', 'neopixel_wires'],
+    dropDir: 1,
+    cam: [2.4, -2.5, 2.7],
+    camTarget: [0, 0.68, -0.05],
+    schematic: 'display',
+    solderMode: 'display_bottom',
+    solderFromTop: false,
+    de: {
+      phase: 'VORBAU · PLATINE 2B (UNTERSEITE)',
+      title: 'OLED (Header-Pins) & NeoPixel von UNTEN löten',
+      desc: 'Stecke jetzt das 0,96" OLED mit seiner 4-Pin-Stiftleiste (GND–3V3–SCL–SDA) von oben durch J2 und drehe die Platine um: Verlöte die 4 OLED-Header-Pins und die 3 NeoPixel-Litzen (J3 DIN, J4 +5V, J5 GND) sauber auf der UNTERSEITE der Display_LED_PCB!',
+      tip: 'Überstehende Stiftleisten-Enden nach dem Löten bündig abknipsen. Unbedingt an DIN (nicht DOUT!) des NeoPixel-Rings löten!',
+      items: [
+        { qty: '1×', name: 'Weewooday 0,96" OLED + 1×4 Stiftleiste' },
+        { qty: '1×', name: '16-LED NeoPixel Ring (WS2812B)' },
+        { qty: '3×', name: 'NeoPixel-Litzen (25 mm · J3/J4/J5)', extra: true },
+      ],
+    },
+    en: {
+      phase: 'SUB-ASSEMBLY · BOARD 2B (UNDERSIDE)',
+      title: 'Solder OLED Header Pins & NeoPixel from BOTTOM',
+      desc: 'Insert the 0.96" OLED with its 4-pin header (GND–3V3–SCL–SDA) from above through J2 and flip the board over: solder all 4 OLED header pins and the 3 NeoPixel wires (J3 DIN, J4 +5V, J5 GND) cleanly on the UNDERSIDE of Display_LED_PCB!',
+      tip: 'Trim excess header pin tips flush after soldering. Always solder LED_IN to DIN (never DOUT!).',
+      items: [
+        { qty: '1×', name: 'Weewooday 0.96" OLED + 1×4 Header Pins' },
+        { qty: '1×', name: '16-LED NeoPixel Ring (WS2812B)' },
+        { qty: '3×', name: 'NeoPixel Leads (25 mm · J3/J4/J5)', extra: true },
       ],
     },
   },
@@ -195,7 +227,7 @@ const STEPS = [
   },
   {
     // MECHANICAL ASSEMBLY START (STRICT TOP-TO-BOTTOM, NO DIFFUSER/LENS YET!)
-    parts: ['face', 'weewooday', 'screenbacking', 'displayledpcb1', 'neopixelring16', 'neopixel_wires'],
+    parts: ['face', 'weewooday', 'oled_header_pins', 'screenbacking', 'displayledpcb1', 'neopixelring16', 'neopixel_wires'],
     dropDir: -1,
     cam: [4.0, 2.5, 4.2],
     camTarget: [0, 0.55, 0],
@@ -687,6 +719,21 @@ function createQtPyWireBridges(center) {
   return g;
 }
 
+/**
+ * 4× golden 2.54 mm OLED Header Pins protruding cleanly through J2 onto the underside of Display_LED_PCB!
+ */
+function createOledHeaderPins(center) {
+  const g = new THREE.Group();
+  const pinGeo = new THREE.BoxGeometry(0.00064, 0.0042, 0.00064);
+  const xs = [-3.81, -1.27, 1.27, 3.81];
+  for (const x of xs) {
+    const pin = new THREE.Mesh(pinGeo, matCopperWire);
+    pin.position.set(x / 1000 - center.x, 0.0344 - center.y, -0.01216 - center.z);
+    g.add(pin);
+  }
+  return g;
+}
+
 const BUS_WIRE_COLORS = [0xef4444, 0x374151, 0xf59e0b, 0x3b82f6, 0x22c55e, 0xa855f7];
 
 /**
@@ -891,7 +938,7 @@ function matchCanonicalKey(norm) {
 }
 
 let cadCenter = new THREE.Vector3();
-const solderSequences = { display: [], main_top: [], main_in_case: [] };
+const solderSequences = { display_j1_top: [], display_bottom: [], main_top: [], main_in_case: [] };
 let activeSolderBeads = [];
 
 const dracoLoader = new DRACOLoader();
@@ -964,6 +1011,16 @@ loader.load(
     addToRegistry('qtpy_bridges', {
       obj: qtpyBridges,
       basePos: qtpyBridges.position.clone(),
+      localDropUp: new THREE.Vector3(0, 0.025, 0),
+      localDropDown: new THREE.Vector3(0, -0.025, 0),
+      spinTurns: 0,
+    });
+
+    const oledPins = createOledHeaderPins(cadCenter);
+    cadScaleGroup.add(oledPins);
+    addToRegistry('oled_header_pins', {
+      obj: oledPins,
+      basePos: oledPins.position.clone(),
       localDropUp: new THREE.Vector3(0, 0.025, 0),
       localDropDown: new THREE.Vector3(0, -0.025, 0),
       spinTurns: 0,
@@ -1076,18 +1133,25 @@ loader.load(
     }
 
     // 7. EXACT REAL KiCad SOLDER PAD COORDINATES (extracted to 0.01 mm from .kicad_pcb!)
-    //    Display_LED_PCB soldered on its TOP face (Y = 34.88 mm, facing the OLED display!)
-    const dispY = 0.03488 - cadCenter.y;
-    const dispPadsMm = [
-      // J2 OLED (4 pins)
-      [-3.81, -12.16], [-1.27, -12.16], [1.27, -12.16], [3.81, -12.16],
-      // J1 6-Pin Bus (6 pins)
+    //    Step 1: J1 6-Pin Bus soldered on TOP face (Y = 34.88 mm, NO OLED mounted yet!)
+    const dispTopY = 0.03488 - cadCenter.y;
+    const dispJ1PadsMm = [
       [-6.35, 4.5], [-3.81, 4.5], [-1.27, 4.5], [1.27, 4.5], [3.81, 4.5], [6.35, 4.5],
+    ];
+    solderSequences.display_j1_top = dispJ1PadsMm.map(
+      ([x, z]) => new THREE.Vector3(x / 1000 - cadCenter.x, dispTopY, z / 1000 - cadCenter.z)
+    );
+
+    //    Step 2: J2 OLED 4 Header Pins + J3/J4/J5 NeoPixel leads soldered on UNDERSIDE (Y = 33.75 mm, facing downward!)
+    const dispBottomY = 0.03375 - cadCenter.y;
+    const dispBottomPadsMm = [
+      // J2 OLED 4 header pins
+      [-3.81, -12.16], [-1.27, -12.16], [1.27, -12.16], [3.81, -12.16],
       // J3 DIN, J4 +5V, J5 GND (3 NeoPixel pads)
       [-10.8, -3.7], [-10.8, 4.5], [10.6, 4.5],
     ];
-    solderSequences.display = dispPadsMm.map(
-      ([x, z]) => new THREE.Vector3(x / 1000 - cadCenter.x, dispY, z / 1000 - cadCenter.z)
+    solderSequences.display_bottom = dispBottomPadsMm.map(
+      ([x, z]) => new THREE.Vector3(x / 1000 - cadCenter.x, dispBottomY, z / 1000 - cadCenter.z)
     );
 
     // Step 2 (Isolated Main_PCB TOP SIDE @ Y=10.55 mm): ONLY J2 (3) + J1 (6) QT Py bridges + J4 (2) switch!
@@ -1274,8 +1338,8 @@ function applyStep(idx, moveCamera = false) {
     // Isolated PCB soldering step: show ONLY the PCB + its soldered components!
     for (const k of stepDef.visibleParts) visibleKeySet.add(k);
   } else {
-    // Cumulative mechanical assembly (starting from Step index 2 onward)
-    for (let i = 2; i <= currentStep; i++) {
+    // Cumulative mechanical assembly (starting from Step index 3 onward, after the 3 isolated PCB steps)
+    for (let i = 3; i <= currentStep; i++) {
       for (const k of STEPS[i].parts) visibleKeySet.add(k);
     }
   }
