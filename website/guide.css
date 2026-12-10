@@ -497,11 +497,11 @@ a {
   cursor: not-allowed;
 }
 
-/* Numbered Step Strip (1..13) — Round Pills */
+/* Numbered Step Strip (1..14) — Round Pills */
 .step-dots {
   display: grid;
-  grid-template-columns: repeat(13, 1fr);
-  gap: 4px;
+  grid-template-columns: repeat(14, 1fr);
+  gap: 3px;
   margin-top: 16px;
 }
 

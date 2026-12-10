@@ -396,28 +396,51 @@ const STEPS = [
     },
   },
   {
-    // 3× HELICAL COMPRESSION SPRINGS & BOTTOM BUTTON
-    parts: ['springs3', 'bottombutton'],
+    // STEP 11: 3× HELICAL COMPRESSION SPRINGS ONLY (COMPLETELY UNOBSTRUCTED!)
+    parts: ['springs3'],
+    dropDir: -1,
+    cam: [3.2, -3.9, 3.4],
+    camTarget: [0, -0.55, 0],
+    de: {
+      phase: 'KLICK-FEDERN',
+      title: '3× Druckfedern einsetzen',
+      desc: 'Stecke die 3 kleinen Druckfedern senkrecht in die 3 modellierten Federaufnahmen der Button Cap.',
+      tip: 'Alle 3 Federn (Ø 4–5 × 5–10 mm) müssen plan in den Taschen sitzen.',
+      items: [
+        { qty: '3×', name: 'Druckfedern (Ø 4–5 mm)', extra: true },
+      ],
+    },
+    en: {
+      phase: 'CLICK SPRINGS',
+      title: 'Insert 3× Return Springs',
+      desc: 'Drop the 3 small compression springs vertically into the 3 modeled pockets on Button Cap.',
+      tip: 'Ensure all 3 springs (Ø 4–5 × 5–10 mm) sit flat in their pockets.',
+      items: [
+        { qty: '3×', name: 'Return Springs (Ø 4–5 mm)', extra: true },
+      ],
+    },
+  },
+  {
+    // STEP 12: BOTTOM BUTTON SEATED OVER THE 3 SPRINGS
+    parts: ['bottombutton'],
     dropDir: -1,
     cam: [3.4, -3.8, 3.6],
     camTarget: [0, -0.55, 0],
     de: {
       phase: 'KLICK-MECHANIK',
-      title: '3× Federn & Bottom Button',
-      desc: 'Stecke die 3 Druckfedern in die Aufnahmen und lege den Bottom Button sauber darüber.',
-      tip: 'Die Federn sorgen für einen satten, gleichmäßigen Klick.',
+      title: 'Bottom Button auflegen',
+      desc: 'Lege den Bottom Button (mit Führungsnase) sauber und gerade über die 3 Druckfedern.',
+      tip: 'Die 3 Federn sorgen jetzt für einen satten, gleichmäßigen Klick.',
       items: [
-        { qty: '3×', name: 'Druckfedern (Ø 4–5 mm)', extra: true },
         { qty: '1×', name: 'Bottom Button' },
       ],
     },
     en: {
       phase: 'CLICK MECHANISM',
-      title: '3× Springs & Bottom Button',
-      desc: 'Drop the 3 return springs into the pockets and seat Bottom Button over them.',
-      tip: 'The 3 springs deliver a crisp, balanced click.',
+      title: 'Seat Bottom Button',
+      desc: 'Place Bottom Button (with its guide tab) cleanly and squarely over the 3 return springs.',
+      tip: 'The 3 springs now deliver a crisp, balanced tactile click.',
       items: [
-        { qty: '3×', name: 'Return Springs (Ø 4–5 mm)', extra: true },
         { qty: '1×', name: 'Bottom Button' },
       ],
     },
