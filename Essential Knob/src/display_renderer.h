@@ -8,14 +8,7 @@
 #ifdef ARDUINO
 #include <Wire.h>
 #include <Adafruit_GFX.h>
-#if DISPLAY_TYPE == DISPLAY_DRIVER_SSD1306_I2C
 #include <Adafruit_SSD1306.h>
-#elif DISPLAY_TYPE == DISPLAY_DRIVER_SH1106_I2C
-#include <Adafruit_SH110X.h>
-#elif DISPLAY_TYPE == DISPLAY_DRIVER_GC9A01A_SPI
-#include <SPI.h>
-#include <Adafruit_GC9A01A.h>
-#endif
 #else
 struct GFXfont;
 #endif
@@ -47,13 +40,7 @@ public:
 
 private:
 #ifdef ARDUINO
-#if DISPLAY_TYPE == DISPLAY_DRIVER_SSD1306_I2C
     Adafruit_SSD1306* oled;
-#elif DISPLAY_TYPE == DISPLAY_DRIVER_SH1106_I2C
-    Adafruit_SH1106G* oled;
-#elif DISPLAY_TYPE == DISPLAY_DRIVER_GC9A01A_SPI
-    Adafruit_GC9A01A* tft;
-#endif
 #endif
     bool isOled;
 };

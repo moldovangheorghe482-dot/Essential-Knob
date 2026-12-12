@@ -3423,7 +3423,7 @@ async function startFirmwareFlash() {
     const port = portSelect ? portSelect.value : "";
     const chip = chipSelect ? chipSelect.value : "esp32";
     const baud = baudSelect ? baudSelect.value : "921600";
-    const displayType = displaySelect ? displaySelect.value : "sh1106";
+    const displayType = displaySelect ? displaySelect.value : "ssd1306";
     const compileFirst = compileRadio ? (compileRadio.value === "compile") : false;
 
     // Reset progress UI

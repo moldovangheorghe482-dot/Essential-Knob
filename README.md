@@ -1,6 +1,6 @@
 # Essential Knob
 
-**An open-source smart rotary knob for your desk:** a rotary controller with a round display, 16-LED ring, and push button connected to your PC via USB (or Bluetooth LE). Control system volume, trigger per-app macros and keyboard shortcuts, and view a digital clock. Everything—enclosure, PCBs, firmware, PC companion software, and configuration UI—is included in this repository.
+**An open-source smart rotary knob for your desk:** a rotary controller with a 0.96" OLED display, 16-LED ring, and push button connected to your PC via USB (or Bluetooth LE). Control system volume, trigger per-app macros and keyboard shortcuts, and view a digital clock. Everything—enclosure, PCBs, firmware, PC companion software, and configuration UI—is included in this repository.
 
 - **Live 3D Showcase:** [moldovangheorghe482-dot.github.io/Essential-Knob](https://moldovangheorghe482-dot.github.io/Essential-Knob/)
 - **Interactive 3D Assembly Guide:** [moldovangheorghe482-dot.github.io/Essential-Knob/guide.html](https://moldovangheorghe482-dot.github.io/Essential-Knob/guide.html)
@@ -63,17 +63,17 @@ Essential Knob/
 │   ├── Main_PCB/             Main board (KiCad + production/ Gerber, BOM, CPL)
 │   ├── Display_LED_PCB/      Display & LED board
 │   ├── Essential_Knob_Shared.pretty/   Shared footprints
-│   └── AUFBAU_CHECKLISTE.md  Ordering, soldering & testing guide (German)
+│   └── ASSEMBLY_CHECKLIST.md  Ordering, soldering & testing guide
 ├── Essential Knob/           Firmware + PC software
 │   ├── platformio.ini        Build environments
 │   ├── src/                  Firmware source code
 │   ├── desktop/              Python backend (app.py, services/, native_host/)
-│   └── docs/                 Hardware guide for QT Py ESP32-S2
+│   └── docs/                 Hardware guide for QT Py ESP32-S3
 ├── extension/                Chrome Extension "Essential Knob Studio"
 ├── website/                  GitHub Pages site (3D viewer, assembly guide)
 ├── MakerWorld_Renders_SolidCraft/   Render images
 ├── .github/workflows/pages.yml      Auto-deploy for the website
-└── Essential_Knob_Documentation_EN.pdf / Essential_Knob_Dokumentation.pdf
+└── Essential_Knob_Documentation_EN.pdf
 ```
 
 ## Using the Knob
@@ -100,15 +100,15 @@ Operating modes (e.g., `MODE_WORK`) define which features are enabled and can be
 
 ## Hardware
 
-- **Microcontroller:** Adafruit QT Py **ESP32-S3** (USB + BLE, recommended), alternatively QT Py ESP32-S2 or a standard ESP32 (`esp32dev`)
+- **Microcontroller:** Adafruit QT Py **ESP32-S3** (USB HID + BLE)
 - **Rotary Encoder:** Hollow-shaft encoder `56-11`
 - **Push Button:** 12 mm tactile switch
-- **Display:** 0.96" SSD1306 I²C OLED (128×64); optional SH1106 (1.3") or 1.28" round GC9A01A TFT (via `DISPLAY_TYPE` in `config.h`)
+- **Display:** 0.96" SSD1306 I²C OLED (128×64)
 - **LED Ring:** 16× WS2812 / NeoPixel
 - **Mechanics:** Axial needle bearing `AXK3047`, 3 small compression springs, domed watch glass Ø 50 mm with tint film, anti-slip silicone pad
-- Full bill of materials, wiring, and soldering instructions: [`PCB/AUFBAU_CHECKLISTE.md`](PCB/AUFBAU_CHECKLISTE.md)
+- Full bill of materials, wiring, and soldering instructions: [`PCB/ASSEMBLY_CHECKLIST.md`](PCB/ASSEMBLY_CHECKLIST.md)
 
-**Pinout (QT Py ESP32-S3):** Encoder A = GPIO 17 (A1), Encoder B = GPIO 9 (A2), Button = GPIO 18 (A0), NeoPixel Ring = GPIO 8 (A3), I²C SDA/SCL = GPIO 7/6. See `Essential Knob/src/config.h` for other boards.
+**Pinout (QT Py ESP32-S3):** Encoder A = GPIO 17 (A1), Encoder B = GPIO 9 (A2), Button = GPIO 18 (A0), NeoPixel Ring = GPIO 8 (A3), I²C SDA/SCL = GPIO 7/6. See `Essential Knob/src/config.h` for all pin definitions.
 
 ## Enclosure (3D Printing)
 
@@ -123,7 +123,7 @@ Two **bare PCBs** (no SMD assembly required), soldered by hand:
 | `Main_PCB` | 48.6 × 48.7 mm | Mounts QT Py, encoder, button, test points |
 | `Display_LED_PCB` | 25.2 × 20.2 mm | Display and LED ring connections |
 
-Manufacturing files (Gerber ZIP, BOM, CPL) are in `PCB/<Board>/production/`. **Important when ordering (e.g., PCBWay): 2 layers, 1.0 mm thickness (not 1.6 mm!), matte black solder mask, white silkscreen, no assembly service.** Details in [`PCB/AUFBAU_CHECKLISTE.md`](PCB/AUFBAU_CHECKLISTE.md).
+Manufacturing files (Gerber ZIP, BOM, CPL) are in `PCB/<Board>/production/`. **Important when ordering (e.g., PCBWay): 2 layers, 1.0 mm thickness (not 1.6 mm!), matte black solder mask, white silkscreen, no assembly service.** Details in [`PCB/ASSEMBLY_CHECKLIST.md`](PCB/ASSEMBLY_CHECKLIST.md).
 
 ## Firmware
 
@@ -134,20 +134,18 @@ Located in `Essential Knob/src`, built with [PlatformIO](https://platformio.org/
 | `main.cpp` | Entry point |
 | `state_machine.cpp` | States and core logic |
 | `input_handler.cpp` | Encoder & button (debouncing, click/double-click/hold) |
-| `display_renderer.cpp`, `icons.cpp` | Display rendering, icons, Orbitron fonts |
+| `display_renderer.cpp`, `icons.cpp` | OLED rendering, icons, Orbitron fonts |
 | `led_effects.cpp` | LED animations (clock tick, hold-charge ring, brightness) |
 | `serial_protocol.cpp` | JSON protocol with the PC |
 | `usb_hid_handler.cpp` | USB HID (media keys, keyboard shortcuts) |
-| `ble_transport.cpp` | Bluetooth LE (ESP32-S3 only) |
-| `config.h` | Pinout, display driver, version, feature flags |
+| `ble_transport.cpp` | Bluetooth LE |
+| `config.h` | Pinout, OLED settings, version, feature flags |
 
 **Build Environments** (`platformio.ini`):
 
 | Environment | Board | Notes |
 |---|---|---|
-| `adafruit_qtpy_esp32s2` *(default)* | QT Py ESP32-S2 | USB HID |
-| `esp32s3` | QT Py ESP32-S3 | USB + BLE |
-| `esp32dev` | Standard ESP32 | No native USB HID |
+| `esp32s3` *(default)* | Adafruit QT Py ESP32-S3 | USB HID + BLE |
 
 **Serial Protocol:** One JSON message per line (over USB CDC or BLE). Key `type` values from PC to knob: `sync_time`, `set_catalogue` / `set_catalogue_item` / `set_catalogue_clear` (profile list), `set_active_profile`, `set_volume`, `set_mode`, `set_brightness` / `set_halo`, `live_macro`, `reboot_bootloader`.
 
@@ -177,11 +175,11 @@ When you click the extension icon, `background.js` checks if the backend is runn
 ## Quick Start
 
 1. **Print the parts** (`Case/STL`) and **order the PCBs** (`PCB/*/production/*_PCBWay_Gerbers.zip`).
-2. **Solder & assemble** following [`PCB/AUFBAU_CHECKLISTE.md`](PCB/AUFBAU_CHECKLISTE.md) and the [3D Assembly Guide](https://moldovangheorghe482-dot.github.io/Essential-Knob/guide.html).
+2. **Solder & assemble** following [`PCB/ASSEMBLY_CHECKLIST.md`](PCB/ASSEMBLY_CHECKLIST.md) and the [3D Assembly Guide](https://moldovangheorghe482-dot.github.io/Essential-Knob/guide.html).
 3. **Flash the firmware:**
    ```bash
    cd "Essential Knob"
-   pio run -e esp32s3 -t upload      # or: adafruit_qtpy_esp32s2 / esp32dev
+   pio run -e esp32s3 -t upload
    ```
 4. **Install & start the backend:**
    ```bash
@@ -202,9 +200,8 @@ When you click the extension icon, `background.js` checks if the backend is runn
 ## Documentation
 
 - [English Documentation (PDF)](Essential_Knob_Documentation_EN.pdf)
-- [German Documentation (PDF)](Essential_Knob_Dokumentation.pdf)
-- [Assembly & Soldering Checklist (German)](PCB/AUFBAU_CHECKLISTE.md)
-- [QT Py ESP32-S2 Hardware Guide](<Essential Knob/docs/ADAFRUIT_QTPY_ESP32S2_GUIDE.md>)
+- [Assembly & Soldering Checklist](PCB/ASSEMBLY_CHECKLIST.md)
+- [QT Py ESP32-S3 Hardware Guide](<Essential Knob/docs/ADAFRUIT_QTPY_ESP32S3_GUIDE.md>)
 
 ## Project Sponsor
 

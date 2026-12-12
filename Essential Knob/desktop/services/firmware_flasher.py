@@ -59,7 +59,7 @@ class FirmwareFlasher:
 
         # Firmware binary paths
         self.factory_bin = os.path.join(self.data_dir, "firmware", "firmware.factory.bin")
-        self.pio_factory_bin = os.path.join(self.root_dir, ".pio", "build", "adafruit_qtpy_esp32s2", "firmware.factory.bin")
+        self.pio_factory_bin = os.path.join(self.root_dir, ".pio", "build", "esp32s3", "firmware.factory.bin")
 
     def _log(self, text: str, progress: int = -1, step: str = "", status: str = "running"):
         payload = {
@@ -254,33 +254,14 @@ class FirmwareFlasher:
     @staticmethod
     def _resolve_target(chip: Optional[str]) -> tuple:
         """Maps a chip/board identifier to (esptool_chip, pio_env, display_name)."""
-        c = (chip or "esp32s2").strip().lower()
-        if c in ("esp32", "esp32dev", "wroom", "esp32-wroom"):
-            return ("esp32", "esp32dev", "Standard ESP32 (esp32dev)")
-        if c in ("esp32s3", "esp32-s3", "esp32s3_ble", "adafruit_qtpy_esp32s3"):
-            return ("esp32s3", "esp32s3", "ESP32-S3 (USB + BLE)")
-        if c in ("esp32s2", "qtpy", "adafruit_qtpy_esp32s2"):
-            return ("esp32s2", "adafruit_qtpy_esp32s2", "Adafruit QT Py ESP32-S2")
-        if c == "auto":
-            return ("auto", "adafruit_qtpy_esp32s2", "Auto-Detect")
-        return (c, "adafruit_qtpy_esp32s2", c.upper())
+        # Only the Adafruit QT Py ESP32-S3 is supported.
+        return ("esp32s3", "esp32s3", "Adafruit QT Py ESP32-S3")
 
     @staticmethod
     def _resolve_display(display_type: Optional[str], pio_env: str) -> tuple:
-        """Maps a display_type string to (display_key, display_id, is_default_for_env)."""
-        default_key, default_id = ("sh1106", 3) if pio_env == "esp32dev" else ("ssd1306", 1)
-        d = (display_type or "auto").strip().lower()
-        if d in ("", "auto", "default"):
-            return (default_key, default_id, True)
-        if d in ("ssd1306", "0.96", "oled_096", "1"):
-            return ("ssd1306", 1, pio_env in ("adafruit_qtpy_esp32s2", "esp32s3"))
-        if d in ("gc9a01a", "tft", "1.28", "round", "2"):
-            return ("gc9a01a", 2, False)
-        if d in ("sh1106", "1.3", "oled_13", "3"):
-            return ("sh1106", 3, pio_env == "esp32dev")
-        return (default_key, default_id, True)
-
-    def _find_factory_binary(self, pio_env: str = "adafruit_qtpy_esp32s2", display_key: Optional[str] = None) -> Optional[str]:
+        """Only the 0.96" SSD1306 OLED is supported: returns (display_key, display_id, is_default_for_env)."""
+        return ("ssd1306", 1, True)
+    def _find_factory_binary(self, pio_env: str = "esp32s3", display_key: Optional[str] = None) -> Optional[str]:
         """Find the pre-compiled firmware.factory.bin across multiple search paths."""
         candidates = []
         project_root = self._find_project_root()
@@ -309,13 +290,13 @@ class FirmwareFlasher:
 
         if self.data_dir:
             candidates.append(os.path.join(self.data_dir, "firmware", pio_env, "firmware.factory.bin"))
-            if pio_env == "adafruit_qtpy_esp32s2":
+            if pio_env == "esp32s3":
                 candidates.append(os.path.join(self.data_dir, "firmware", "firmware.factory.bin"))
                 candidates.append(os.path.join(self.data_dir, "firmware.factory.bin"))
 
         if project_root:
             candidates.append(os.path.join(project_root, "desktop", "data", "firmware", pio_env, "firmware.factory.bin"))
-            if pio_env == "adafruit_qtpy_esp32s2":
+            if pio_env == "esp32s3":
                 candidates.append(os.path.join(project_root, "desktop", "data", "firmware", "firmware.factory.bin"))
             candidates.append(os.path.join(project_root, ".pio", "build", pio_env, "firmware.factory.bin"))
 
@@ -325,7 +306,7 @@ class FirmwareFlasher:
             candidates.append(os.path.join(exe_dir, "_internal", "data", "firmware", pio_env, "firmware.factory.bin"))
             candidates.append(os.path.join(exe_dir, "desktop", "data", "firmware", pio_env, "firmware.factory.bin"))
             candidates.append(os.path.join(exe_dir, "data", "firmware", pio_env, "firmware.factory.bin"))
-            if pio_env == "adafruit_qtpy_esp32s2":
+            if pio_env == "esp32s3":
                 candidates.append(os.path.join(exe_dir, "_internal", "desktop", "data", "firmware", "firmware.factory.bin"))
                 candidates.append(os.path.join(exe_dir, "_internal", "data", "firmware", "firmware.factory.bin"))
                 candidates.append(os.path.join(exe_dir, "desktop", "data", "firmware", "firmware.factory.bin"))
@@ -333,7 +314,7 @@ class FirmwareFlasher:
 
         candidates.append(os.path.join(cur_dir, "..", "data", "firmware", pio_env, "firmware.factory.bin"))
         candidates.append(os.path.join(cur_dir, "..", "..", "desktop", "data", "firmware", pio_env, "firmware.factory.bin"))
-        if pio_env == "adafruit_qtpy_esp32s2":
+        if pio_env == "esp32s3":
             candidates.append(os.path.join(cur_dir, "..", "data", "firmware", "firmware.factory.bin"))
             candidates.append(os.path.join(cur_dir, "..", "..", "desktop", "data", "firmware", "firmware.factory.bin"))
 
@@ -343,7 +324,7 @@ class FirmwareFlasher:
                 return norm_path
         return None
 
-    def _find_compiled_binary(self, project_root: Optional[str] = None, pio_env: str = "adafruit_qtpy_esp32s2") -> Optional[str]:
+    def _find_compiled_binary(self, project_root: Optional[str] = None, pio_env: str = "esp32s3") -> Optional[str]:
         """Find the compiled firmware.factory.bin in .pio build directory."""
         if not project_root:
             project_root = self._find_project_root()
@@ -446,13 +427,11 @@ class FirmwareFlasher:
 
     def get_firmware_info(self) -> dict:
         """Returns details about embedded and compiled firmware availability (cached and non-intrusive)."""
-        factory_path = self._find_factory_binary("adafruit_qtpy_esp32s2")
+        factory_path = self._find_factory_binary("esp32s3")
         factory_exists = factory_path is not None and os.path.exists(factory_path)
         factory_size = os.path.getsize(factory_path) if factory_exists else 0
         factory_time = os.path.getmtime(factory_path) if factory_exists else 0
 
-        esp32_factory_path = self._find_factory_binary("esp32dev")
-        esp32_factory_exists = esp32_factory_path is not None and os.path.exists(esp32_factory_path)
 
         esp32s3_factory_path = self._find_factory_binary("esp32s3")
         esp32s3_factory_exists = esp32s3_factory_path is not None and os.path.exists(esp32s3_factory_path)
@@ -463,27 +442,23 @@ class FirmwareFlasher:
         source_compile_available = (project_root is not None) and pio_available
 
         return {
-            "target_mcu": "ESP32-S3 (BLE) / QT Py ESP32-S2 / Standard ESP32 (240MHz)",
+            "target_mcu": "Adafruit QT Py ESP32-S3 (240MHz, USB + BLE)",
             "flash_mode": "DIO 80MHz (4MB+ Flash)",
             "factory_firmware_available": factory_exists,
             "factory_firmware_size": factory_size,
             "factory_firmware_date": time.strftime("%d.%m.%Y %H:%M:%S", time.localtime(factory_time)) if factory_exists else "Nicht gefunden",
             "factory_firmware_path": factory_path or "Nicht gefunden",
-            "esp32_factory_firmware_available": esp32_factory_exists,
-            "esp32_factory_firmware_path": esp32_factory_path or "Nicht gefunden",
             "esp32s3_factory_firmware_available": esp32s3_factory_exists,
             "esp32s3_factory_firmware_path": esp32s3_factory_path or "Nicht gefunden",
             "supported_targets": [
                 {"chip": "esp32s3", "env": "esp32s3", "name": "ESP32-S3 (USB + BLE)", "factory_available": esp32s3_factory_exists},
-                {"chip": "esp32s2", "env": "adafruit_qtpy_esp32s2", "name": "Adafruit QT Py ESP32-S2", "factory_available": factory_exists},
-                {"chip": "esp32", "env": "esp32dev", "name": "Standard ESP32 (esp32dev)", "factory_available": esp32_factory_exists},
             ],
             "platformio_available": pio_available,
             "source_compile_available": source_compile_available,
             "project_root": project_root or "Nicht gefunden"
         }
 
-    def trigger_software_bootloader(self, port_name: str, chip: str = "esp32s2") -> bool:
+    def trigger_software_bootloader(self, port_name: str, chip: str = "esp32s3") -> bool:
         """
         Forces the target ESP32 into ROM Download Bootloader:
         1. Sends JSON command {"type":"reboot_bootloader"} if port is open.
@@ -520,7 +495,7 @@ class FirmwareFlasher:
 
         return True
 
-    def find_bootloader_port(self, preferred_port: Optional[str] = None, chip: str = "esp32s2") -> str:
+    def find_bootloader_port(self, preferred_port: Optional[str] = None, chip: str = "esp32s3") -> str:
         """
         Scans for the ESP32 COM port after reset.
         For native USB (ESP32-S2/S3), looks for Espressif VID 303a or Adafruit VID 239a.
@@ -558,7 +533,7 @@ class FirmwareFlasher:
 
         return ""
 
-    def start_flash(self, port_name: Optional[str] = None, compile_first: bool = False, chip: str = "esp32s2", baud: str = "921600", display_type: str = "auto"):
+    def start_flash(self, port_name: Optional[str] = None, compile_first: bool = False, chip: str = "esp32s3", baud: str = "921600", display_type: str = "auto"):
         """Starts the flashing sequence in a daemon thread"""
         with self.lock:
             if self.is_flashing:
@@ -569,7 +544,7 @@ class FirmwareFlasher:
         self.thread.start()
         return {"success": True, "message": "Flash process started"}
 
-    def _run_flash_thread(self, port_name: Optional[str], compile_first: bool, chip: str = "esp32s2", baud: str = "921600", display_type: str = "auto"):
+    def _run_flash_thread(self, port_name: Optional[str], compile_first: bool, chip: str = "esp32s3", baud: str = "921600", display_type: str = "auto"):
         try:
             esptool_chip, pio_env, board_label = self._resolve_target(chip)
             display_key, display_id, is_default_display = self._resolve_display(display_type, pio_env)
@@ -659,7 +634,7 @@ class FirmwareFlasher:
                                     env_dest_dir = os.path.join(self.data_dir, "firmware", pio_env)
                                     os.makedirs(env_dest_dir, exist_ok=True)
                                     shutil.copy2(compiled_bin, os.path.join(env_dest_dir, "firmware.factory.bin"))
-                                    if pio_env == "adafruit_qtpy_esp32s2":
+                                    if pio_env == "esp32s3":
                                         shutil.copy2(compiled_bin, os.path.join(self.data_dir, "firmware", "firmware.factory.bin"))
                             except Exception:
                                 pass

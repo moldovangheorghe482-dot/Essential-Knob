@@ -1203,7 +1203,7 @@ loader.load(
    6. STEP ENGINE (ISOLATED SUB-ASSEMBLIES + CUMULATIVE TOP-DOWN BUILD)
    ========================================================================== */
 let currentStep = 0;
-let currentLang = 'de';
+let currentLang = 'en';
 let dropAnimT = 1.0;
 let solderAnimT = 0.0;
 let camLerpT = 1.0;

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -13,7 +13,7 @@
   <link rel="preload" href="./essential_knob.glb" as="fetch" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./guide.css?v=14" />
+  <link rel="stylesheet" href="./guide.css?v=15" />
 
   <script type="importmap">
     {
@@ -41,8 +41,8 @@
 
     <div class="header-right">
       <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" class="lang-btn is-active" data-lang="de">DE</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="de">DE</button>
+        <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
       </div>
       <a href="./Essential_Knob_Documentation_EN.pdf" target="_blank" rel="noopener" class="pdf-link">PDF</a>
     </div>
@@ -61,7 +61,7 @@
       <!-- LEGO-Style Parts Required Box (Top-Left of Booklet Page) -->
       <aside class="parts-box" aria-label="Parts for this step">
         <div class="parts-box-head">
-          <span id="parts-box-label">TEILE FÜR DIESEN SCHRITT</span>
+          <span id="parts-box-label">PARTS FOR THIS STEP</span>
         </div>
         <ul id="parts-list" class="parts-list"></ul>
       </aside>
@@ -79,7 +79,7 @@
     <!-- Right: Clean LEGO Instruction Step Card -->
     <aside class="instruction-panel">
       <div class="step-meta">
-        <span class="step-tag" id="step-tag">SCHRITT 01 / 12</span>
+        <span class="step-tag" id="step-tag">STEP 01 / 12</span>
         <span class="step-phase" id="step-phase">BASIS</span>
       </div>
 
@@ -97,8 +97,8 @@
 
       <!-- Step-by-Step Navigation -->
       <div class="step-nav">
-        <button type="button" id="btn-prev" class="nav-btn nav-prev" disabled>← Zurück</button>
-        <button type="button" id="btn-next" class="nav-btn nav-next">Weiter →</button>
+        <button type="button" id="btn-prev" class="nav-btn nav-prev" disabled>← Back</button>
+        <button type="button" id="btn-next" class="nav-btn nav-next">Next →</button>
       </div>
 
       <!-- Quick Step Selector Strip -->
@@ -107,6 +107,6 @@
 
   </main>
 
-  <script type="module" src="./guide.js?v=14"></script>
+  <script type="module" src="./guide.js?v=15"></script>
 </body>
 </html>

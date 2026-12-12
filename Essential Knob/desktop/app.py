@@ -835,7 +835,7 @@ def send_live_macro_endpoint(req: LiveMacroRequest):
 class FlashFirmwareRequest(BaseModel):
     port: Optional[str] = None
     compile_first: bool = False
-    chip: Optional[str] = "esp32s2"
+    chip: Optional[str] = "esp32s3"
     baud: Optional[str] = "921600"
     display_type: Optional[str] = "auto"
 
@@ -850,7 +850,7 @@ def get_firmware_info_endpoint():
 @app.post("/api/firmware/flash")
 def flash_firmware_endpoint(req: FlashFirmwareRequest):
     port = req.port or serial_bridge.connected_port
-    chip = req.chip or "esp32s2"
+    chip = req.chip or "esp32s3"
     baud = req.baud or "921600"
     display_type = req.display_type or "auto"
     res = firmware_flasher.start_flash(port, req.compile_first, chip=chip, baud=baud, display_type=display_type)
@@ -861,7 +861,7 @@ def reboot_bootloader_endpoint(req: FlashFirmwareRequest):
     target_port = req.port or serial_bridge.connected_port
     if not target_port:
         raise HTTPException(status_code=400, detail="No COM port selected")
-    ok = firmware_flasher.trigger_software_bootloader(target_port, chip=req.chip or "esp32s2")
+    ok = firmware_flasher.trigger_software_bootloader(target_port, chip=req.chip or "esp32s3")
     return {"success": ok, "port": target_port}
 
 # ==========================================
