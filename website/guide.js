@@ -318,23 +318,23 @@ const STEPS = [
     cam: [3.6, -3.5, 3.8],
     camTarget: [0, -0.25, 0],
     de: {
-      phase: '5× M2 INNEN',
-      title: 'Encoder & 5× M2-Schrauben',
-      desc: 'Setze PER561-Encoder und Encoder Bottom ein und schraube zuerst die 5 inneren M2-Schrauben fest.',
-      tip: 'Die 3 äußeren Button-Cap-Ringe bleiben noch leer.',
+      phase: '5× M2×6 INNEN',
+      title: 'Encoder & 5× M2×6-Schrauben',
+      desc: 'Setze PER561-Encoder und Encoder Bottom ein und schraube zuerst die 5 inneren M2×6 mm Schrauben (ISO 7380 Linsenkopf oder DIN 912 Zylinderkopf) fest.',
+      tip: 'Gewindetiefe im Central Shaft: max. 7,96 mm → M2×6 mm sitzt sicher ohne aufzulaufen. Die 3 äußeren Ringe bleiben noch leer.',
       items: [
         { qty: '1×', name: 'PER561 Encoder & Bottom' },
-        { qty: '5×', name: 'M2-Schrauben (innen)', extra: true },
+        { qty: '5×', name: 'M2×6 mm (ISO 7380 / DIN 912)', extra: true },
       ],
     },
     en: {
-      phase: '5× INNER M2',
-      title: 'Encoder & 5× M2 Screws',
-      desc: 'Seat the PER561 encoder and Encoder Bottom, then drive the 5 inner M2 screws first.',
-      tip: 'Leave the 3 outer Button Cap rings open for now.',
+      phase: '5× M2×6 INNER',
+      title: 'Encoder & 5× M2×6 Screws',
+      desc: 'Seat the PER561 encoder and Encoder Bottom, then drive the 5 inner M2×6 mm screws (ISO 7380 button head or DIN 912 SHCS) first.',
+      tip: 'Max depth into Central Shaft is 7.96 mm → M2×6 mm clamps cleanly without bottoming out. Leave the 3 outer rings open for now.',
       items: [
         { qty: '1×', name: 'PER561 Encoder & Bottom' },
-        { qty: '5×', name: 'M2 Screws (Inner 5)', extra: true },
+        { qty: '5×', name: 'M2×6 mm (ISO 7380 / DIN 912)', extra: true },
       ],
     },
   },
@@ -375,23 +375,23 @@ const STEPS = [
     cam: [3.3, -3.9, 3.5],
     camTarget: [0, -0.52, 0],
     de: {
-      phase: 'BUTTON CAP · 3× M2',
+      phase: 'BUTTON CAP · 3× M2×6',
       title: 'Button Cap verschrauben',
-      desc: 'Setze die Button Cap auf und schraube die 3 M2-Schrauben in die 120°-Ringe ein.',
-      tip: 'Handfest anziehen – die 3 Federn folgen im nächsten Schritt.',
+      desc: 'Setze die Button Cap auf und schraube die 3 M2×6 mm Schrauben (ISO 7380 Linsenkopf empfohlen, alternativ DIN 912) in die 120°-Ringe ein.',
+      tip: 'Sackloch-Tiefe max. 7,69 mm (keine 8 mm nutzen!). Handfest anziehen – die 3 Federn folgen im nächsten Schritt.',
       items: [
         { qty: '1×', name: 'Button Cap' },
-        { qty: '3×', name: 'M2-Schrauben (120°)', extra: true },
+        { qty: '3×', name: 'M2×6 mm (ISO 7380 / DIN 912)', extra: true },
       ],
     },
     en: {
-      phase: 'BUTTON CAP · 3× M2',
+      phase: 'BUTTON CAP · 3× M2×6',
       title: 'Screw Button Cap',
-      desc: 'Seat Button Cap and drive the 3 M2 screws into the three 120° rings.',
-      tip: 'Snug by hand—springs go in next.',
+      desc: 'Seat Button Cap and drive the 3 M2×6 mm screws (ISO 7380 button head recommended, or DIN 912 SHCS) into the three 120° rings.',
+      tip: 'Blind hole max depth is 7.69 mm (do not use 8 mm!). Snug by hand—springs go in next.',
       items: [
         { qty: '1×', name: 'Button Cap' },
-        { qty: '3×', name: 'M2 Screws (120°)', extra: true },
+        { qty: '3×', name: 'M2×6 mm (ISO 7380 / DIN 912)', extra: true },
       ],
     },
   },
@@ -453,23 +453,23 @@ const STEPS = [
     cam: [3.5, -3.9, 3.8],
     camTarget: [0, -0.55, 0],
     de: {
-      phase: '4× M2 AUSSEN',
-      title: 'Bottom, 4× M2 & Anti-Slip',
-      desc: 'Schließe das Gehäuse mit Bottom + 4 äußeren M2-Schrauben und klebe die Anti-Slip-Matte auf.',
-      tip: 'USB-C-Aussparung am QT Py ausrichten und Klick testen.',
+      phase: '4× M2×8 AUSSEN',
+      title: 'Bottom, 4× M2×8 & Anti-Slip',
+      desc: 'Schließe das Gehäuse mit Bottom + 4 äußeren M2×8 mm Schrauben (ISO 7380 Linsenkopf bündig in Ø 4,2×1,7 mm Senkung, oder DIN 912) und klebe die Anti-Slip-Matte auf.',
+      tip: 'Sackloch-Tiefe max. 9,10 mm (keine 10 mm nutzen!). USB-C-Aussparung am QT Py ausrichten und Klick testen.',
       items: [
         { qty: '1×', name: 'Bottom & Anti-Slip Pad' },
-        { qty: '4×', name: 'M2×10 mm (Außenrand)', extra: true },
+        { qty: '4×', name: 'M2×8 mm (ISO 7380 / DIN 912)', extra: true },
       ],
     },
     en: {
-      phase: '4× OUTER M2',
-      title: 'Bottom, 4× M2 & Anti-Slip',
-      desc: 'Close with Bottom + 4 outer M2 screws and adhere the Anti-Slip silicone pad.',
-      tip: 'Align the USB-C cutout and test the click.',
+      phase: '4× M2×8 OUTER',
+      title: 'Bottom, 4× M2×8 & Anti-Slip',
+      desc: 'Close with Bottom + 4 outer M2×8 mm screws (ISO 7380 button head sits flush in Ø 4.2×1.7 mm counterbore, or DIN 912 SHCS) and adhere the Anti-Slip pad.',
+      tip: 'Blind hole max depth is 9.10 mm (do not use 10 mm!). Align the USB-C cutout and test the click.',
       items: [
         { qty: '1×', name: 'Bottom & Anti-Slip Pad' },
-        { qty: '4×', name: 'M2×10 mm (Outer Rim)', extra: true },
+        { qty: '4×', name: 'M2×8 mm (ISO 7380 / DIN 912)', extra: true },
       ],
     },
   },
@@ -1070,7 +1070,7 @@ loader.load(
       [-0.00044,  0.01290],
     ];
     for (const [sx, sz] of screws5Inner) {
-      const s = createM2ScrewMesh(0.0075);
+      const s = createM2ScrewMesh(0.006);
       s.position.set(sx - cadCenter.x, 0.0108 - cadCenter.y, sz - cadCenter.z);
       cadScaleGroup.add(s);
       addToRegistry('screws_5_inner', {
@@ -1089,7 +1089,7 @@ loader.load(
       [ 0.01475, -0.00869],
     ];
     for (const [sx, sz] of screws3Cap) {
-      const s = createM2ScrewMesh(0.0075);
+      const s = createM2ScrewMesh(0.006);
       s.position.set(sx - cadCenter.x, 0.0075 - cadCenter.y, sz - cadCenter.z);
       cadScaleGroup.add(s);
       addToRegistry('screws_3_cap', {
@@ -1125,7 +1125,7 @@ loader.load(
       [-0.02137, -0.01620],
     ];
     for (const [sx, sz] of screws4Outer) {
-      const s = createM2ScrewMesh(0.009);
+      const s = createM2ScrewMesh(0.008);
       s.position.set(sx - cadCenter.x, 0.0044 - cadCenter.y, sz - cadCenter.z);
       cadScaleGroup.add(s);
       addToRegistry('screws_4_outer', {
@@ -1216,6 +1216,10 @@ let activeStepEntries = [];
 
 const UI_STRINGS = {
   de: {
+    bomBtn: 'Stückliste (BOM)',
+    bomKicker: 'STÜCKLISTE · ESSENTIAL KNOB',
+    bomTitle: 'Vollständige BOM & Schrauben-Spec',
+    bomCheckedSuffix: 'abgehakt',
     partsHead: 'TEILE FÜR DIESEN SCHRITT',
     stepPrefix: 'SCHRITT',
     tipBadge: 'BAUHINWEIS',
@@ -1227,6 +1231,10 @@ const UI_STRINGS = {
     orbit: 'Ziehen zum Drehen · Scrollen zum Zoomen',
   },
   en: {
+    bomBtn: 'Parts List (BOM)',
+    bomKicker: 'BILL OF MATERIALS · ESSENTIAL KNOB',
+    bomTitle: 'Complete BOM & Screw Specs',
+    bomCheckedSuffix: 'checked',
     partsHead: 'PARTS FOR THIS STEP',
     stepPrefix: 'STEP',
     tipBadge: 'BUILD NOTE',
@@ -1238,6 +1246,307 @@ const UI_STRINGS = {
     orbit: 'Drag to rotate · Scroll to zoom',
   },
 };
+
+/* ==========================================================================
+   6B. COMPLETE BILL OF MATERIALS (BOM) + CAD-VERIFIED M2 SCREW SPECS
+   ========================================================================== */
+const BOM_STORAGE_KEY = 'essential_knob_bom_checked_v1';
+
+const BOM_DATA = {
+  de: {
+    screwCallout: {
+      badge: 'M2-SCHRAUBEN · CAD-VERIFIZIERT (KEINE SCHMELZEINSÄTZE NÖTIG)',
+      total: '12× M2 gesamt (8× M2×6 + 4× M2×8)',
+      specHtml:
+        '<strong>Schraubentyp:</strong> Metrische Maschinenschrauben <strong>M2 (M2×0,4)</strong>, direkt in die 3D-gedruckten M2-Gewinde geschraubt. ' +
+        '<strong>Kopfform:</strong> <strong>ISO 7380 Linsenkopf (Innensechskant 1,3 mm, Ø 3,5 × 1,3 mm)</strong> — <em>empfohlen, sitzt in allen Senkungen 100 % bündig</em>; alternativ <strong>DIN 912 / ISO 4762 Zylinderkopf (Ø 3,8 × 2,0 mm, Innensechskant 1,5 mm)</strong>. Edelstahl A2 oder brüniert.',
+      groups: [
+        {
+          size: '5× M2 × 6 mm',
+          stepIdx: 7,
+          stepLabel: 'Schritt 8',
+          where: 'Encoder Bottom → Central Shaft (innen)',
+          depth: 'Senkung Ø 4,5 × 2,0 mm · max. Tiefe 7,96 mm',
+        },
+        {
+          size: '3× M2 × 6 mm',
+          stepIdx: 9,
+          stepLabel: 'Schritt 10',
+          where: 'Button Cap → Encoder Bottom (120°-Ringe)',
+          depth: 'Durchgang Ø 2,4 mm · max. Tiefe 7,69 mm (nicht 8 mm!)',
+        },
+        {
+          size: '4× M2 × 8 mm',
+          stepIdx: 12,
+          stepLabel: 'Schritt 13',
+          where: 'Bottom → Encoder Bottom (Außenrand)',
+          depth: 'Senkung Ø 4,2 × 1,7 mm · max. Tiefe 9,10 mm (nicht 10 mm!)',
+        },
+      ],
+    },
+    categories: [
+      {
+        title: '1. Elektronik',
+        items: [
+          { id: 'qtpy', qty: '1×', name: 'Adafruit QT Py ESP32-S3', spec: '8 MB Flash oder 4 MB / 2 MB PSRAM, USB-C, STEMMA QT' },
+          { id: 'oled', qty: '1×', name: 'Weewooday 0,96" SSD1306 I²C OLED (128×64)', spec: 'Exakt 27,0 × 27,0 mm · Pinfolge GND – VCC – SCL – SDA (wichtig!)' },
+          { id: 'enc', qty: '1×', name: 'Hohlwellen-Encoder Bourns PER561-P115-N0015 (56-11)', spec: 'Ø 56 mm Ring, 15 PPR, 3 Flachpins (2,50 mm Raster)' },
+          { id: 'neo', qty: '1×', name: '16-LED NeoPixel Ring (WS2812B, 5 V)', spec: 'Ø 44,5 mm außen / Ø 31,7 mm innen' },
+          { id: 'sw', qty: '1×', name: '12×12 mm Kurzhubtaster', spec: 'Momentary Tactile Switch, 5,00 mm Pin-Raster' },
+        ],
+      },
+      {
+        title: '2. Platinen (Bare PCBs — PCBWay)',
+        items: [
+          { id: 'pcb_main', qty: '1×', name: 'Main_PCB (48,6 × 48,7 mm)', spec: 'FR-4, 2-Layer, 1,0 mm Dicke (nicht 1,6 mm!), Mattschwarz, ohne Bestückung' },
+          { id: 'pcb_disp', qty: '1×', name: 'Display_LED_PCB (25,2 × 20,2 mm)', spec: 'FR-4, 2-Layer, 1,0 mm Dicke (nicht 1,6 mm!), Mattschwarz, ohne Bestückung' },
+        ],
+      },
+      {
+        title: '3. Schrauben (M2 Maschinenschrauben)',
+        items: [
+          { id: 'm2_6', qty: '8×', accent: true, name: 'M2 × 6 mm — ISO 7380 Linsenkopf (oder DIN 912 Zylinderkopf)', spec: '5× Encoder Bottom innen (Schritt 8) + 3× Button Cap 120° (Schritt 10) · metrisches M2×0,4-Gewinde' },
+          { id: 'm2_8', qty: '4×', accent: true, name: 'M2 × 8 mm — ISO 7380 Linsenkopf (oder DIN 912 Zylinderkopf)', spec: '4× Bottom Außenrand (Schritt 13) · ISO 7380 sitzt bündig in Ø 4,2 × 1,7 mm Senkung' },
+        ],
+      },
+      {
+        title: '4. Mechanik, Optik & Verkabelung',
+        items: [
+          { id: 'bearing', qty: '1×', name: 'Axial-Nadellager AXK3047 (McMaster 5909K17)', spec: '30 mm ID × 47 mm OD × ~1,7–2,0 mm Höhe (Nadelkäfig)' },
+          { id: 'springs', qty: '3×', name: 'Druckfedern (Ø 4–5 mm × 5–10 mm)', spec: 'Für die 3 Federaufnahmen zwischen Button Cap & Bottom Button' },
+          { id: 'glass', qty: '1×', name: 'Gewölbtes Uhrenglas (Ø 50 mm)', spec: 'Leicht gewölbtes Mineral- oder Acrylglas, klar' },
+          { id: 'tint', qty: '≥ 6×6 cm', name: 'Auto-Tönungsfolie (~15–20 % Lichtdurchlässigkeit)', spec: 'Wird von innen auf das 50-mm-Uhrenglas geklebt' },
+          { id: 'silicone', qty: '1 Set', name: '2K-Silikon klar (~30–50 g, Shore A 10–25) + Titandioxid TiO₂ (< 1 g)', spec: 'Zum Gießen des LED-Diffusors in der 3D-gedruckten Diffuser Mold' },
+          { id: 'antislip', qty: '1×', name: 'Anti-Slip Silikonmatte (~41 × 42 × 1 mm) + B-7000 / Sekundenkleber', spec: 'Für die Unterseite des Bottom Button sowie Glas/Face' },
+          { id: 'wires', qty: '~1 m', name: 'Silikonlitze AWG 26–28 + Ø 0,6 mm Drahtbrücken + 1×4 2,54 mm Stiftleiste', spec: '6× 65–75 mm (Bus J1↔J5), 3× 25 mm (NeoPixel), 9× kurze Brücken (QT Py)' },
+        ],
+      },
+    ],
+    printedTitle: '5. 3D-Druckteile (10 Teile · ~150 g PLA/PETG Mattschwarz)',
+    printedParts: [
+      'Face', 'Screen Backing', 'Central Shaft', 'Central Ring', 'Encoder Bottom',
+      'Button Holder', 'Button Cap', 'Bottom Button', 'Bottom', 'Diffuser Mold',
+    ],
+  },
+  en: {
+    screwCallout: {
+      badge: 'M2 SCREWS · CAD-VERIFIED (NO HEAT-SET INSERTS NEEDED)',
+      total: '12× M2 total (8× M2×6 + 4× M2×8)',
+      specHtml:
+        '<strong>Screw Type:</strong> Metric machine screws <strong>M2 (M2×0.4)</strong>, threading directly into the 3D-printed M2 threads. ' +
+        '<strong>Head Style:</strong> <strong>ISO 7380 Button Head (1.3 mm hex, Ø 3.5 × 1.3 mm)</strong> — <em>recommended, sits 100% flush in every counterbore</em>; alternatively <strong>DIN 912 / ISO 4762 Socket Head Cap Screw (Ø 3.8 × 2.0 mm, 1.5 mm hex)</strong>. Stainless A2 or black oxide.',
+      groups: [
+        {
+          size: '5× M2 × 6 mm',
+          stepIdx: 7,
+          stepLabel: 'Step 8',
+          where: 'Encoder Bottom → Central Shaft (inner)',
+          depth: 'Counterbore Ø 4.5 × 2.0 mm · max depth 7.96 mm',
+        },
+        {
+          size: '3× M2 × 6 mm',
+          stepIdx: 9,
+          stepLabel: 'Step 10',
+          where: 'Button Cap → Encoder Bottom (120° rings)',
+          depth: 'Clearance Ø 2.4 mm · max depth 7.69 mm (not 8 mm!)',
+        },
+        {
+          size: '4× M2 × 8 mm',
+          stepIdx: 12,
+          stepLabel: 'Step 13',
+          where: 'Bottom → Encoder Bottom (outer rim)',
+          depth: 'Counterbore Ø 4.2 × 1.7 mm · max depth 9.10 mm (not 10 mm!)',
+        },
+      ],
+    },
+    categories: [
+      {
+        title: '1. Electronics',
+        items: [
+          { id: 'qtpy', qty: '1×', name: 'Adafruit QT Py ESP32-S3', spec: '8 MB Flash or 4 MB / 2 MB PSRAM, USB-C, STEMMA QT' },
+          { id: 'oled', qty: '1×', name: 'Weewooday 0.96" SSD1306 I²C OLED (128×64)', spec: 'Exact 27.0 × 27.0 mm · pinout strictly GND – VCC – SCL – SDA' },
+          { id: 'enc', qty: '1×', name: 'Hollow-Shaft Encoder Bourns PER561-P115-N0015 (56-11)', spec: 'Ø 56 mm ring, 15 PPR, 3 flat pins (2.50 mm pitch)' },
+          { id: 'neo', qty: '1×', name: '16-LED NeoPixel Ring (WS2812B, 5 V)', spec: 'Ø 44.5 mm OD / Ø 31.7 mm ID' },
+          { id: 'sw', qty: '1×', name: '12×12 mm Tactile Push Switch', spec: 'Momentary tactile switch, 5.00 mm pad pitch' },
+        ],
+      },
+      {
+        title: '2. Custom Bare PCBs (PCBWay)',
+        items: [
+          { id: 'pcb_main', qty: '1×', name: 'Main_PCB (48.6 × 48.7 mm)', spec: 'FR-4, 2-Layer, 1.0 mm thickness (not 1.6 mm!), Matte Black, bare board' },
+          { id: 'pcb_disp', qty: '1×', name: 'Display_LED_PCB (25.2 × 20.2 mm)', spec: 'FR-4, 2-Layer, 1.0 mm thickness (not 1.6 mm!), Matte Black, bare board' },
+        ],
+      },
+      {
+        title: '3. Fasteners (M2 Machine Screws)',
+        items: [
+          { id: 'm2_6', qty: '8×', accent: true, name: 'M2 × 6 mm — ISO 7380 Button Head (or DIN 912 SHCS)', spec: '5× Encoder Bottom inner (Step 8) + 3× Button Cap 120° (Step 10) · metric M2×0.4 thread' },
+          { id: 'm2_8', qty: '4×', accent: true, name: 'M2 × 8 mm — ISO 7380 Button Head (or DIN 912 SHCS)', spec: '4× Bottom outer rim (Step 13) · ISO 7380 sits flush in Ø 4.2 × 1.7 mm counterbore' },
+        ],
+      },
+      {
+        title: '4. Mechanics, Optics & Wiring',
+        items: [
+          { id: 'bearing', qty: '1×', name: 'Axial Needle Thrust Bearing AXK3047 (McMaster 5909K17)', spec: '30 mm ID × 47 mm OD × ~1.7–2.0 mm height (needle cage)' },
+          { id: 'springs', qty: '3×', name: 'Compression Springs (Ø 4–5 mm × 5–10 mm)', spec: 'Seated in the 3 modeled pockets between Button Cap & Bottom Button' },
+          { id: 'glass', qty: '1×', name: 'Domed Watch Crystal (Ø 50 mm)', spec: 'Slightly domed clear mineral or acrylic crystal' },
+          { id: 'tint', qty: '≥ 6×6 cm', name: 'Automotive Window Tint Film (~15–20% VLT)', spec: 'Applied to the inside face of the 50 mm watch crystal' },
+          { id: 'silicone', qty: '1 set', name: '2-Part Clear Silicone (~30–50 g, Shore A 10–25) + Titanium Dioxide TiO₂ (< 1 g)', spec: 'For casting the LED ring diffuser in the 3D-printed Diffuser Mold' },
+          { id: 'antislip', qty: '1×', name: 'Anti-Slip Silicone Sheet (~41 × 42 × 1 mm) + B-7000 / CA Glue', spec: 'Cut for Bottom Button underside plus lens/Face bonding' },
+          { id: 'wires', qty: '~1 m', name: 'Silicone Wire AWG 26–28 + Ø 0.6 mm Wire Bridges + 1×4 2.54 mm Header', spec: '6× 65–75 mm (J1↔J5 bus), 3× 25 mm (NeoPixel), 9× short bridges (QT Py)' },
+        ],
+      },
+    ],
+    printedTitle: '5. 3D-Printed Enclosure (10 Parts · ~150 g Matte Black PLA/PETG)',
+    printedParts: [
+      'Face', 'Screen Backing', 'Central Shaft', 'Central Ring', 'Encoder Bottom',
+      'Button Holder', 'Button Cap', 'Bottom Button', 'Bottom', 'Diffuser Mold',
+    ],
+  },
+};
+
+function loadBomChecked() {
+  try {
+    return new Set(JSON.parse(localStorage.getItem(BOM_STORAGE_KEY) || '[]'));
+  } catch {
+    return new Set();
+  }
+}
+
+function saveBomChecked(set) {
+  try {
+    localStorage.setItem(BOM_STORAGE_KEY, JSON.stringify([...set]));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+const bomChecked = loadBomChecked();
+const bomModal = document.getElementById('bom-modal');
+const bomContent = document.getElementById('bom-content');
+
+function updateBomProgress() {
+  const data = BOM_DATA[currentLang];
+  const ui = UI_STRINGS[currentLang];
+  const total = data.categories.reduce((acc, c) => acc + c.items.length, 0);
+  const done = data.categories.reduce(
+    (acc, c) => acc + c.items.filter((it) => bomChecked.has(it.id)).length,
+    0
+  );
+  const el = document.getElementById('bom-progress');
+  if (el) el.textContent = `${done} / ${total} ${ui.bomCheckedSuffix}`;
+}
+
+function renderBomModal() {
+  if (!bomContent) return;
+  const data = BOM_DATA[currentLang];
+  const ui = UI_STRINGS[currentLang];
+
+  const kickerEl = document.getElementById('bom-kicker');
+  const titleEl = document.getElementById('bom-modal-title');
+  if (kickerEl) kickerEl.textContent = ui.bomKicker;
+  if (titleEl) titleEl.textContent = ui.bomTitle;
+
+  const sc = data.screwCallout;
+  const screwHtml = `
+    <section class="bom-screw-callout">
+      <div class="bom-screw-head">
+        <span class="bom-screw-badge">${sc.badge}</span>
+        <span class="bom-screw-total">${sc.total}</span>
+      </div>
+      <p class="bom-screw-spec">${sc.specHtml}</p>
+      <div class="bom-screw-grid">
+        ${sc.groups
+          .map(
+            (g) => `
+          <div class="bom-screw-card">
+            <div class="bom-screw-card-top">
+              <span class="bom-screw-size">${g.size}</span>
+              <button type="button" class="bom-step-jump" data-jump-step="${g.stepIdx}">${g.stepLabel} →</button>
+            </div>
+            <div class="bom-screw-where">${g.where}</div>
+            <div class="bom-screw-depth">${g.depth}</div>
+          </div>`
+          )
+          .join('')}
+      </div>
+    </section>
+  `;
+
+  const catsHtml = data.categories
+    .map(
+      (cat) => `
+      <section>
+        <h3 class="bom-section-title">${cat.title}</h3>
+        <ul class="bom-items">
+          ${cat.items
+            .map((it) => {
+              const checked = bomChecked.has(it.id);
+              return `
+              <li>
+                <label class="bom-row ${checked ? 'is-checked' : ''}" data-bom-id="${it.id}">
+                  <input type="checkbox" class="bom-check" ${checked ? 'checked' : ''} />
+                  <span class="bom-qty ${it.accent ? 'is-accent' : ''}">${it.qty}</span>
+                  <span class="bom-item-main">
+                    <span class="bom-item-name">${it.name}</span>
+                    <span class="bom-item-spec">${it.spec}</span>
+                  </span>
+                </label>
+              </li>`;
+            })
+            .join('')}
+        </ul>
+      </section>`
+    )
+    .join('');
+
+  const printedHtml = `
+    <section>
+      <h3 class="bom-section-title">${data.printedTitle}</h3>
+      <div class="bom-pill-list">
+        ${data.printedParts.map((p) => `<span class="bom-part-pill">${p}</span>`).join('')}
+      </div>
+    </section>
+  `;
+
+  bomContent.innerHTML = screwHtml + catsHtml + printedHtml;
+  updateBomProgress();
+
+  bomContent.querySelectorAll('.bom-row').forEach((row) => {
+    const id = row.dataset.bomId;
+    const cb = row.querySelector('.bom-check');
+    cb.addEventListener('change', () => {
+      if (cb.checked) bomChecked.add(id);
+      else bomChecked.delete(id);
+      row.classList.toggle('is-checked', cb.checked);
+      saveBomChecked(bomChecked);
+      updateBomProgress();
+    });
+  });
+
+  bomContent.querySelectorAll('.bom-step-jump').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const idx = Number(btn.dataset.jumpStep);
+      closeBomModal();
+      applyStep(idx, true);
+    });
+  });
+}
+
+function openBomModal() {
+  if (!bomModal) return;
+  renderBomModal();
+  bomModal.hidden = false;
+}
+
+function closeBomModal() {
+  if (!bomModal) return;
+  bomModal.hidden = true;
+}
+
+document.getElementById('btn-bom')?.addEventListener('click', openBomModal);
+document.getElementById('btn-bom-close')?.addEventListener('click', closeBomModal);
+document.getElementById('bom-backdrop')?.addEventListener('click', closeBomModal);
 
 function buildStepDots() {
   const wrap = document.getElementById('step-dots');
@@ -1291,6 +1600,9 @@ function updateStepUI() {
   document.getElementById('btn-replay').textContent = ui.replay;
   document.getElementById('btn-reset-cam').textContent = ui.reset;
   document.getElementById('orbit-hint').textContent = ui.orbit;
+  const btnBom = document.getElementById('btn-bom');
+  if (btnBom) btnBom.textContent = ui.bomBtn;
+  if (bomModal && !bomModal.hidden) renderBomModal();
 
   const solderCard = document.getElementById('solder-card');
   if (s.schematic === 'main') {
@@ -1408,6 +1720,11 @@ document.querySelectorAll('.lang-btn').forEach((btn) => {
 });
 
 window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && bomModal && !bomModal.hidden) {
+    closeBomModal();
+    return;
+  }
+  if (bomModal && !bomModal.hidden) return;
   if (e.key === 'ArrowRight' && currentStep < STEPS.length - 1) {
     applyStep(currentStep + 1, true);
   } else if (e.key === 'ArrowLeft' && currentStep > 0) {

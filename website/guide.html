@@ -13,7 +13,7 @@
   <link rel="preload" href="./essential_knob.glb" as="fetch" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="./guide.css?v=15" />
+  <link rel="stylesheet" href="./guide.css?v=16" />
 
   <script type="importmap">
     {
@@ -40,6 +40,7 @@
     </div>
 
     <div class="header-right">
+      <button type="button" id="btn-bom" class="bom-btn" aria-haspopup="dialog" aria-controls="bom-modal">BOM</button>
       <div class="lang-toggle" role="group" aria-label="Language">
         <button type="button" class="lang-btn" data-lang="de">DE</button>
         <button type="button" class="lang-btn is-active" data-lang="en">EN</button>
@@ -107,6 +108,24 @@
 
   </main>
 
-  <script type="module" src="./guide.js?v=15"></script>
+  <!-- Full Bill of Materials (BOM) Modal -->
+  <div id="bom-modal" class="bom-modal" role="dialog" aria-modal="true" aria-labelledby="bom-modal-title" hidden>
+    <div class="bom-backdrop" id="bom-backdrop"></div>
+    <div class="bom-dialog">
+      <div class="bom-dialog-head">
+        <div>
+          <span class="bom-kicker" id="bom-kicker">BILL OF MATERIALS</span>
+          <h2 id="bom-modal-title">Complete Parts List (BOM)</h2>
+        </div>
+        <div class="bom-head-actions">
+          <span class="bom-progress" id="bom-progress">0 / 0</span>
+          <button type="button" id="btn-bom-close" class="bom-close-btn" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="bom-dialog-body" id="bom-content"></div>
+    </div>
+  </div>
+
+  <script type="module" src="./guide.js?v=16"></script>
 </body>
 </html>
