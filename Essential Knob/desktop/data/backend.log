@@ -2947,3 +2947,91 @@ INFO:     127.0.0.1:56529 - "GET /api/firmware/info HTTP/1.1" 200 OK
 INFO:     127.0.0.1:56529 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
 INFO:     127.0.0.1:56529 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
 INFO:     127.0.0.1:56529 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:468: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:477: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [7872]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:60514 - "GET /api/status HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:468: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:477: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [11360]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:51134 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56868 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:52852 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58996 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58351 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:468: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+C:\Users\darko\Documents\Essential Knob\Essential Knob\desktop\app.py:477: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("shutdown")
+INFO:     Started server process [21640]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:61483 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60343 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:64873 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63429 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60519 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54592 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54592 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54592 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54592 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54592 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65168 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65168 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65168 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61594 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61594 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57706 - "WebSocket /ws" [accepted]
+INFO:     connection open
+INFO:     127.0.0.1:57730 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62236 - "POST /api/hardware/sync-profiles HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61594 - "GET /api/status HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56599 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56599 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56599 - "GET /api/firmware/info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56599 - "GET /api/firmware/info HTTP/1.1" 200 OK

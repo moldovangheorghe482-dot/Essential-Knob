@@ -7,11 +7,16 @@
 // Target hardware: Adafruit QT Py ESP32-S3 + 0.96" 128x64 SSD1306 OLED (I2C)
 // ==========================================
 
+#if defined(ESSENTIAL_KNOB_HARDWARE_ESP32)
+#define ESSENTIAL_KNOB_VERSION      "1.2.0-ESP32"
+#define ESSENTIAL_KNOB_HAS_USB_HID  0
+#else
 #define ESSENTIAL_KNOB_VERSION      "1.2.0-QTPY-ESP32S3"
 #if defined(ARDUINO_USB_MODE) && (ARDUINO_USB_MODE == 0)
 #define ESSENTIAL_KNOB_HAS_USB_HID  1
 #else
 #define ESSENTIAL_KNOB_HAS_USB_HID  0
+#endif
 #endif
 #ifndef ESSENTIAL_KNOB_HAS_BLE
 #define ESSENTIAL_KNOB_HAS_BLE      1
@@ -21,6 +26,38 @@
 #define ESSENTIAL_KNOB_BLE_NAME     "Essential Knob"
 #endif
 
+#if defined(ESSENTIAL_KNOB_HARDWARE_ESP32)
+// --- Standard ESP32 (ESP32-WROOM / DevKit Starter Kit) Pinout ---
+#ifndef PIN_STEMMA_SDA
+#define PIN_STEMMA_SDA      21  // Standard ESP32 Hardware I2C SDA
+#endif
+#ifndef PIN_STEMMA_SCL
+#define PIN_STEMMA_SCL      22  // Standard ESP32 Hardware I2C SCL
+#endif
+
+#ifndef PIN_ENCODER_A
+#define PIN_ENCODER_A       32  // Safe GPIO with internal pull-up
+#endif
+#ifndef PIN_ENCODER_B
+#define PIN_ENCODER_B       33  // Safe GPIO with internal pull-up
+#endif
+#ifndef PIN_ENCODER_BTN
+#define PIN_ENCODER_BTN     25  // Safe GPIO with internal pull-up (Active LOW)
+#endif
+
+#define PIN_BOOT_BTN        0   // On-board Boot Button (GPIO 0, active LOW)
+
+#ifndef PIN_NEOPIXEL_RING
+#define PIN_NEOPIXEL_RING   27  // Safe GPIO for 16-LED NeoPixel Ring
+#endif
+
+#ifndef PIN_ONBOARD_NEOPIXEL
+#define PIN_ONBOARD_NEOPIXEL -1 // No onboard NeoPixel on standard ESP32 DevKit
+#endif
+#ifndef PIN_NEOPIXEL_PWR
+#define PIN_NEOPIXEL_PWR    -1
+#endif
+#else
 // --- Adafruit QT Py ESP32-S3 Pinout (1:1 per "Essential Knob wiring.pdf") ---
 // Side header I2C (OLED Display: Blue=SDA, Yellow=SCL)
 #ifndef PIN_STEMMA_SDA
@@ -52,7 +89,10 @@
 #ifndef PIN_ONBOARD_NEOPIXEL
 #define PIN_ONBOARD_NEOPIXEL 39 // On-board NeoPixel Data Pin
 #endif
+#ifndef PIN_NEOPIXEL_PWR
 #define PIN_NEOPIXEL_PWR    38  // On-board NeoPixel Power Latch (HIGH to enable)
+#endif
+#endif
 
 #define OLED_I2C_ADDRESS    0x3C
 #define OLED_SCREEN_WIDTH   128
