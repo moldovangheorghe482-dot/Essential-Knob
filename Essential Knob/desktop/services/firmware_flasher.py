@@ -533,6 +533,8 @@ class FirmwareFlasher:
         # Poll ports for up to 8 seconds
         while time.time() - start_time < 8.0:
             ports = serial.tools.list_ports.comports()
+            if sys.platform == "darwin":
+                ports = sorted(ports, key=lambda x: not x.device.startswith("/dev/cu."))
             for p in ports:
                 hwid = (p.hwid or "").lower()
                 desc = (p.description or "").lower()

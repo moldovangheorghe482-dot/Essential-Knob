@@ -33,7 +33,9 @@ if sys.platform == "win32":
         WINRT_BLE_AVAILABLE = True
     except Exception:
         WINRT_BLE_AVAILABLE = False
-else:
+elif os.environ.get("ESSENTIAL_KNOB_MAC_BLE") == "1":
+    # Experimental: macOS cannot see a knob that is already connected as BLE HID keyboard.
+    # Opt-in only, otherwise every port refresh would block on a 2s BLE scan.
     try:
         from bleak import BleakClient, BleakScanner
         BLEAK_BLE_AVAILABLE = True
@@ -66,6 +68,29 @@ if sys.platform == "win32":
 else:
     VK_MAP = {}
     user32 = None
+
+# On macOS the firmware (USB/BLE HID) cannot know the host OS, so shortcuts written for
+# Windows (CTRL+T) must be translated to Cmd before they are sent to the knob.
+# These Ctrl combos are real Ctrl shortcuts on macOS too (e.g. Chrome tab switching).
+_MAC_KEEP_CTRL_KEYS = {"tab", "page_up", "page_down", "pageup", "pagedown"}
+
+
+def translate_hotkey_for_host(hotkey_str: str) -> str:
+    """Maps Windows-style 'ctrl' to 'cmd' on macOS. No-op elsewhere or if ESSENTIAL_KNOB_NO_CMD_MAP=1."""
+    if sys.platform != "darwin" or not hotkey_str or os.environ.get("ESSENTIAL_KNOB_NO_CMD_MAP") == "1":
+        return hotkey_str
+    out = []
+    for combo in str(hotkey_str).split(","):
+        parts = [p.strip() for p in combo.split("+")]
+        lower = [p.lower() for p in parts]
+        has_ctrl = any(p in ("ctrl", "control") for p in lower)
+        has_cmd = any(p in ("cmd", "command", "win", "gui", "meta", "super") for p in lower)
+        keeps_ctrl = any(p in _MAC_KEEP_CTRL_KEYS for p in lower)
+        if has_ctrl and not has_cmd and not keeps_ctrl:
+            parts = ["CMD" if p.lower() in ("ctrl", "control") else p for p in parts]
+        out.append("+".join(parts))
+    return ",".join(out)
+
 
 def simulate_hotkey(hotkey_str: str):
     """Cross-platform keystroke simulator for macro combinations like 'ctrl+shift+t'"""
@@ -258,6 +283,10 @@ class SerialBridge:
         result = []
         if SERIAL_AVAILABLE:
             ports = serial.tools.list_ports.comports()
+            if sys.platform == "darwin":
+                # macOS lists every device twice (/dev/cu.* and /dev/tty.*); keep the cu.* callout device.
+                names = {p.device for p in ports}
+                ports = [p for p in ports if not (p.device.startswith("/dev/tty.") and p.device.replace("/dev/tty.", "/dev/cu.", 1) in names)]
             for p in ports:
                 desc = p.description or p.device
                 hwid = p.hwid or ""
@@ -708,7 +737,7 @@ class SerialBridge:
         for s in raw_slots[:15]:
             compact_slots.append({
                 "label": str(s.get("label") or s.get("name") or "Macro")[:23],
-                "action": str(s.get("action") or s.get("shortcut") or "")[:15]
+                "action": translate_hotkey_for_host(str(s.get("action") or s.get("shortcut") or ""))[:15]
             })
         backend_id = profile.get("backendId") or profile.get("id") or 1
         try:

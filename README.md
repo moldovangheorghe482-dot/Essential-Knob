@@ -154,10 +154,12 @@ Located in `Essential Knob/src`, built with [PlatformIO](https://platformio.org/
 Located in `Essential Knob/desktop` — a **FastAPI** server running on `http://127.0.0.1:8000`.
 
 - `app.py` – REST API and WebSocket. Endpoints include `/api/status`, `/api/profiles`, `/api/profiles/{id}/slots/{slot}`, `/api/profiles/{id}/active`, `/api/settings/brightness`, `/api/settings/halo`, `/api/icons`, `/api/macros/trigger`
-- `services/serial_bridge.py` – Serial & BLE communication with the knob (`pyserial`, WinRT BLE on Windows, `bleak` on macOS) and cross-platform macro hotkeys
+- `services/serial_bridge.py` – Serial & BLE communication with the knob (`pyserial`, WinRT BLE on Windows, `bleak` on macOS, experimental) and cross-platform macro hotkeys
 - `services/firmware_flasher.py` – Flash firmware directly from the UI
 - `services/icon_converter.py` – Converts SVG icons into bitmaps for the OLED display
 - `native_host/` – Chrome **Native Messaging Host**; automatically starts the backend when the extension is opened (`register_host.ps1` / `setup_autostart.bat` on Windows, `register_host_mac.sh` / `setup_autostart_mac.sh` on macOS)
+
+**macOS notes:** Use the knob via **USB** (BLE control from the PC backend is Windows-only; on macOS the knob still works as a BLE keyboard/media device, but the companion can't connect to it. Set ESSENTIAL_KNOB_MAC_BLE=1 to try the experimental leak transport). Shortcuts written as CTRL+... are automatically translated to CMD+... when synced from a Mac (except Ctrl+Tab/PgUp/PgDn; disable with ESSENTIAL_KNOB_NO_CMD_MAP=1). Volume/media keys are sent by the knob via HID and work without the backend.
 
 Requirements: Windows or macOS, Python 3, packages from `desktop/requirements.txt` (`fastapi`, `uvicorn`, `websockets`, `pyserial`, `psutil`, `requests`, plus `pywin32`/`pycaw` on Windows or `bleak` on macOS).
 
@@ -184,10 +186,12 @@ When you click the extension icon, `background.js` checks if the backend is runn
 4. **Install & start the backend:**
    ```bash
    cd "Essential Knob"
+   python3 -m venv .venv
+   # Windows: .venv\Scripts\activate   |   macOS: source .venv/bin/activate
    pip install -r desktop/requirements.txt
    python -m desktop.app
    ```
-   *(Normally started automatically by the extension.)*
+   *(Normally started automatically by the extension. The native host prefers `Essential Knob/.venv`; on macOS a venv is required because Homebrew/system Python rejects a global `pip install`.)*
 5. **Load the extension:** Open Chrome → `chrome://extensions` → enable *Developer mode* → *Load unpacked* → select the `extension/` folder. Register the Native Messaging host:
    - **Windows:** `powershell -ExecutionPolicy Bypass -File "Essential Knob/desktop/native_host/register_host.ps1"` (optional autostart: `setup_autostart.bat`)
    - **macOS:** `bash "Essential Knob/desktop/native_host/register_host_mac.sh"` (optional autostart: `bash "Essential Knob/desktop/native_host/setup_autostart_mac.sh"`)

@@ -2174,6 +2174,26 @@ let wsReconnectTimer = null;
 let statusPollTimer = null;
 let lastDetectedProcess = "";
 
+const IS_MAC_HOST = /Mac/i.test((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || "");
+
+function nativeHostSetupHint() {
+    return IS_MAC_HOST
+        ? "bash desktop/native_host/register_host_mac.sh"
+        : "desktop\\native_host\\setup_autostart.bat";
+}
+
+// Windows-only presets make no sense on macOS (Win = Cmd there): hide them.
+if (IS_MAC_HOST) {
+    const hideWinPresets = () => {
+        document.querySelectorAll('option[value="Bildschirm sperren"], option[value="Snipping Tool"]').forEach(o => o.remove());
+    };
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", hideWinPresets);
+    } else {
+        hideWinPresets();
+    }
+}
+
 function getBackendHost() {
     if (window.location.protocol === "file:" || window.location.protocol.startsWith("chrome-extension") || (window.location.port && window.location.port !== "8000")) {
         return "127.0.0.1:8000";
@@ -2943,7 +2963,7 @@ async function ensureBackendRunningFromExtension(force = false) {
         } else {
             console.warn(
                 "[Essential Studio] Native Host Autostart fehlgeschlagen (" +
-                errMsg + "). Falls noetig ausfuehren: desktop\\native_host\\setup_autostart.bat " + extId
+                errMsg + "). Falls noetig ausfuehren: " + nativeHostSetupHint() + " " + extId
             );
         }
         return false;
@@ -3407,7 +3427,7 @@ async function refreshFlasherPorts(retriedAfterBoot = false) {
             if (typeof chrome.runtime.sendNativeMessage !== "function") {
                 appendFlasherLog("[AUTOSTART] Bitte Erweiterung einmalig unter opera://extensions (bzw. chrome://extensions) neu laden.");
             } else {
-                appendFlasherLog("[AUTOSTART] Falls noetig Native Host registrieren: desktop\\native_host\\setup_autostart.bat " + chrome.runtime.id);
+                appendFlasherLog("[AUTOSTART] Falls noetig Native Host registrieren: " + nativeHostSetupHint() + " " + chrome.runtime.id);
             }
         }
     }
