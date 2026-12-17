@@ -132,18 +132,28 @@ class FirmwareFlasher:
                 except Exception:
                     pass
 
-        # Check standard Windows installation paths
-        local_app_data = os.environ.get("LOCALAPPDATA", "")
-        user_profile = os.environ.get("USERPROFILE", "")
-        paths = [
-            os.path.join(local_app_data, "Programs", "Python", "Python313", "python.exe"),
-            os.path.join(local_app_data, "Programs", "Python", "Python312", "python.exe"),
-            os.path.join(local_app_data, "Programs", "Python", "Python311", "python.exe"),
-            os.path.join(local_app_data, "Programs", "Python", "Python310", "python.exe"),
-            os.path.join(local_app_data, "Microsoft", "WindowsApps", "python.exe"),
-            os.path.join(local_app_data, "Microsoft", "WindowsApps", "py.exe"),
-            os.path.join(user_profile, ".platformio", "penv", "Scripts", "python.exe")
-        ]
+        # Check standard OS installation paths
+        if sys.platform == "win32":
+            local_app_data = os.environ.get("LOCALAPPDATA", "")
+            user_profile = os.environ.get("USERPROFILE", "")
+            paths = [
+                os.path.join(local_app_data, "Programs", "Python", "Python313", "python.exe"),
+                os.path.join(local_app_data, "Programs", "Python", "Python312", "python.exe"),
+                os.path.join(local_app_data, "Programs", "Python", "Python311", "python.exe"),
+                os.path.join(local_app_data, "Programs", "Python", "Python310", "python.exe"),
+                os.path.join(local_app_data, "Microsoft", "WindowsApps", "python.exe"),
+                os.path.join(local_app_data, "Microsoft", "WindowsApps", "py.exe"),
+                os.path.join(user_profile, ".platformio", "penv", "Scripts", "python.exe")
+            ]
+        else:
+            home = os.path.expanduser("~")
+            paths = [
+                "/opt/homebrew/bin/python3",
+                "/usr/local/bin/python3",
+                "/usr/bin/python3",
+                os.path.join(home, ".platformio", "penv", "bin", "python3"),
+                os.path.join(home, ".platformio", "penv", "bin", "python"),
+            ]
         for p in paths:
             if os.path.isfile(p):
                 try:
@@ -187,17 +197,27 @@ class FirmwareFlasher:
             except Exception:
                 pass
 
-        # 3. Check PlatformIO virtualenv
+        # 3. Check PlatformIO virtualenv and common macOS/Unix paths
         home = os.path.expanduser("~")
-        pio_penv = os.path.join(home, ".platformio", "penv", "Scripts", "platformio.exe")
-        if os.path.isfile(pio_penv):
-            try:
-                res = subprocess.run([pio_penv, "--version"], capture_output=True, text=True, timeout=3, **hidden_kw)
-                if res.returncode == 0:
-                    self._cached_pio_cmd = [pio_penv]
-                    return self._cached_pio_cmd
-            except Exception:
-                pass
+        pio_candidates = (
+            [os.path.join(home, ".platformio", "penv", "Scripts", "platformio.exe")]
+            if sys.platform == "win32"
+            else [
+                os.path.join(home, ".platformio", "penv", "bin", "platformio"),
+                os.path.join(home, ".platformio", "penv", "bin", "pio"),
+                "/opt/homebrew/bin/pio",
+                "/usr/local/bin/pio",
+            ]
+        )
+        for pio_penv in pio_candidates:
+            if os.path.isfile(pio_penv):
+                try:
+                    res = subprocess.run([pio_penv, "--version"], capture_output=True, text=True, timeout=3, **hidden_kw)
+                    if res.returncode == 0:
+                        self._cached_pio_cmd = [pio_penv]
+                        return self._cached_pio_cmd
+                except Exception:
+                    pass
 
         self._cached_pio_cmd = []
         return None

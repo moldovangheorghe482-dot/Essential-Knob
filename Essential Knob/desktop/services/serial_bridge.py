@@ -15,6 +15,7 @@ except ImportError:
     SERIAL_AVAILABLE = False
 
 WINRT_BLE_AVAILABLE = False
+BLEAK_BLE_AVAILABLE = False
 if sys.platform == "win32":
     try:
         from winrt.windows.devices.bluetooth import (
@@ -32,6 +33,14 @@ if sys.platform == "win32":
         WINRT_BLE_AVAILABLE = True
     except Exception:
         WINRT_BLE_AVAILABLE = False
+else:
+    try:
+        from bleak import BleakClient, BleakScanner
+        BLEAK_BLE_AVAILABLE = True
+    except Exception:
+        BLEAK_BLE_AVAILABLE = False
+
+BLE_AVAILABLE = WINRT_BLE_AVAILABLE or BLEAK_BLE_AVAILABLE
 
 BLE_NUS_SERVICE_UUID = "6e400001-b5a3-f393-e0a9-e50e24dcca9e"
 BLE_NUS_RX_UUID      = "6e400002-b5a3-f393-e0a9-e50e24dcca9e"
@@ -96,32 +105,64 @@ def _simulate_windows_hotkey(hotkey_str: str):
 
         time.sleep(0.05)
 
+MACOS_KEY_CODES = {
+    "enter": 36, "return": 36, "tab": 48, "space": 49, "delete": 51, "backspace": 51,
+    "esc": 53, "escape": 53, "left": 123, "right": 124, "down": 125, "up": 126,
+    "f1": 122, "f2": 120, "f3": 99, "f4": 118, "f5": 96, "f6": 97,
+    "f7": 98, "f8": 100, "f9": 101, "f10": 109, "f11": 103, "f12": 111,
+    "forward_delete": 117, "home": 115, "end": 119, "page_up": 116, "page_down": 121,
+}
+
 def _simulate_macos_hotkey(hotkey_str: str):
     sub_actions = hotkey_str.split(",")
     for action in sub_actions:
-        keys = [k.strip().lower() for k in action.split("+")]
+        keys = [k.strip().lower() for k in action.split("+") if k.strip()]
+        if not keys:
+            continue
+
+        # Handle media volume keys directly via AppleScript
+        if len(keys) == 1 and keys[0] in ("media_mute", "media_vol_up", "media_vol_down"):
+            k = keys[0]
+            try:
+                if k == "media_mute":
+                    script = "set volume output muted not (output muted of (get volume settings))"
+                elif k == "media_vol_up":
+                    script = "set volume output volume ((output volume of (get volume settings)) + 6)"
+                else:
+                    script = "set volume output volume ((output volume of (get volume settings)) - 6)"
+                subprocess.run(["osascript", "-e", script], capture_output=True, timeout=0.8)
+            except Exception:
+                pass
+            time.sleep(0.05)
+            continue
+
         modifiers = []
         char_key = ""
         for k in keys:
-            if k in ["ctrl", "control", "cmd", "command"]:
-                modifiers.append("command down")
-            elif k in ["alt", "option"]:
-                modifiers.append("option down")
+            if k in ("ctrl", "control", "cmd", "command", "meta", "super"):
+                if "command down" not in modifiers:
+                    modifiers.append("command down")
+            elif k in ("alt", "option"):
+                if "option down" not in modifiers:
+                    modifiers.append("option down")
             elif k == "shift":
-                modifiers.append("shift down")
+                if "shift down" not in modifiers:
+                    modifiers.append("shift down")
             else:
                 char_key = k
 
         if char_key:
             try:
-                if modifiers:
-                    mod_str = "{" + ", ".join(modifiers) + "}"
-                    script = f'tell application "System Events" to keystroke "{char_key}" using {mod_str}'
+                mod_clause = f" using {{{', '.join(modifiers)}}}" if modifiers else ""
+                if char_key in MACOS_KEY_CODES:
+                    script = f'tell application "System Events" to key code {MACOS_KEY_CODES[char_key]}{mod_clause}'
                 else:
-                    script = f'tell application "System Events" to keystroke "{char_key}"'
-                subprocess.run(f"osascript -e '{script}'", shell=True, capture_output=True, timeout=0.8)
+                    escaped = char_key.replace("\\", "\\\\").replace('"', '\\"')
+                    script = f'tell application "System Events" to keystroke "{escaped}"{mod_clause}'
+                subprocess.run(["osascript", "-e", script], capture_output=True, timeout=0.8)
             except Exception:
                 pass
+        time.sleep(0.05)
 
 def _simulate_linux_hotkey(hotkey_str: str):
     try:
@@ -144,13 +185,14 @@ class SerialBridge:
         self.lock = threading.Lock()
         self._conn_lock = threading.Lock()
 
-        # Windows WinRT BLE NUS transport state
+        # BLE NUS transport state (Windows WinRT or macOS/Linux Bleak)
         self._ble_loop = None
         self._ble_thread = None
         self._ble_device = None
         self._ble_service = None
         self._ble_rx_char = None
         self._ble_tx_char = None
+        self._ble_client = None
         self._ble_connected = False
         self._ble_rx_buf = ""
         self._ble_devices_by_port = {}
@@ -158,7 +200,7 @@ class SerialBridge:
         self._ble_status_token = None
 
     def _ensure_ble_loop(self):
-        if not WINRT_BLE_AVAILABLE:
+        if not BLE_AVAILABLE:
             return None
         if self._ble_loop is None:
             loop = asyncio.new_event_loop()
@@ -176,27 +218,41 @@ class SerialBridge:
         return fut.result(timeout=timeout)
 
     async def _discover_connected_ble_async(self):
-        # Include all paired Essential Knob BLE devices (Windows often reports paired BLE HID
-        # devices as DISCONNECTED until a GATT client opens a service on them).
         found = []
         seen_ids = set()
-        for aqs in (
-            BluetoothLEDevice.get_device_selector_from_connection_status(BluetoothConnectionStatus.CONNECTED),
-            BluetoothLEDevice.get_device_selector(),
-        ):
+        if WINRT_BLE_AVAILABLE:
+            # Include all paired Essential Knob BLE devices (Windows often reports paired BLE HID
+            # devices as DISCONNECTED until a GATT client opens a service on them).
+            for aqs in (
+                BluetoothLEDevice.get_device_selector_from_connection_status(BluetoothConnectionStatus.CONNECTED),
+                BluetoothLEDevice.get_device_selector(),
+            ):
+                try:
+                    devs = await DeviceInformation.find_all_async_aqs_filter(aqs)
+                    for d in devs:
+                        name = (d.name or "").strip()
+                        if "essential" in name.lower() and d.id not in seen_ids:
+                            seen_ids.add(d.id)
+                            found.append((name, d.id))
+                except Exception:
+                    pass
+        elif BLEAK_BLE_AVAILABLE:
             try:
-                devs = await DeviceInformation.find_all_async_aqs_filter(aqs)
+                devs = await BleakScanner.discover(timeout=2.0)
                 for d in devs:
                     name = (d.name or "").strip()
-                    if "essential" in name.lower() and d.id not in seen_ids:
-                        seen_ids.add(d.id)
-                        found.append((name, d.id))
+                    if "essential" in name.lower() and d.address not in seen_ids:
+                        seen_ids.add(d.address)
+                        found.append((name, d.address))
             except Exception:
                 pass
         return found
 
     def is_connected(self) -> bool:
-        return bool((self.ser and self.ser.is_open) or (self._ble_connected and self._ble_rx_char is not None))
+        return bool(
+            (self.ser and self.ser.is_open)
+            or (self._ble_connected and (self._ble_rx_char is not None or self._ble_client is not None))
+        )
 
     def get_available_ports(self):
         result = []
@@ -227,16 +283,34 @@ class SerialBridge:
 
                 formatted_desc = f"{p.device}{board_hint}" if board_hint else f"{p.device} - {desc}"
                 
+                dev_lower = (p.device or "").lower()
+                is_macos_usb = (
+                    "usbmodem" in dev_lower
+                    or "usbserial" in dev_lower
+                    or "slab_usbtouart" in dev_lower
+                    or "wchusbserial" in dev_lower
+                )
+
                 result.append({
                     "port": p.device,
                     "description": formatted_desc,
                     "hwid": hwid,
                     "is_bluetooth": is_bt,
-                    "is_target": bool("239a:8111" in hwid_lower or "303a:" in hwid_lower or "esp32" in desc_lower or "239a:" in hwid_lower or "10c4:" in hwid_lower or "1a86:" in hwid_lower or "cp210" in desc_lower or "ch340" in desc_lower)
+                    "is_target": bool(
+                        "239a:8111" in hwid_lower
+                        or "303a:" in hwid_lower
+                        or "esp32" in desc_lower
+                        or "239a:" in hwid_lower
+                        or "10c4:" in hwid_lower
+                        or "1a86:" in hwid_lower
+                        or "cp210" in desc_lower
+                        or "ch340" in desc_lower
+                        or is_macos_usb
+                    )
                 })
 
-        # Also detect already-connected Windows BLE Essential Knob (BLE HID + NUS)
-        if WINRT_BLE_AVAILABLE:
+        # Also detect BLE Essential Knob (Windows WinRT or macOS/Linux Bleak)
+        if BLE_AVAILABLE:
             try:
                 ble_devs = self._run_ble_coro(self._discover_connected_ble_async(), timeout=3.0) or []
                 new_map = {}
@@ -259,6 +333,38 @@ class SerialBridge:
         return result
 
     async def _connect_ble_async(self, port_name: str, dev_id: str) -> bool:
+        if BLEAK_BLE_AVAILABLE and not WINRT_BLE_AVAILABLE:
+            def _on_bleak_disconnect(_client):
+                self._handle_ble_connection_lost(port_name)
+
+            client = BleakClient(dev_id, disconnected_callback=_on_bleak_disconnect)
+            await client.connect(timeout=8.0)
+            if not client.is_connected:
+                return False
+
+            def _on_bleak_tx(_sender, data: bytearray):
+                try:
+                    self._ble_rx_buf += bytes(data).decode("utf-8", errors="ignore")
+                    lines = self._ble_rx_buf.split("\n")
+                    self._ble_rx_buf = lines.pop()
+                    for ln in lines:
+                        t = ln.strip()
+                        if t.startswith("{") and t.endswith("}"):
+                            try:
+                                self._handle_incoming_packet(json.loads(t))
+                            except Exception:
+                                pass
+                except Exception:
+                    pass
+
+            self._ble_client = client
+            self._ble_rx_buf = ""
+            try:
+                await client.start_notify(BLE_NUS_TX_UUID, _on_bleak_tx)
+            except Exception:
+                pass
+            return True
+
         ble = await BluetoothLEDevice.from_id_async(dev_id)
         if not ble:
             return False
@@ -336,6 +442,18 @@ class SerialBridge:
         return True
 
     async def _disconnect_ble_async(self):
+        client = self._ble_client
+        self._ble_client = None
+        if client is not None:
+            try:
+                if client.is_connected:
+                    try:
+                        await client.stop_notify(BLE_NUS_TX_UUID)
+                    except Exception:
+                        pass
+                    await client.disconnect()
+            except Exception:
+                pass
         tx_char = self._ble_tx_char
         ble = self._ble_device
         tx_tok = self._ble_tx_token
@@ -360,6 +478,19 @@ class SerialBridge:
             pass
 
     async def _write_ble_async(self, text: str) -> bool:
+        if self._ble_client is not None and self._ble_connected:
+            client = self._ble_client
+            data = text.encode("utf-8")
+            chunk_size = 20
+            for offset in range(0, len(data), chunk_size):
+                if not self._ble_connected or self._ble_client is not client:
+                    return False
+                chunk = data[offset:offset + chunk_size]
+                await client.write_gatt_char(BLE_NUS_RX_UUID, chunk, response=False)
+                if offset + chunk_size < len(data):
+                    await asyncio.sleep(0.01)
+            return True
+
         rx_char = self._ble_rx_char
         if not rx_char or not self._ble_connected:
             return False
@@ -395,7 +526,7 @@ class SerialBridge:
 
     def connect(self, port_name: str, baud_rate: int = 115200) -> bool:
         if port_name and (port_name.startswith("Bluetooth BLE") or port_name in self._ble_devices_by_port):
-            if not WINRT_BLE_AVAILABLE:
+            if not BLE_AVAILABLE:
                 return False
             self.disconnect()
             dev_id = self._ble_devices_by_port.get(port_name)
@@ -465,7 +596,7 @@ class SerialBridge:
                 ser.close()
             except Exception:
                 pass
-        if was_ble or self._ble_device is not None:
+        if was_ble or self._ble_device is not None or self._ble_client is not None:
             try:
                 self._run_ble_coro(self._disconnect_ble_async(), timeout=2.0)
             except Exception:
@@ -492,7 +623,7 @@ class SerialBridge:
                 pass
 
     def send_json(self, payload: dict) -> bool:
-        if self._ble_connected and self._ble_rx_char is not None:
+        if self._ble_connected and (self._ble_rx_char is not None or self._ble_client is not None):
             try:
                 line = json.dumps(payload, separators=(',', ':')) + "\n"
                 with self.lock:

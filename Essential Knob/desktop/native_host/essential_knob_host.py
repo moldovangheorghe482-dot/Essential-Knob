@@ -70,11 +70,18 @@ def is_backend_online(timeout: float = 0.5) -> bool:
 
 
 def find_venv_pythonw() -> str:
-    candidates = [
-        os.path.join(ROOT_DIR, ".venv", "Scripts", "pythonw.exe"),
-        os.path.join(ROOT_DIR, ".venv", "Scripts", "python.exe"),
-        sys.executable,
-    ]
+    if sys.platform == "win32":
+        candidates = [
+            os.path.join(ROOT_DIR, ".venv", "Scripts", "pythonw.exe"),
+            os.path.join(ROOT_DIR, ".venv", "Scripts", "python.exe"),
+            sys.executable,
+        ]
+    else:
+        candidates = [
+            os.path.join(ROOT_DIR, ".venv", "bin", "python3"),
+            os.path.join(ROOT_DIR, ".venv", "bin", "python"),
+            sys.executable,
+        ]
     for cand in candidates:
         if cand and os.path.isfile(cand):
             return cand
@@ -142,9 +149,10 @@ def start_backend_detached() -> tuple:
                 return (False, False, f"spawn_failed: {exc}")
             log_handle.close()
     else:
+        spawn_method = "posix"
         log_handle = open(LOG_FILE, "a", encoding="utf-8", buffering=1)
         try:
-            subprocess.Popen(
+            proc = subprocess.Popen(
                 [py_exe, APP_PY],
                 cwd=ROOT_DIR,
                 stdin=subprocess.DEVNULL,
@@ -153,8 +161,11 @@ def start_backend_detached() -> tuple:
                 start_new_session=True,
                 close_fds=True,
             )
-        finally:
+            log_host(f"Spawned backend via POSIX Popen pid={proc.pid}")
+        except Exception as exc:
             log_handle.close()
+            return (False, False, f"spawn_failed: {exc}")
+        log_handle.close()
 
     # Poll until uvicorn accepts connections (up to 10s)
     deadline = time.monotonic() + 10.0
